@@ -1,0 +1,40 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Global Options:
+    Fixed Frame: d405_left_frame
+    Background Color: 48; 48; 48
+    Frame Rate: 30
+  Displays:
+    - Class: rviz_default_plugins/PointCloud2
+      Name: D405 PointCloud
+      Enabled: true
+      Topic:
+        Value: /d405/pcl_pointcloud
+        Reliability Policy: Best Effort
+      Style: Points
+      Size (Pixels): 2
+      Position Transformer: XYZ
+      Color Transformer: AxisColor
+      Axis: Z
+    - Class: rviz_default_plugins/Image
+      Name: D405 RGB
+      Enabled: true
+      Topic:
+        Value: /d405/rgb
+        Reliability Policy: Best Effort
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Select
+    - Class: rviz_default_plugins/FocusCamera
+  Views:
+    Current:
+      Class: rviz_default_plugins/Orbit
+      Invert Z Axis: true
+      Pitch: 0.48
+      Yaw: 4.71
+      Distance: 0.38
+      Focal Point: {X: 0.0, Y: 0.0, Z: 0.146}

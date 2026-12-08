@@ -10,6 +10,7 @@ dependencies = [
     "opencv-python",
     "pillow",
     "pillow-heif",
+    "pyrealsense2>=2.59.2.11152",
     "pyyaml",
     "rosbags",
     "scipy",
