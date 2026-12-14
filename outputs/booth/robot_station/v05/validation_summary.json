@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "scope": "workspace auto calibration and nominal v06 TCP kinematic air-draw; no hand-eye estimation, TCP regrip estimation, PhysX servo or real robot execution",
+  "marker_reprojection_rmse_px": 0.6302926334034824,
+  "independent_xy_rmse_mm": 0.049398001614406224,
+  "independent_xy_max_mm": 0.06354345298596707,
+  "camera_shift_rejected": {
+    "passed": true,
+    "reason": "Camera view changed (59.08 px); recalibrate"
+  },
+  "camera_shift_recalibration_max_mm": 0.42514102370001566,
+  "usd_all_frames_tracking_max_mm": 0.05092807895267871,
+  "isaac_sampled_tracking_max_mm": 0.05092807895267603,
+  "video_frames": 327,
+  "video_fps": 6.0,
+  "video_duration_s": 54.5,
+  "regression_tests_passed": 4,
+  "other_robots_static": true,
+  "source_files_unchanged": {
+    "assets/booth/banquet/v03/banquet.blend": true,
+    "assets/tools/needle/with_camera/v06/workcell.blend": true
+  }
+}

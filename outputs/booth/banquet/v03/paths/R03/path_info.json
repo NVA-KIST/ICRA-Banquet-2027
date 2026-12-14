@@ -1,0 +1,43 @@
+{
+  "station": "R03",
+  "shape": "circle",
+  "extraction_settings": {
+    "hsv_lower": [
+      5,
+      25,
+      60
+    ],
+    "hsv_upper": [
+      40,
+      255,
+      255
+    ],
+    "rim_exclusion_px": 10,
+    "blur_sigma_px": 0.7,
+    "blackhat_size_px": 19,
+    "blackhat_threshold": 8,
+    "closing_size_px": 3,
+    "minimum_loop_area_px2": 1000,
+    "minimum_face_area_px2": 100,
+    "smoothing_window_samples": 5,
+    "search_roi_xyxy": [
+      1918,
+      1032,
+      2178,
+      1201
+    ]
+  },
+  "retained_face_areas_px2": [
+    14733.0
+  ],
+  "points": 168,
+  "length_m": 0.16641229515227843,
+  "reprojection_rmse_px": 0.5953385609447863,
+  "closed_error_m": 0.0,
+  "frame": "robot_base",
+  "surface_height_board_m": 0.01660001277923584,
+  "held_out_marker_max_error_m": 0.00015211502446200428,
+  "max_point_spacing_m": 0.0009964808092951544,
+  "status": "image-derived path; marker hold-out and geometry checks passed",
+  "scope": "XYZ only; no needle orientation, IK, collision validation or contact motion"
+}

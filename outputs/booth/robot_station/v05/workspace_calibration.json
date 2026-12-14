@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "created_unix_s": 1797165696.3666737,
+  "image_resolution": [
+    2560,
+    1440
+  ],
+  "K": [
+    [
+      1234.7826385498047,
+      0.0,
+      1280.0
+    ],
+    [
+      0.0,
+      1234.7826862335205,
+      720.0
+    ],
+    [
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "distortion": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "H_undistorted_pixel_to_board_xy": [
+    [
+      -0.0009899957333502844,
+      0.0014532069253094056,
+      0.22099209987025092
+    ],
+    [
+      0.0009838524175589313,
+      0.001462647694042984,
+      -2.312184729612866
+    ],
+    [
+      -4.4443349598463016e-07,
+      0.002413509932692042,
+      1.0
+    ]
+  ],
+  "T_camera_board": [
+    [
+      -0.7093526417577631,
+      0.7048537625420117,
+      -5.53321953531416e-05,
+      -4.4051961911917715e-05
+    ],
+    [
+      0.47725110048112346,
+      0.4802394850625127,
+      -0.7359357472473048,
+      -5.019546496593556e-05
+    ],
+    [
+      -0.518700507731426,
+      -0.5220643738249734,
+      -0.6770513812569171,
+      0.6297137345419909
+    ],
+    [
+      0.0,
+      0.0,
+      0.0,
+      1.0
+    ]
+  ],
+  "marker_ids": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "reprojection_rmse_px": 0.6302926334034824,
+  "reprojection_max_px": 0.8976753484029384,
+  "correspondences": 16,
+  "valid": true,
+  "setup_assumptions": [
+    "Known base-to-board registration",
+    "Fixed intrinsics; no unreported crop/zoom",
+    "Planar rigid marker layout"
+  ],
+  "scope": "estimated from RGB pixels; fitting residual is not independent accuracy",
+  "source_image_sha256": "fb2c1566e7d0aabd3efce30d65991f4414b532e9313e7d60b0588f8c3043416c",
+  "camera": "R01_ZED_Left",
+  "config_sha256": "4c37587dd98e222783d0bddb6dfe71308a6bfefffcac463ea9d759dd9c3b74e0",
+  "intrinsics_sha256": "9e134b9fdd002a2a35569b62a5c82432859bc1e88bed6d180c1f2c497a38a5a0"
+}
