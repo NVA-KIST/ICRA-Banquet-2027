@@ -1,17 +1,21 @@
 # icra-2027-banquet
 
+
 ## 처음 실행하는 순서
 
-1. 아래 Python 환경을 준비한다.
-2. [자산 다운로드·해시 검사·외부 디스크 배치](scripts/assets/DELIVERY.md#다운로드와-확인)를 진행한다.
-3. 아래 개인 실행 파일 경로를 설정한다.
-4. [원본을 보존하는 Blender·Isaac 최소 데모](scripts/assets/DELIVERY.md#최소-데모)를 실행한다.
-5. [검증 절차](VALIDATION.md)에 따라 공통 CPU 검사와 필요한 자산·GPU 검사를 실행한다.
+1. 아래 Python 환경을 준비
+2. [자산 다운로드·해시 검사·외부 디스크 배치](scripts/assets/DELIVERY.md#다운로드와-확인)를 진행
+3. 아래 개인 실행 파일 경로를 설정
+4. [원본을 보존하는 Blender·Isaac 최소 데모](scripts/assets/DELIVERY.md#최소-데모)를 실행
+5. [검증 절차](VALIDATION.md)에 따라 공통 CPU 검사와 필요한 자산·GPU 검사를 실행
+
 
 자산 배포 버전은 `banquet-assets-20261214-r1`이다.\
 코드는 Git으로 받고 대용량 자산은 [팀 배포 폴더](https://drive.google.com/drive/folders/1crliTmphpqia1yQKnjB6hBLpHpmNeXM8)에서 별도로 받는다.\
 Ubuntu Google Drive 동기화 앱 없이 브라우저 다운로드로 준비할 수 있다.\
 기존 작업 PC의 D드라이브 연결과 개인 설정은 다시 설치하지 않는다.
+
+
 
 ## Python 환경 준비
 
