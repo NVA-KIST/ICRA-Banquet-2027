@@ -1,0 +1,445 @@
+{
+  "assets": [
+    {
+      "asset": "assets/booth/components/rear_monitor/v01/success.blend",
+      "output_dir": "outputs/booth/components/rear_monitor/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "success"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/rear_monitor/v01/estop.blend",
+      "output_dir": "outputs/booth/components/rear_monitor/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "estop"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/rear_monitor/v01/fail.blend",
+      "output_dir": "outputs/booth/components/rear_monitor/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "fail"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/branding/v01/doosan.blend",
+      "output_dir": "outputs/booth/components/branding/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "doosan"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/branding/v01/kist.blend",
+      "output_dir": "outputs/booth/components/branding/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "kist"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/branding/v01/seoul_maeryeogi.blend",
+      "output_dir": "outputs/booth/components/branding/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "seoul_maeryeogi"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/branding/v01/seoul_donghaengi.blend",
+      "output_dir": "outputs/booth/components/branding/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "seoul_donghaengi"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/branding/v01/daldona_sign.blend",
+      "output_dir": "outputs/booth/components/branding/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "daldona_sign"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/branding/v01/euljiro_sign.blend",
+      "output_dir": "outputs/booth/components/branding/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "euljiro_sign"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/neon/v01/umbrella.blend",
+      "output_dir": "outputs/booth/components/neon/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "umbrella"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/neon/v01/star.blend",
+      "output_dir": "outputs/booth/components/neon/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "star"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/neon/v01/triangle.blend",
+      "output_dir": "outputs/booth/components/neon/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "triangle"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/neon/v01/circle.blend",
+      "output_dir": "outputs/booth/components/neon/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "circle"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/neon/v01/square.blend",
+      "output_dir": "outputs/booth/components/neon/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "square"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/neon/v01/warning.blend",
+      "output_dir": "outputs/booth/components/neon/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "warning"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/neon/v01/power.blend",
+      "output_dir": "outputs/booth/components/neon/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "power"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/neon/v01/heart.blend",
+      "output_dir": "outputs/booth/components/neon/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "heart"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/neon/v01/exit.blend",
+      "output_dir": "outputs/booth/components/neon/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "exit"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/neon/v01/pink_bar.blend",
+      "output_dir": "outputs/booth/components/neon/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "pink_bar"
+      },
+      "preview_angles": [
+        0,
+        0
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/plastic_stool/v01/stool.blend",
+      "output_dir": "outputs/booth/components/plastic_stool/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "stool"
+      },
+      "preview_angles": [
+        25,
+        20
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    },
+    {
+      "asset": "assets/booth/components/dalgona_emblem/v01/emblem.blend",
+      "output_dir": "outputs/booth/components/dalgona_emblem/v01",
+      "closed": 1,
+      "output_names": {
+        "perspective": "emblem"
+      },
+      "preview_angles": [
+        25,
+        20
+      ],
+      "preview_resolution": [
+        900,
+        650
+      ],
+      "preview_background_rgb": [
+        35,
+        38,
+        44
+      ]
+    }
+  ]
+}

@@ -261,5 +261,100 @@
       187,
       189
     ]
+  },
+  "needle_angled_v04": {
+    "asset": "assets/tools/needle/with_camera/v04/needle_camera.blend",
+    "scene": "Needle_V04_Assembly",
+    "closed": 1,
+    "output_dir": "outputs/tools/needle/with_camera/v04",
+    "output_names": {
+      "front": "tool_front",
+      "diag": "tool_diag",
+      "perspective": "tool",
+      "animation": "compression"
+    }
+  },
+  "needle_workcell_angled_v04": {
+    "asset": "assets/tools/needle/with_camera/v04/workcell.blend",
+    "scene": "Needle_V04_Workcell",
+    "closed": 1,
+    "output_dir": "outputs/tools/needle/with_camera/v04",
+    "output_names": {
+      "front": "workcell_front",
+      "diag": "workcell_diag",
+      "perspective": "workcell",
+      "stereo_left": "inspection_left",
+      "stereo_right": "inspection_right",
+      "stereo_pair": "inspection_stereo",
+      "animation": "workcell_animation"
+    },
+    "camera_video_names": {
+      "D405_Left": "d405_left_animation",
+      "D405_Right": "d405_right_animation"
+    }
+  },
+  "needle_angled_v05": {
+    "asset": "assets/tools/needle/with_camera/v05/needle_camera.blend",
+    "scene": "Needle_V05_Assembly",
+    "closed": 1,
+    "output_dir": "outputs/tools/needle/with_camera/v05",
+    "output_names": {
+      "front": "tool_front",
+      "diag": "tool_diag",
+      "perspective": "tool",
+      "animation": "compression"
+    }
+  },
+  "needle_workcell_angled_v05": {
+    "asset": "assets/tools/needle/with_camera/v05/workcell.blend",
+    "scene": "Needle_V05_Workcell",
+    "closed": 1,
+    "output_dir": "outputs/tools/needle/with_camera/v05",
+    "output_names": {
+      "front": "workcell_front",
+      "diag": "workcell_diag",
+      "perspective": "workcell",
+      "stereo_left": "inspection_left",
+      "stereo_right": "inspection_right",
+      "stereo_pair": "inspection_stereo",
+      "animation": "workcell_animation"
+    },
+    "camera_video_names": {
+      "D405_Left": "d405_left_animation",
+      "D405_Right": "d405_right_animation"
+    }
+  },
+  "needle_angled_v06": {
+    "asset": "assets/tools/needle/with_camera/v06/needle_camera.blend",
+    "scene": "Needle_V06_Assembly",
+    "closed": 1,
+    "output_dir": "outputs/tools/needle/with_camera/v06",
+    "output_names": {
+      "front": "tool_front",
+      "diag": "tool_diag",
+      "perspective": "tool",
+      "animation": "compression"
+    },
+    "device": "CPU"
+  },
+  "needle_workcell_angled_v06": {
+    "asset": "assets/tools/needle/with_camera/v06/workcell.blend",
+    "scene": "Needle_V06_Workcell",
+    "closed": 1,
+    "output_dir": "outputs/tools/needle/with_camera/v06",
+    "output_names": {
+      "front": "workcell_front",
+      "diag": "workcell_diag",
+      "perspective": "workcell",
+      "stereo_left": "inspection_left",
+      "stereo_right": "inspection_right",
+      "stereo_pair": "inspection_stereo",
+      "animation": "workcell_animation"
+    },
+    "camera_video_names": {
+      "D405_Left": "d405_left_animation",
+      "D405_Right": "d405_right_animation"
+    },
+    "device": "CPU"
   }
 }

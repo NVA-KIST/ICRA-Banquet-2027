@@ -20,6 +20,8 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0,str(ROOT/"src"))
+from runtime_paths import resolve_executable
 PROFILE_FILE = ROOT / 'config/rendering/asset_previews.json'
 VIEWS = [(0, 15), (90, 15), (180, 15), (270, 15), (45, 70), (45, -70)]
 
@@ -75,11 +77,22 @@ def render_job(job):
     scene.frame_set(config.get('closed', scene.frame_current))
     exclude = set(config.get('exclude', []))
     mechanism = set(config.get('mechanism_hide', []))
+    def hide_from_preview(obj):
+        obj.hide_render = True
+        if obj.animation_data:
+            # A visibility action can otherwise unhide an excluded object
+            # when Blender reevaluates the scene at render time.
+            obj.driver_add('hide_render').driver.expression = 'True'
     for name in exclude | mechanism:
         if name not in scene.objects:
             raise ValueError(f'Object not found in scene {scene.name}: {name}')
     for name in exclude:
-        scene.objects[name].hide_render = True
+        hide_from_preview(scene.objects[name])
+    if config.get('include_prefixes'):
+        prefixes = tuple(config['include_prefixes'])
+        for obj in scene.objects:
+            if obj.type not in {'CAMERA', 'LIGHT'} and not obj.name.startswith(prefixes):
+                hide_from_preview(obj)
     if config.get('collection'):
         collection = bpy.data.collections.get(config['collection'])
         if collection is None or not any(c == collection for c in scene.collection.children_recursive):
@@ -88,7 +101,7 @@ def render_job(job):
         include = set(collection.all_objects)
         for obj in scene.objects:
             if obj not in include:
-                obj.hide_render = True
+                hide_from_preview(obj)
 
     # Respect nested collection render visibility when finding drawable geometry.
     visible = set()
@@ -119,7 +132,14 @@ def render_job(job):
                 continue
             if not instance.show_self:
                 continue
-            points.extend(instance.matrix_world @ Vector(p) for p in obj.bound_box)
+            if obj.type in {'CURVE', 'FONT'}:
+                # Reopened Blender 5.3 curves can report a conservative box
+                # padded by a metre. Fit the rendered surface instead.
+                mesh = obj.to_mesh()
+                points.extend(instance.matrix_world @ v.co for v in mesh.vertices)
+                obj.to_mesh_clear()
+            else:
+                points.extend(instance.matrix_world @ Vector(p) for p in obj.bound_box)
         if not points:
             raise ValueError('No visible renderable geometry. Check scene, collection and exclusions.')
         lo = Vector([min(p[i] for p in points) for i in range(3)])
@@ -164,7 +184,11 @@ def render_job(job):
         camera = bpy.data.objects.new('Preview_Camera', camera_data)
         scene.collection.objects.link(camera)
     scene.camera = camera
-    scene.render.engine = 'BLENDER_EEVEE'
+    scene.render.engine = config.get('preview_engine', 'BLENDER_EEVEE')
+    if scene.render.engine == 'CYCLES':
+        scene.cycles.device = config.get('preview_device', 'CPU')
+        scene.cycles.samples = config.get('preview_samples', 24)
+        scene.cycles.use_denoising = True
     scene.render.use_compositing = False
     scene.render.use_sequencer = False
     scene.render.use_border = False
@@ -294,7 +318,9 @@ def render_job(job):
             azimuth = (azimuth + offset) % 360
             path = render(f'{style}_{index}', azimuth, elevation)
             manifest[style].append(dict(file=str(path), azimuth_deg=azimuth, elevation_deg=elevation))
-    render('perspective', 35, 40, 1200, 1000)
+    angles = config.get('preview_angles', [35, 40])
+    resolution = config.get('preview_resolution', [1200, 1000])
+    render('perspective', *angles, *resolution)
     manifest['single'].append('perspective')
     if config.get('opened') is not None:
         scene.frame_set(config['opened'])
@@ -426,6 +452,35 @@ def render_captures(job):
             scene.cycles.device = 'GPU'
     except (TypeError, RuntimeError):
         pass
+    if profile.get('device') == 'CPU':
+        scene.cycles.device = 'CPU'
+    if profile.get('light_energy_scale') is not None:
+        for obj in scene.objects:
+            if obj.type == 'LIGHT':
+                obj.data = obj.data.copy()
+                obj.data.energy *= profile['light_energy_scale']
+    if profile.get('background_rgb'):
+        # Only camera rays see the neutral background; lighting is preserved.
+        scene.world = scene.world.copy()
+        nodes, links = scene.world.node_tree.nodes, scene.world.node_tree.links
+        output_node = next(n for n in nodes if n.type == 'OUTPUT_WORLD')
+        original = output_node.inputs['Surface'].links[0].from_socket
+        ray = nodes.new('ShaderNodeLightPath')
+        bg = nodes.new('ShaderNodeBackground')
+        def linear(v):
+            v = v / 255
+            return v / 12.92 if v <= .04045 else ((v + .055) / 1.055) ** 2.4
+        bg.inputs['Color'].default_value = (*map(linear, profile['background_rgb']), 1)
+        mix = nodes.new('ShaderNodeMixShader')
+        links.new(ray.outputs['Is Camera Ray'], mix.inputs[0])
+        links.new(original, mix.inputs[1])
+        links.new(bg.outputs[0], mix.inputs[2])
+        links.new(mix.outputs[0], output_node.inputs['Surface'])
+        scene.view_settings.view_transform = 'Standard'
+        scene.view_settings.look = 'None'
+        scene.view_settings.exposure = 0
+        scene.view_settings.gamma = 1
+        scene.render.film_transparent = False
     scene.render.image_settings.file_format = 'JPEG'
     scene.render.image_settings.quality = 95
     output = Path(job['output'])
@@ -457,6 +512,18 @@ def render_captures(job):
         scene.frame_start = video.get('first_frame', scene.frame_start)
         scene.frame_end = video.get('last_frame', scene.frame_end)
         scene.frame_step = 1
+        scene.render.fps = video.get('fps', 24)
+        if video.get('orbit_degrees'):
+            from mathutils import Vector, Matrix
+            import math
+            cam = scene.camera
+            start = cam.location.copy()
+            target = Vector(video['orbit_target'])
+            for frame, angle in [(scene.frame_start, 0), (scene.frame_end, video['orbit_degrees'])]:
+                cam.location = target + Matrix.Rotation(math.radians(angle), 3, 'Z') @ (start - target)
+                cam.rotation_euler = (target - cam.location).to_track_quat('-Z', 'Y').to_euler()
+                cam.keyframe_insert('location', frame=frame)
+                cam.keyframe_insert('rotation_euler', frame=frame)
         scene.render.fps_base = 1
         scene.render.film_transparent = False
         if hasattr(scene.render.image_settings, 'media_type'):
@@ -478,6 +545,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     group = parser.add_mutually_exclusive_group()
     group.add_argument('--asset', type=Path, help='Any .blend asset path')
+    group.add_argument('--batch-config', type=Path, help='JSON asset profiles to render sequentially')
     group.add_argument('--version', choices=['v1', 'v2', 'all'], help='Compatibility shortcut for fixture profiles')
     group.add_argument('--captures', type=Path, help='JSON camera/frame capture list; preserves authored scene lighting')
     group.add_argument('--compose-videos', nargs=2, type=Path, metavar=('OVERVIEW', 'CAMERA'), help='Compose two existing synchronized videos side by side')
@@ -492,7 +560,7 @@ def main(argv=None):
     parser.add_argument('--output', type=Path, help='Result directory, a JPG for single views, or an MP4 for --video; project paths must be under outputs/')
     parser.add_argument('--video', action='store_true', help='Render the full timeline as a 1280x720 H.264 MP4 at 24 fps')
     parser.add_argument('--single', action='store_true', help='Render only perspective.jpg, skipping multi-view sheets')
-    parser.add_argument('--blender', default='blender')
+    parser.add_argument('--blender')
     parser.add_argument('--job', type=Path, help=argparse.SUPPRESS)
     args = parser.parse_args(argv)
     if args.job:
@@ -507,8 +575,10 @@ def main(argv=None):
     # GUI previews also occupy the GPU; reject overlapping application instances.
     for proc in Path('/proc').iterdir():
         if not proc.name.isdigit() or int(proc.name)==os.getpid():continue
-        try:exe=(proc/'cmdline').read_bytes().split(b'\0')[0].decode()
+        try:cmd=(proc/'cmdline').read_bytes();exe=cmd.split(b'\0')[0].decode()
         except (OSError,UnicodeError):continue
+        # The ROS 2 CLI daemon runs on Isaac's Python but never uses the GPU.
+        if b'ros2cli.daemon' in cmd:continue
         if Path(exe).name=='blender' or '/isaacsim/kit/' in exe:
             parser.error(f'Close existing Blender/Isaac Sim process first: {proc.name}')
     if args.captures:
@@ -517,9 +587,7 @@ def main(argv=None):
         if not asset.is_file() or asset.suffix != '.blend':
             parser.error(f'Existing .blend required: {asset}')
         output = resolve_output(asset, profile, args.output)
-        executable = shutil.which(args.blender)
-        if not executable:
-            parser.error(f'Blender executable not found: {args.blender}')
+        executable = resolve_executable('blender',args.blender)
         with tempfile.TemporaryDirectory(prefix='icra-captures-') as temporary:
             job_file = Path(temporary) / 'job.json'
             job_file.write_text(json.dumps({'capture_profile': profile, 'output': str(output)}))
@@ -540,9 +608,7 @@ def main(argv=None):
             parser.error('Composite output must differ from its inputs')
         if output.is_relative_to(ROOT) and not output.is_relative_to(ROOT / 'outputs'):
             parser.error('Project render results must be under outputs/')
-        executable = shutil.which(args.blender)
-        if not executable:
-            parser.error(f'Blender executable not found: {args.blender}')
+        executable = resolve_executable('blender',args.blender)
         output.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(prefix='icra-video-compose-') as temporary:
             staged = Path(temporary) / 'composite.mp4'
@@ -563,8 +629,8 @@ def main(argv=None):
             pending.replace(output)
         print(f'Saved synchronized composite: {output}')
         return
-    if not args.asset and not args.version:
-        parser.error('Specify --asset or --version')
+    if not args.asset and not args.version and not args.batch_config:
+        parser.error('Specify --asset, --version or --batch-config')
     if args.crop and (not args.camera or args.video or args.compose_videos):
         parser.error('--crop requires --camera for a still image')
     if args.video and args.frame is not None:
@@ -578,6 +644,12 @@ def main(argv=None):
     profiles = json.loads(PROFILE_FILE.read_text()) if PROFILE_FILE.exists() else {}
     chosen = [profiles[v] for v in ['v1', 'v2']] if args.version == 'all' else (
         [profiles[args.version]] if args.version else [])
+    if args.batch_config:
+        chosen = json.loads(args.batch_config.read_text())['assets']
+        if not chosen:
+            parser.error('Batch profile contains no assets')
+        if len(chosen) > 1 and args.output:
+            parser.error('A batch with multiple assets must use its configured output paths')
     if args.asset:
         asset = args.asset.resolve()
         matched = next((p for p in profiles.values()
@@ -585,9 +657,7 @@ def main(argv=None):
                                for name in [p['asset'], *p.get('aliases', [])])), {})
         chosen = [{**matched, 'asset': str(asset)}]
     from PIL import Image, ImageDraw, ImageFont  # preflight before rendering
-    executable = shutil.which(args.blender)
-    if not executable:
-        parser.error(f'Blender executable not found: {args.blender}')
+    executable = resolve_executable('blender',args.blender)
     jobs = []
     for profile in chosen:
         asset = (ROOT / profile['asset']).resolve()

@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "release_id": "banquet-assets-20261214-r1",
+  "roots": [
+    "assets/booth",
+    "assets/tools",
+    "assets/dalgona",
+    "assets/robots",
+    "assets/grippers",
+    "assets/cameras"
+  ],
+  "exclude_names": ["__pycache__", "*.pyc", "*.blend[0-9]*", ".DS_Store"]
+}

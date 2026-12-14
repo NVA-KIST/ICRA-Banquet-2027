@@ -1,0 +1,183 @@
+{
+  "schema_version": 1,
+  "release_id": "banquet-assets-20261214-r1",
+  "delivery": "Google Drive shared project folder",
+  "folder_url": "https://drive.google.com/drive/folders/1crliTmphpqia1yQKnjB6hBLpHpmNeXM8",
+  "status": "uploaded_verified",
+  "file_count": 486,
+  "uncompressed_bytes": 2584212070,
+  "archive": {
+    "name": "banquet-assets-20261214-r1.tar.gz",
+    "size": 1777737218,
+    "sha256": "36dd8da5a5386ff0f8071e6ec9486dfc640411a19b1770eb9ec122a3c9553524"
+  },
+  "parts": [
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-000",
+      "size": 100663296,
+      "sha256": "3343b3092e87725306f4baeabfe1d0a61dbd4a986aee37e1a256ae77e340f33e",
+      "md5": "81c002ff8831ea4215b50ce34303cbd9",
+      "drive_id": "1y6ri3uP_-rxFgPpFZTlLpvguxkaXSY6Q",
+      "url": "https://drive.google.com/file/d/1y6ri3uP_-rxFgPpFZTlLpvguxkaXSY6Q/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-001",
+      "size": 100663296,
+      "sha256": "144a5b29d5f08ca02a1c74c75531b0496fb7913c093b60bdfe4de7bbb245ed37",
+      "md5": "387f7345827c72d79ac51286580ab888",
+      "drive_id": "1OkTigZjdZcy261JGUFR6iwddtJwVkze-",
+      "url": "https://drive.google.com/file/d/1OkTigZjdZcy261JGUFR6iwddtJwVkze-/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-002",
+      "size": 100663296,
+      "sha256": "37200b136b72fcc564b55dd493a9c7fa35afce14a1b45b5a2c2fbdff68c30289",
+      "md5": "36bc8e54ea4bc57c0bc5d51fb7f7810f",
+      "drive_id": "171oV4WopoXo59dGP7hzJDg885VLCzzWX",
+      "url": "https://drive.google.com/file/d/171oV4WopoXo59dGP7hzJDg885VLCzzWX/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-003",
+      "size": 100663296,
+      "sha256": "48ba2841d9c05cf8b71a573a946a9a576b94626d804590273191335d11229125",
+      "md5": "203857b4c0d51baced41313ab6c79398",
+      "drive_id": "1hfmg0u0s9YMsE9JvxsPUO5Mul2ONUH2L",
+      "url": "https://drive.google.com/file/d/1hfmg0u0s9YMsE9JvxsPUO5Mul2ONUH2L/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-004",
+      "size": 100663296,
+      "sha256": "badc025b66d00dbf17a43b7810eaf9c3bcecaad1841c8b4eaefc590122558cd6",
+      "md5": "55ce7759077dfad855aade1dafbf9a25",
+      "drive_id": "14Q6cAelrt31K2KCr4jzcql0pZkmSmPwu",
+      "url": "https://drive.google.com/file/d/14Q6cAelrt31K2KCr4jzcql0pZkmSmPwu/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-005",
+      "size": 100663296,
+      "sha256": "611bc56cda248961e1536adb5be07046fae92eb3505ae420ae8f3f6143529167",
+      "md5": "7a1a31dc149dc4e0674d0228f7dbae9f",
+      "drive_id": "1oPfJday58cYsTMiEt1iT98uw71hlOeND",
+      "url": "https://drive.google.com/file/d/1oPfJday58cYsTMiEt1iT98uw71hlOeND/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-006",
+      "size": 100663296,
+      "sha256": "6441dac5928e8b4d5682c38245cc4c862b7d9079c5076b66c987d35bd920902e",
+      "md5": "df8a1c2961a296975125f2db39506460",
+      "drive_id": "1yH7RWJq7OzkRfEVfh6dXXa3HZAWLsjBE",
+      "url": "https://drive.google.com/file/d/1yH7RWJq7OzkRfEVfh6dXXa3HZAWLsjBE/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-007",
+      "size": 100663296,
+      "sha256": "8f23e7084548cca88d10a53263ec1b405bada9bf920f2f90c37dc969e16a9e27",
+      "md5": "8355eb421502c377269413be0e539f0d",
+      "drive_id": "1z9hkpCl8ntxQRyAvIHy9KNL2aflGWFOK",
+      "url": "https://drive.google.com/file/d/1z9hkpCl8ntxQRyAvIHy9KNL2aflGWFOK/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-008",
+      "size": 100663296,
+      "sha256": "baa4aaa5852ddd667cdfb53036cfd1f76eba23e59ee0f26258746249a0255330",
+      "md5": "6d1fb4fecf9ae0fc258fdefc227d8e5a",
+      "drive_id": "1AfgYANxsLJOolz5bJIPHkFYr4O8Pz-gv",
+      "url": "https://drive.google.com/file/d/1AfgYANxsLJOolz5bJIPHkFYr4O8Pz-gv/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-009",
+      "size": 100663296,
+      "sha256": "270db00673900df02edd6938b935dd8c1e2e07d7dec68525de0255b200f3ce69",
+      "md5": "5b1c34be9527b29df57a7e6065c2e460",
+      "drive_id": "1GKh9NHRcTTPbL_l4E9oAvlzBeEerNkIn",
+      "url": "https://drive.google.com/file/d/1GKh9NHRcTTPbL_l4E9oAvlzBeEerNkIn/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-010",
+      "size": 100663296,
+      "sha256": "2bd405714d9631915dbb3c4739a044ff05858ce4aa5c540a9de53d2ec78d4ef3",
+      "md5": "8a725d7f4c62aba14f0f41db2aad948f",
+      "drive_id": "1MZLLzJxMmoLGF86iSuBcpd3wkDimv7b-",
+      "url": "https://drive.google.com/file/d/1MZLLzJxMmoLGF86iSuBcpd3wkDimv7b-/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-011",
+      "size": 100663296,
+      "sha256": "6d2ba2828f84aa22c816b62764441727425649400966c8fd3105449bcf59207f",
+      "md5": "617f77c133a6e36a719584f8299d533f",
+      "drive_id": "1GBYz_chp-73mZ3i6WWbZlhCl5dASTnSY",
+      "url": "https://drive.google.com/file/d/1GBYz_chp-73mZ3i6WWbZlhCl5dASTnSY/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-012",
+      "size": 100663296,
+      "sha256": "7e672b14fb0b2812ea307d23b1b48264aef997936f560f521ca33b8d4ef1708d",
+      "md5": "8a2509a74367b4adbdb748c32396a231",
+      "drive_id": "1uIeND_hTI_Aqr2hT3H6WcY7Kpwwh5V2t",
+      "url": "https://drive.google.com/file/d/1uIeND_hTI_Aqr2hT3H6WcY7Kpwwh5V2t/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-013",
+      "size": 100663296,
+      "sha256": "79f6e9dbebaa603665df38130e6d9ca98b032cdac71900b0881c7780eb33a943",
+      "md5": "2b6dc7acb48507dc1a11f5664d70154c",
+      "drive_id": "1cKjnfzVgwH3v1XlOdk83ztQpR_r_1mIw",
+      "url": "https://drive.google.com/file/d/1cKjnfzVgwH3v1XlOdk83ztQpR_r_1mIw/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-014",
+      "size": 100663296,
+      "sha256": "6e1fac6538e3652e9f268a607c81a050ed3f5fa0f6e815e1e45f5bf9c0e1f9a9",
+      "md5": "731e1a1d105d58cbaa5824c63234201e",
+      "drive_id": "1J5tKlntlS_YV1eTEQvOjL5QtF1Jayn3s",
+      "url": "https://drive.google.com/file/d/1J5tKlntlS_YV1eTEQvOjL5QtF1Jayn3s/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-015",
+      "size": 100663296,
+      "sha256": "febf3de7fce92043ad84d76fb9eb86530797b325b2f05870f4f32c605c149710",
+      "md5": "d06dc03acab29034f0789018a7ffe379",
+      "drive_id": "1PYvEnEWoEoNJjBX41xPwjnoXeGBsL21L",
+      "url": "https://drive.google.com/file/d/1PYvEnEWoEoNJjBX41xPwjnoXeGBsL21L/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-016",
+      "size": 100663296,
+      "sha256": "ce6745f9d97d665c02c92c777051a999401868d04e91d8babf398766fd738472",
+      "md5": "d4f20479bcf9d7d53f1e63633f44a963",
+      "drive_id": "11wEzM7DfcvUvn1IxSWCFMKcrjbetso6v",
+      "url": "https://drive.google.com/file/d/11wEzM7DfcvUvn1IxSWCFMKcrjbetso6v/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    },
+    {
+      "name": "banquet-assets-20261214-r1.tar.gz.part-017",
+      "size": 66461186,
+      "sha256": "4724a9841f0af10e8ecdf55a81e34710c4b4d65969cebc80d3ec13f28d704d0d",
+      "md5": "43b4f1ea18a58c5917203dfbc4711202",
+      "drive_id": "1C9KEYwv34e0lqSP6jwREtJRsfjN0K5I0",
+      "url": "https://drive.google.com/file/d/1C9KEYwv34e0lqSP6jwREtJRsfjN0K5I0/view?usp=drivesdk",
+      "remote_sha256_verified": true
+    }
+  ],
+  "folder_path": "프로젝트-ICRA Demo/Banquet Asset Releases/banquet-assets-20261214-r1",
+  "manifest": {
+    "name": "banquet-assets-20261214-r1.manifest.json",
+    "url": "https://drive.google.com/file/d/1xBX_7ixRe3CicmH8RnQhLuAFl04kMYaJ/view?usp=drivesdk"
+  }
+}

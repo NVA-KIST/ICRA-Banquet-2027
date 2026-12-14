@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build/render the experimental measured-path robot station in either simulator."""
+"""Run measured-path scenes, physical joint-state validation, or bundled ROS 2 CLI."""
 import argparse
 import json
 import os
@@ -7,15 +7,29 @@ from pathlib import Path
 import subprocess
 import sys
 ROOT=Path(__file__).resolve().parents[1]
-p=argparse.ArgumentParser(description=__doc__)
-p.add_argument('stage',choices=['build','stills','video','export','isaac','encode','compose','finish'])
-p.add_argument('--config',default=str(ROOT/'config/path/ros_path_station.json'))
-p.add_argument('--blender',default=os.environ.get('BLENDER_BIN','/snap/blender/current/blender'))
-p.add_argument('--isaac-python',default=str(Path(os.environ.get('ISAAC_SIM_DIR',str(Path.home()/'isaacsim')))/'python.sh'))
+sys.path.insert(0,str(ROOT/'src'))
+from runtime_paths import resolve_executable
+p=argparse.ArgumentParser(description=__doc__,add_help=not (len(sys.argv)>1 and sys.argv[1]=='ros2'))
+p.add_argument('stage',choices=['build','stills','video','export','isaac','encode','compose','finish','joint-states','zed-capture','ros2'])
+p.add_argument('--config',default=None)
+p.add_argument('--blender')
+p.add_argument('--isaac-python')
+p.add_argument('--zed-python')
 p.add_argument('--headless',action='store_true')
 p.add_argument('--keep-open',action='store_true')
 p.add_argument('--engine',choices=['blender','isaacsim','all'],default='all')
-a=p.parse_args();config=str(Path(a.config).resolve());C=json.loads(Path(config).read_text());out=ROOT/C['output']
+a,remaining=p.parse_known_args()
+if remaining and a.stage!='ros2':p.error('unrecognized arguments: '+' '.join(remaining))
+if a.stage in ('build','stills','video','export','finish'):
+ a.blender=resolve_executable('blender',a.blender)
+if a.stage in ('ros2','zed-capture','joint-states','isaac','finish'):
+ a.isaac_python=resolve_executable('isaac_python',a.isaac_python)
+if a.stage=='ros2':
+ sys.path.insert(0,str(ROOT/'src'))
+ from path_experiments.physics_joint_states import ros_cli
+ sys.exit(ros_cli(a.isaac_python,remaining))
+default_config=({'joint-states':'config/robots/m1013_joint_states.json','zed-capture':'config/cameras/zed_rotation_capture.json'}.get(a.stage,'config/path/ros_path_station.json'))
+config=str(Path(a.config or ROOT/default_config).resolve());C=json.loads(Path(config).read_text());out=ROOT/C['output']
 if a.stage=='finish':
  import fcntl
  from datetime import datetime
@@ -35,7 +49,17 @@ if a.stage=='finish':
    subprocess.run([sys.executable,__file__,stage,'--config',config,'--blender',a.blender,'--isaac-python',a.isaac_python,'--engine',engine]+(['--headless'] if a.headless else []),cwd=ROOT,stdout=f,stderr=subprocess.STDOUT,check=True)
  subprocess.run([sys.executable,str(ROOT/'src/path_experiments/ros_path_station_report.py'),'--config',config],cwd=ROOT,check=True)
  sys.exit(0)
-if a.stage in ['build','stills','video','export']:
+if a.stage=='zed-capture':
+ ros=Path(a.isaac_python).resolve().parent/'exts/isaacsim.ros2.core/jazzy'
+ for key,suffix in [('PYTHONPATH','rclpy'),('LD_LIBRARY_PATH','lib'),('AMENT_PREFIX_PATH','')]:
+  os.environ[key]=str(ros/suffix)+os.pathsep+os.environ.get(key,'')
+ os.environ['ROS_DISTRO']='jazzy';os.environ['RMW_IMPLEMENTATION']='rmw_fastrtps_cpp'
+ cmd=[resolve_executable('zed_python',a.zed_python),str(ROOT/'src/path_experiments/zed_capture.py'),'--config',config]
+elif a.stage=='joint-states':
+ cmd=[a.isaac_python,str(ROOT/'src/path_experiments/physics_joint_states.py'),'--config',config]
+ if a.headless:cmd.append('--headless')
+ if a.keep_open:cmd.append('--keep-open')
+elif a.stage in ['build','stills','video','export']:
  cmd=[a.blender,'-b','-noaudio','--python-exit-code','1','--python',str(ROOT/'src/path_experiments/ros_path_station_blender.py'),'--','--config',config,'--mode',a.stage]
 elif a.stage=='isaac':
  cmd=[a.isaac_python,str(ROOT/'src/path_experiments/ros_path_station_isaac.py'),'--config',config,'--video']
@@ -86,6 +110,7 @@ for proc in Path('/proc').iterdir():
  try:
   argv=(proc/'cmdline').read_bytes().split(b'\0');executable=argv[0].decode()
  except (OSError,UnicodeError):continue
+ if any(b'ros2cli' in arg for arg in argv):continue
  if Path(executable).name=='blender' or '/isaacsim/kit/' in executable:
   conflicts.append({'pid':int(proc.name),'executable':executable})
 if conflicts:raise SystemExit('Close existing Blender/Isaac Sim processes before rendering: '+json.dumps(conflicts))
