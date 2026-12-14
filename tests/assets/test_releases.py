@@ -101,5 +101,85 @@ class ReleaseTests(unittest.TestCase):
         self.assertEqual((self.output / 'SHA256SUMS').read_bytes(), (second / 'SHA256SUMS').read_bytes())
 
 
+class GroupedReleaseTests(unittest.TestCase):
+    def setUp(self):
+        ReleaseTests.setUp(self)
+        self.config.update(layout='by_group', roots=['assets/booth', 'assets/cameras'])
+        camera = self.root / 'assets/cameras'
+        camera.mkdir()
+        (camera / 'camera.usdc').write_bytes(b'camera model')
+
+    def test_independent_packages_extract_together_without_manifest_collision(self):
+        result = create(self.root, self.config, self.output)
+        catalog = read_json(self.output / 'catalog.json')
+        self.assertEqual(result['file_count'], 3)
+        self.assertEqual([g['group'] for g in catalog['groups']], ['booth', 'cameras'])
+        receiver = self.base / 'receiver'
+        receiver.mkdir()
+        for group in catalog['groups']:
+            name = group['group']
+            archive_path = self.output / group['archive']['path']
+            self.assertEqual(hashlib.sha256(archive_path.read_bytes()).hexdigest(), group['archive']['sha256'])
+            self.assertEqual(archive_path.stat().st_size, group['archive']['size'])
+            with tarfile.open(archive_path) as archive:
+                self.assertTrue(all(m.isfile() for m in archive.getmembers()))
+                self.assertTrue(all(m.name.startswith(f'assets/{name}/') or m.name == f'.asset-release-manifests/demo-r1/{name}.json' for m in archive.getmembers()))
+                archive.extractall(receiver, filter='data')
+            manifest = read_json(self.output / group['manifest']['path'])
+            self.assertEqual(manifest['roots'], [f'assets/{name}'])
+            self.assertTrue(verify(receiver, manifest)['passed'])
+            self.assertEqual((receiver / f'.asset-release-manifests/demo-r1/{name}.json').read_bytes(), (self.output / group['manifest']['path']).read_bytes())
+        (receiver / 'assets/booth/scene.blend').unlink()
+        self.assertTrue(verify(receiver, read_json(self.output / 'cameras/cameras.manifest.json'))['passed'])
+        self.assertFalse(verify(receiver, read_json(self.output / 'booth/booth.manifest.json'))['passed'])
+
+    def test_subset_does_not_require_unselected_assets(self):
+        import shutil
+        shutil.rmtree(self.root / 'assets/cameras')
+        result = create(self.root, self.config, self.output, groups=['booth'])
+        self.assertEqual([g['group'] for g in result['groups']], ['booth'])
+        self.assertFalse((self.output / 'cameras').exists())
+        receiver = self.base / 'receiver'
+        receiver.mkdir()
+        with tarfile.open(self.output / result['groups'][0]['archive']['path']) as archive:
+            archive.extractall(receiver, filter='data')
+        self.assertTrue(verify(receiver, read_json(self.output / 'booth/booth.manifest.json'))['passed'])
+
+    def test_invalid_selection_rejected(self):
+        for selection in [[], ['booth', 'booth'], ['missing'], ['../booth']]:
+            with self.subTest(selection=selection), self.assertRaises(ValueError):
+                create(self.root, self.config, self.output, groups=selection)
+        self.assertFalse(self.output.exists())
+
+    def test_existing_grouped_release_is_not_changed(self):
+        create(self.root, self.config, self.output)
+        before = {p.relative_to(self.output): p.read_bytes() for p in self.output.rglob('*') if p.is_file()}
+        (self.source / 'scene.blend').write_bytes(b'new content')
+        with self.assertRaisesRegex(ValueError, 'overwrite'):
+            create(self.root, self.config, self.output)
+        after = {p.relative_to(self.output): p.read_bytes() for p in self.output.rglob('*') if p.is_file()}
+        self.assertEqual(before, after)
+
+    def test_later_package_failure_publishes_nothing(self):
+        (self.root / 'assets/cameras/camera.usdc').write_text('version https://git-lfs.github.com/spec/v1\n')
+        with self.assertRaisesRegex(ValueError, 'LFS pointer'):
+            create(self.root, self.config, self.output)
+        self.assertFalse(self.output.exists())
+        self.assertFalse(list(self.base.glob('.asset-release-*')))
+
+    def test_previously_packed_group_change_is_rejected(self):
+        from assets import releases
+        original = releases._create_single
+        def mutate(root, config, output, group=None):
+            result = original(root, config, output, group)
+            if group == 'cameras':
+                (self.source / 'scene.blend').write_bytes(b'changed earlier group')
+            return result
+        with patch.object(releases, '_create_single', mutate), self.assertRaisesRegex(ValueError, 'changed'):
+            create(self.root, self.config, self.output)
+        self.assertFalse(self.output.exists())
+        self.assertFalse(list(self.base.glob('.asset-release-*')))
+
+
 if __name__ == '__main__':
     unittest.main()

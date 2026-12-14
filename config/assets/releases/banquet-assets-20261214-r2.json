@@ -1,0 +1,555 @@
+{
+  "schema_version": 1,
+  "release_id": "banquet-assets-20261214-r2",
+  "layout": "by_group",
+  "folder_url": "https://drive.google.com/drive/folders/1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow",
+  "source_file_count": 490,
+  "regular_file_count": 486,
+  "backup_file_count": 4,
+  "category_folders": {
+    "booth": {
+      "success": true,
+      "id": "12XCloL1rTQm4VTD_2Gg83rwVL4j-UFEk",
+      "url": "https://drive.google.com/drive/folders/12XCloL1rTQm4VTD_2Gg83rwVL4j-UFEk",
+      "title": "booth",
+      "parent_id": "1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow"
+    },
+    "tools": {
+      "success": true,
+      "id": "11pOoywrlxIIB8cjjvbNWk7Nw8HMYROWI",
+      "url": "https://drive.google.com/drive/folders/11pOoywrlxIIB8cjjvbNWk7Nw8HMYROWI",
+      "title": "tools",
+      "parent_id": "1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow"
+    },
+    "dalgona": {
+      "success": true,
+      "id": "1D-I88O8uM4NNAq6V9iMUTrmoE_WtqAoI",
+      "url": "https://drive.google.com/drive/folders/1D-I88O8uM4NNAq6V9iMUTrmoE_WtqAoI",
+      "title": "dalgona",
+      "parent_id": "1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow"
+    },
+    "robots": {
+      "success": true,
+      "id": "15alL3NHpFdr-eiCIARw4WvF7yAaUElta",
+      "url": "https://drive.google.com/drive/folders/15alL3NHpFdr-eiCIARw4WvF7yAaUElta",
+      "title": "robots",
+      "parent_id": "1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow"
+    },
+    "grippers": {
+      "success": true,
+      "id": "1ftD2F_u4Rn-YXT6U47urO4NuJSD1scN3",
+      "url": "https://drive.google.com/drive/folders/1ftD2F_u4Rn-YXT6U47urO4NuJSD1scN3",
+      "title": "grippers",
+      "parent_id": "1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow"
+    },
+    "cameras": {
+      "success": true,
+      "id": "1YOzgKdrnHHUaEBANy_wqcM_5CmUbktOT",
+      "url": "https://drive.google.com/drive/folders/1YOzgKdrnHHUaEBANy_wqcM_5CmUbktOT",
+      "title": "cameras",
+      "parent_id": "1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow"
+    }
+  },
+  "transport_files": [
+    {
+      "group": "booth",
+      "name": "banquet-assets-20261214-r2-booth.tar.gz.part-000",
+      "size": 100663296,
+      "sha256": "3343b3092e87725306f4baeabfe1d0a61dbd4a986aee37e1a256ae77e340f33e",
+      "id": "1lDQo7eDekKqEmW9xfIknDm3CuLQTTdQN",
+      "url": "https://drive.google.com/file/d/1lDQo7eDekKqEmW9xfIknDm3CuLQTTdQN/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "booth",
+      "name": "banquet-assets-20261214-r2-booth.tar.gz.part-001",
+      "size": 100663296,
+      "sha256": "144a5b29d5f08ca02a1c74c75531b0496fb7913c093b60bdfe4de7bbb245ed37",
+      "id": "1CgknOc9qK8V7LjKafhlYi1UJ5FIi1TzM",
+      "url": "https://drive.google.com/file/d/1CgknOc9qK8V7LjKafhlYi1UJ5FIi1TzM/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "booth",
+      "name": "banquet-assets-20261214-r2-booth.tar.gz.part-002",
+      "size": 100663296,
+      "sha256": "37200b136b72fcc564b55dd493a9c7fa35afce14a1b45b5a2c2fbdff68c30289",
+      "id": "1mGXc6MdFiYyc2LAVi7NhUfjFeDM0VdXi",
+      "url": "https://drive.google.com/file/d/1mGXc6MdFiYyc2LAVi7NhUfjFeDM0VdXi/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "booth",
+      "name": "banquet-assets-20261214-r2-booth.tar.gz.part-003",
+      "size": 100663296,
+      "sha256": "48ba2841d9c05cf8b71a573a946a9a576b94626d804590273191335d11229125",
+      "id": "1rPNNjXRHcEpvQsitxP4_rKHkSf73lAfV",
+      "url": "https://drive.google.com/file/d/1rPNNjXRHcEpvQsitxP4_rKHkSf73lAfV/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "booth",
+      "name": "banquet-assets-20261214-r2-booth.tar.gz.part-004",
+      "size": 100663296,
+      "sha256": "badc025b66d00dbf17a43b7810eaf9c3bcecaad1841c8b4eaefc590122558cd6",
+      "id": "1wsGjwK-xtvPOEn_Ipj1Gj2BP36d34hn6",
+      "url": "https://drive.google.com/file/d/1wsGjwK-xtvPOEn_Ipj1Gj2BP36d34hn6/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "booth",
+      "name": "banquet-assets-20261214-r2-booth.tar.gz.part-005",
+      "size": 100663296,
+      "sha256": "611bc56cda248961e1536adb5be07046fae92eb3505ae420ae8f3f6143529167",
+      "id": "1E2gtI6_VqSse4vk-GeWnNiLB7n9b8-Zo",
+      "url": "https://drive.google.com/file/d/1E2gtI6_VqSse4vk-GeWnNiLB7n9b8-Zo/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "booth",
+      "name": "banquet-assets-20261214-r2-booth.tar.gz.part-006",
+      "size": 61897274,
+      "sha256": "4492e737c7ba86229fb773fc4c1db913f4e2394009e4c5d7f8b5fbeede9133bf",
+      "id": "1aN8SrEelHoxyI9bDbP6vhK5LpKqgnrpA",
+      "url": "https://drive.google.com/file/d/1aN8SrEelHoxyI9bDbP6vhK5LpKqgnrpA/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "booth",
+      "name": "PARTS.sha256",
+      "size": 805,
+      "sha256": "c454a63b8e27e4b9e22e1b1a7909db61dacdce5d886cfcb7bddb54b630de12d8",
+      "id": "11kZzEqsLoXTCHI74FvdxnSATiMmot8sd",
+      "url": "https://drive.google.com/file/d/11kZzEqsLoXTCHI74FvdxnSATiMmot8sd/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "booth",
+      "name": "booth.manifest.json",
+      "size": 34507,
+      "sha256": "72b26515b80952e5796569ffe8de404cfecb8d00475478cc36d48177b0f31329",
+      "id": "19KOVeQCrj2YyKsHXEkwWZjtqm2CbUFaY",
+      "url": "https://drive.google.com/file/d/19KOVeQCrj2YyKsHXEkwWZjtqm2CbUFaY/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "booth",
+      "name": "SHA256SUMS",
+      "size": 192,
+      "sha256": "d2c9fffa6a8ba9282349bbe8b922aa607fdf649e00c59e8078f14a6b3652890e",
+      "id": "1R4T3Nvb0xmSwyJdDz9Y-EwDUFaa8Q2wc",
+      "url": "https://drive.google.com/file/d/1R4T3Nvb0xmSwyJdDz9Y-EwDUFaa8Q2wc/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "cameras",
+      "name": "banquet-assets-20261214-r2-cameras.tar.gz",
+      "size": 10856575,
+      "sha256": "b1d5ce86bc8964822068b33b8cd3cdc0421dd4186bb2dccb88e916d94edc05f9",
+      "id": "1EgSAWyRGezCWHRixFtvdQyq4hcTQOi04",
+      "url": "https://drive.google.com/file/d/1EgSAWyRGezCWHRixFtvdQyq4hcTQOi04/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "cameras",
+      "name": "cameras.manifest.json",
+      "size": 4707,
+      "sha256": "4bb32dfe42f21e6fccae86815fa1f1efd42452f9ba9b1a6d02dd292b9cc6d432",
+      "id": "1P4QSxPHcckKRvnh5fXhPI4zXf2Kka4UJ",
+      "url": "https://drive.google.com/file/d/1P4QSxPHcckKRvnh5fXhPI4zXf2Kka4UJ/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "cameras",
+      "name": "SHA256SUMS",
+      "size": 196,
+      "sha256": "45262c8ab5d64d38987b3b7c4c2a1c131b497789fd38adc8e7a9552fa256692c",
+      "id": "1-VjkIgdoxdozoRf-gpt-DtDmBinoE1m9",
+      "url": "https://drive.google.com/file/d/1-VjkIgdoxdozoRf-gpt-DtDmBinoE1m9/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "dalgona",
+      "name": "banquet-assets-20261214-r2-dalgona.tar.gz.part-000",
+      "size": 100663296,
+      "sha256": "ca258a7c5957a182821f064d55e54260d07f4f1e46106f58e3121a38db11b5d9",
+      "id": "1Odteyv607cerMzYfl_mvOsxyTvloeXBV",
+      "url": "https://drive.google.com/file/d/1Odteyv607cerMzYfl_mvOsxyTvloeXBV/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "dalgona",
+      "name": "banquet-assets-20261214-r2-dalgona.tar.gz.part-001",
+      "size": 100663296,
+      "sha256": "98bc4942134b693f9ae1aaaf3042b106cc03f736c114bc018b9b5ce9cd01f425",
+      "id": "1zXr1Vm4iI0Tib4pgDTymG-tOlU22LMfx",
+      "url": "https://drive.google.com/file/d/1zXr1Vm4iI0Tib4pgDTymG-tOlU22LMfx/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "dalgona",
+      "name": "banquet-assets-20261214-r2-dalgona.tar.gz.part-002",
+      "size": 100663296,
+      "sha256": "6381d4db54f2efe9938a5a383ae4efd47946f8d4da4894ec59348f7bee9861da",
+      "id": "1eKgQFzG_7prX10WZVEAtDCjaWQg-ue5i",
+      "url": "https://drive.google.com/file/d/1eKgQFzG_7prX10WZVEAtDCjaWQg-ue5i/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "dalgona",
+      "name": "banquet-assets-20261214-r2-dalgona.tar.gz.part-003",
+      "size": 100663296,
+      "sha256": "e10a6c640837d3e8be6974e359f0d8e9a514e2734e85b12883137870ddea87c2",
+      "id": "1b8bd9yCY5wgpQlFQrEdY-z286rFVB9N4",
+      "url": "https://drive.google.com/file/d/1b8bd9yCY5wgpQlFQrEdY-z286rFVB9N4/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "dalgona",
+      "name": "banquet-assets-20261214-r2-dalgona.tar.gz.part-004",
+      "size": 100663296,
+      "sha256": "0416130e4124627d7b4b3a521bc5015d489bb9ba21fd097b74df34b6781bef79",
+      "id": "1caODXJI9nW2Rk7iQEaF7fkgBAjY_8W-2",
+      "url": "https://drive.google.com/file/d/1caODXJI9nW2Rk7iQEaF7fkgBAjY_8W-2/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "dalgona",
+      "name": "banquet-assets-20261214-r2-dalgona.tar.gz.part-005",
+      "size": 100663296,
+      "sha256": "004e39064b88d3983efc6bf98fe9e59a2350a6d1172c60a5a0705bb7668115b5",
+      "id": "1W_ar4zEc7FOa9a_m6qrcFFQz_WtZUCV8",
+      "url": "https://drive.google.com/file/d/1W_ar4zEc7FOa9a_m6qrcFFQz_WtZUCV8/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "dalgona",
+      "name": "banquet-assets-20261214-r2-dalgona.tar.gz.part-006",
+      "size": 100663296,
+      "sha256": "f11e46523adee10921de6c526be2d32cedecec30e5e2b7ff0bed8204d57cddcd",
+      "id": "1IzutlrdwufG94Kx579B6vj2sn6Jk7VBy",
+      "url": "https://drive.google.com/file/d/1IzutlrdwufG94Kx579B6vj2sn6Jk7VBy/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "dalgona",
+      "name": "banquet-assets-20261214-r2-dalgona.tar.gz.part-007",
+      "size": 100663296,
+      "sha256": "8d82f7710fe7a222f749dda76c6fba34a40e9f3977a99be28c49f3d3aeef629d",
+      "id": "1lvudiqSAkg1s5l5t_jcgLsBUab9W4NkI",
+      "url": "https://drive.google.com/file/d/1lvudiqSAkg1s5l5t_jcgLsBUab9W4NkI/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "dalgona",
+      "name": "banquet-assets-20261214-r2-dalgona.tar.gz.part-008",
+      "size": 78603342,
+      "sha256": "da5430e0de30f70932743ae68ab8a68e2a3618892f42045df0aaf68c7f9b2b2f",
+      "id": "13YgmsbI4JaZjrDJ9QEaPQg9EL2ytzG3j",
+      "url": "https://drive.google.com/file/d/13YgmsbI4JaZjrDJ9QEaPQg9EL2ytzG3j/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "dalgona",
+      "name": "PARTS.sha256",
+      "size": 1053,
+      "sha256": "3593dcc7fecbbf85d2d1519de11c17754e4de801f954a707ba8577b26cbfce4b",
+      "id": "1TyV4VbA0FrD9X7BbP8bBfcZNmtGyBbII",
+      "url": "https://drive.google.com/file/d/1TyV4VbA0FrD9X7BbP8bBfcZNmtGyBbII/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "dalgona",
+      "name": "dalgona.manifest.json",
+      "size": 33405,
+      "sha256": "be5f19eb416fe3ad0f481e665782084010b1e32e690ea91ed349d0f1c98d141d",
+      "id": "1QNN8aOntWVKEZkZ_KyTmBWt4iCia6As_",
+      "url": "https://drive.google.com/file/d/1QNN8aOntWVKEZkZ_KyTmBWt4iCia6As_/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "dalgona",
+      "name": "SHA256SUMS",
+      "size": 196,
+      "sha256": "ca4b59346d883b19ee3d7073181f076de03ed983b533176bc4f34b166cddce63",
+      "id": "1FDqQrHhKI6nQhIgcuvdUk-dt8OSCjuHf",
+      "url": "https://drive.google.com/file/d/1FDqQrHhKI6nQhIgcuvdUk-dt8OSCjuHf/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "grippers",
+      "name": "banquet-assets-20261214-r2-grippers.tar.gz",
+      "size": 3526358,
+      "sha256": "8881292fad0464a274d92212b7b022caabf95d9f4af0baed9e660513245b52d7",
+      "id": "1ZTnKikA0Vxwls02ShGYawcbGH4WoI-o_",
+      "url": "https://drive.google.com/file/d/1ZTnKikA0Vxwls02ShGYawcbGH4WoI-o_/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "grippers",
+      "name": "grippers.manifest.json",
+      "size": 2862,
+      "sha256": "2770fed446368897afb2662f99d5cabfe0e3e994eed97bddbda6509a9082b584",
+      "id": "1husM1DjTadKEPbeRIy_RlDKoHBZXkRye",
+      "url": "https://drive.google.com/file/d/1husM1DjTadKEPbeRIy_RlDKoHBZXkRye/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "grippers",
+      "name": "SHA256SUMS",
+      "size": 198,
+      "sha256": "a02ddad1e2ebbf75c2e84ed383981e7112bc7d5f21ac042227427aad65df797f",
+      "id": "1Mu6pQazjvhOwRPSFR-aVq0EP7RfiQ-Pl",
+      "url": "https://drive.google.com/file/d/1Mu6pQazjvhOwRPSFR-aVq0EP7RfiQ-Pl/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "robots",
+      "name": "banquet-assets-20261214-r2-robots.tar.gz",
+      "size": 41318438,
+      "sha256": "bba5825573d3e521ae705c29f59c62ea674b0beeffb9d4810f9641850520733b",
+      "id": "1p7KwPGJH0SJJvphhIhB5MsmMYlCVcxdg",
+      "url": "https://drive.google.com/file/d/1p7KwPGJH0SJJvphhIhB5MsmMYlCVcxdg/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "robots",
+      "name": "robots.manifest.json",
+      "size": 7068,
+      "sha256": "a1d5c72d66221884d2610ac7d44602873b090ae035060dbd7572c2eacc60ac3b",
+      "id": "1ofIbV5iEPmwPFHvW_gv2X_ZgoPR98zTz",
+      "url": "https://drive.google.com/file/d/1ofIbV5iEPmwPFHvW_gv2X_ZgoPR98zTz/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "robots",
+      "name": "SHA256SUMS",
+      "size": 194,
+      "sha256": "48a8e4a4fc7ab63b5b83a2b34e987f20e7c555b11b18a524e01ea6e74c87e0be",
+      "id": "1ijoCnu-qxXNigRJ_jONBgazfczPrAkJc",
+      "url": "https://drive.google.com/file/d/1ijoCnu-qxXNigRJ_jONBgazfczPrAkJc/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "tools",
+      "name": "banquet-assets-20261214-r2-tools.tar.gz.part-000",
+      "size": 100663296,
+      "sha256": "7b7b8581afb79fe8a9d26339ecb1234ddf3cf378fe57c6eae42e03e939ff89d8",
+      "id": "1lTzbJwpt8zSFOrrk9ddOKUCS3LzNqVtS",
+      "url": "https://drive.google.com/file/d/1lTzbJwpt8zSFOrrk9ddOKUCS3LzNqVtS/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "tools",
+      "name": "banquet-assets-20261214-r2-tools.tar.gz.part-001",
+      "size": 71589183,
+      "sha256": "d15a07008d8d8466b1951a84a6dfd305680873bb0ff9a545a05d5f496e7a0d0b",
+      "id": "1KTMGY-3NTgo0GaUF2fqmuHx9giZw2WFy",
+      "url": "https://drive.google.com/file/d/1KTMGY-3NTgo0GaUF2fqmuHx9giZw2WFy/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "tools",
+      "name": "PARTS.sha256",
+      "size": 230,
+      "sha256": "07b4a86450d7654e3c1731055fd305012c73d73da1c24f04a4b6c244d9e5bfd3",
+      "id": "1fNux_AutdgRmmpcUZaH-Oo3TsEUGCRCQ",
+      "url": "https://drive.google.com/file/d/1fNux_AutdgRmmpcUZaH-Oo3TsEUGCRCQ/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "tools",
+      "name": "tools.manifest.json",
+      "size": 8537,
+      "sha256": "bab5ca5b7c61e1ffa49ab1640897cff2f2c857d405075c4eb53bed80fc44618f",
+      "id": "1CGd0Z-awOMyGKd32a3OkiTFAe5WN-l00",
+      "url": "https://drive.google.com/file/d/1CGd0Z-awOMyGKd32a3OkiTFAe5WN-l00/view?usp=drivesdk",
+      "verified": true
+    },
+    {
+      "group": "tools",
+      "name": "SHA256SUMS",
+      "size": 192,
+      "sha256": "a0ee07ed4e5c875a58120d613e99aa084581e12861cb98bbdb23a39c61054aee",
+      "id": "1d8vPxVj0B1OzFEVMJa35UrOPq7iNyMiE",
+      "url": "https://drive.google.com/file/d/1d8vPxVj0B1OzFEVMJa35UrOPq7iNyMiE/view?usp=drivesdk",
+      "verified": true
+    }
+  ],
+  "root_files": [
+    {
+      "name": "local-backups.tar.gz",
+      "id": "1_zrR7qcRxXQQGMCu2UleZiUPbmKdC2EZ",
+      "title": "local-backups.tar.gz",
+      "mime_type": "application/x-tar",
+      "size": "10768319",
+      "url": "https://drive.google.com/file/d/1_zrR7qcRxXQQGMCu2UleZiUPbmKdC2EZ/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1_zrR7qcRxXQQGMCu2UleZiUPbmKdC2EZ/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "sha256_checksum": "031ca5c96e99b762aaee8d47f239733d8dcb988ab34615c7a1449a1a00cc341e"
+    },
+    {
+      "name": "local-backups.manifest.json",
+      "id": "12VsNYEm8aCHc0F5okXoqKLUzWLuvyT_0",
+      "title": "local-backups.manifest.json",
+      "mime_type": "application/json",
+      "size": "950",
+      "url": "https://drive.google.com/file/d/12VsNYEm8aCHc0F5okXoqKLUzWLuvyT_0/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/12VsNYEm8aCHc0F5okXoqKLUzWLuvyT_0/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "sha256_checksum": "a558266a4950482707a9c0b589aa30467d5de3a7dd3fa5d8650bd793dd9b603c"
+    },
+    {
+      "name": "LOCAL-BACKUPS.sha256",
+      "id": "1dyXez1Jsy3D7oexjqvnNr0VI7pqGtJxf",
+      "title": "LOCAL-BACKUPS.sha256",
+      "mime_type": "application/octet-stream",
+      "size": "181",
+      "url": "https://drive.google.com/file/d/1dyXez1Jsy3D7oexjqvnNr0VI7pqGtJxf/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1dyXez1Jsy3D7oexjqvnNr0VI7pqGtJxf/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "sha256_checksum": "7c0bca9eaba7c470a3f2ba8ad71632af174257fd9d13228f900dc42914b464bf"
+    },
+    {
+      "name": "START_HERE.md",
+      "id": "1CNhu5cGscw-9jD1Veq38hTeHUkCUmvap",
+      "title": "START_HERE.md",
+      "mime_type": "text/markdown",
+      "size": "1176",
+      "url": "https://docs.google.com/document/d/1CNhu5cGscw-9jD1Veq38hTeHUkCUmvap/edit?usp=drivesdk&ouid=112055735656523336187&rtpof=true&sd=true",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "sha256_checksum": "e91d02100808bc956f4ade0757c1e15896536cc99005fe4b0d4ecb809c3ea63a"
+    },
+    {
+      "name": "README.md",
+      "id": "1xaBCyP6S7SYUTYewVeoO-hGW9ZptlQFh",
+      "title": "README.md",
+      "mime_type": "text/markdown",
+      "size": "5387",
+      "url": "https://docs.google.com/document/d/1xaBCyP6S7SYUTYewVeoO-hGW9ZptlQFh/edit?usp=drivesdk&ouid=112055735656523336187&rtpof=true&sd=true",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "sha256_checksum": "09323fd849ab5dbba3a8e505e73520a2a755573378516b6b91f68bfc16f92e81"
+    },
+    {
+      "name": "DELIVERY.md",
+      "id": "17QoGOrbNqagnAyvLt6NoTJFVc8LNnlWi",
+      "title": "DELIVERY.md",
+      "mime_type": "text/markdown",
+      "size": "8887",
+      "url": "https://docs.google.com/document/d/17QoGOrbNqagnAyvLt6NoTJFVc8LNnlWi/edit?usp=drivesdk&ouid=112055735656523336187&rtpof=true&sd=true",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "sha256_checksum": "b085c21bf07660329e06405937b719fd5a60932a33046f27aa2142082731e508"
+    },
+    {
+      "name": "catalog.json",
+      "id": "1B5BP1umuvSkI5HJoPxOH4AyAWFCZ-gVZ",
+      "title": "catalog.json",
+      "mime_type": "application/json",
+      "size": "3151",
+      "url": "https://drive.google.com/file/d/1B5BP1umuvSkI5HJoPxOH4AyAWFCZ-gVZ/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1B5BP1umuvSkI5HJoPxOH4AyAWFCZ-gVZ/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "sha256_checksum": "9c1a8d680576d99b9a86fb1b2a7df458690bfce8dbc2271cb9dc6c27ec7a8220"
+    },
+    {
+      "name": "verification.json",
+      "id": "1t8YphKzxkrmCMLtz4SkF-H5GxqFS56fL",
+      "title": "verification.json",
+      "mime_type": "application/json",
+      "size": "460",
+      "url": "https://drive.google.com/file/d/1t8YphKzxkrmCMLtz4SkF-H5GxqFS56fL/view?usp=drivesdk",
+      "display_url": "https://drive.google.com/file/d/1t8YphKzxkrmCMLtz4SkF-H5GxqFS56fL/view?usp=drivesdk",
+      "file_or_folder": "file",
+      "created_time": null,
+      "modified_time": null,
+      "parent_ids": [
+        "1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow"
+      ],
+      "drive_id": null,
+      "current_user_can_share": null,
+      "has_augmented_permissions": null,
+      "shared": null,
+      "permissions": null,
+      "source_visibility_status": "access_not_verified",
+      "sha256_checksum": "7e432b9d09270b6347c9614d667784244ef19ba88745aa1556f9651e2c368b5d"
+    }
+  ],
+  "remote_sha256_verified": true
+}

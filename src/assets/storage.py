@@ -16,6 +16,43 @@ def read_json(path):
     return value
 
 
+def require_asset_storage(root, destination=None, *, local=None):
+    """Check an opted-in external asset root before a command can write assets."""
+    root = Path(root).absolute()
+    if local is None:
+        config = root/'config/assets/paths.local.json'
+        if not config.exists():
+            return
+        local = read_json(config)
+    for field in ('enforce_asset_root', 'require_external_filesystem'):
+        if field in local and not isinstance(local[field], bool):
+            raise StorageConfigError(f'{field} must be a boolean')
+    if not local.get('enforce_asset_root', False):
+        return
+    assets = root/'assets'
+    if destination is not None:
+        path = Path(destination)
+        path = path if path.is_absolute() else root/path
+        if not (path.absolute().is_relative_to(assets) or path.resolve().is_relative_to(assets.resolve())):
+            return
+    roots = local.get('roots', {})
+    value = roots.get('external_assets') if isinstance(roots, dict) else None
+    if not isinstance(value, str) or not Path(value).expanduser().is_absolute():
+        raise StorageConfigError('roots.external_assets must be an absolute path')
+    external = Path(value).expanduser()
+    try:
+        if not assets.is_symlink():
+            raise StorageConfigError(f'{assets}: expected the configured external asset root symlink')
+        if not external.is_dir():
+            raise StorageConfigError(f'{external}: external assets unavailable; mount the drive before writing')
+        if assets.resolve(strict=True) != external.resolve(strict=True):
+            raise StorageConfigError(f'{assets}: symlink target does not match roots.external_assets')
+        if local.get('require_external_filesystem', False) and external.stat().st_dev == root.stat().st_dev:
+            raise StorageConfigError(f'{external}: expected a different filesystem; mount the external drive before writing')
+    except OSError as exc:
+        raise StorageConfigError(f'External asset storage is inaccessible: {exc}') from exc
+
+
 def relative_path(value):
     if not isinstance(value, str) or not value or Path(value).is_absolute() or not Path(value).parts or '..' in Path(value).parts:
         raise StorageConfigError(f'Expected a project-relative path without ..: {value!r}')
@@ -62,7 +99,7 @@ def init_local(root, manifest, local_path):
     inferred = set()
     for group in manifest['external_groups']:
         project = root/relative_path(group['project_path'])
-        if not project.is_symlink() or not project.is_dir():
+        if not (project.is_symlink() or (root/'assets').is_symlink()) or not project.is_dir():
             raise StorageConfigError(f'{project}: initialization requires an existing directory symlink')
         target = project.resolve(strict=True)
         suffix = relative_path(group['relative_target'])
@@ -107,6 +144,10 @@ def check_assets(root, manifest, local):
 
     add(external, 'ok' if external.is_dir() else 'missing_root',
         'External asset directory exists' if external.is_dir() else 'Mount the drive or correct roots.external_assets; no files were changed')
+    try:
+        require_asset_storage(root, local=local)
+    except StorageConfigError as exc:
+        add('assets', 'storage_policy_error', str(exc))
     for group in manifest['external_groups']:
         project = root/relative_path(group['project_path'])
         expected = external/relative_path(group['relative_target'])

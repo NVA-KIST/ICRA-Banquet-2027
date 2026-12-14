@@ -11,8 +11,11 @@ import shutil
 import subprocess
 from pathlib import Path
 import time
+import sys
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'src'))
+from assets.storage import require_asset_storage
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--config', type=Path, default=ROOT / 'config/booth/banquet_booth.json')
 parser.add_argument('--headless', action='store_true')
@@ -38,6 +41,7 @@ if args.video and not args.ffmpeg:
     parser.error('--video requires --ffmpeg PATH or ffmpeg on PATH')
 source = ROOT / C['usd_dir'] / 'banquet.usdc'
 stage_file = source.with_name('banquet_isaac.usda')
+require_asset_storage(ROOT, stage_file)
 output = ROOT / C['output_dir'] / 'isaacsim'
 output.mkdir(parents=True, exist_ok=True)
 if not source.exists():

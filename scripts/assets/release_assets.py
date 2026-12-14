@@ -17,13 +17,14 @@ def main(argv=None):
     pack.add_argument('--root', type=Path, default=ROOT)
     pack.add_argument('--config', type=Path, default=ROOT / 'config/assets/release.json')
     pack.add_argument('--output', type=Path, required=True)
+    pack.add_argument('--group', action='append', help='Build only this category; repeat for several categories')
     check = sub.add_parser('verify', help='Check files against a release manifest; read-only')
     check.add_argument('--root', type=Path, default=ROOT, help='Directory containing assets/')
     check.add_argument('--manifest', type=Path, required=True)
     args = parser.parse_args(argv)
     try:
         if args.command == 'create':
-            result = create(args.root, read_json(args.config), args.output)
+            result = create(args.root, read_json(args.config), args.output, groups=args.group)
         else:
             result = verify(args.root, read_json(args.manifest))
     except (OSError, ValueError, KeyError, TypeError) as error:

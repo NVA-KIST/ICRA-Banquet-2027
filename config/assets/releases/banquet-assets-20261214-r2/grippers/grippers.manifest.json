@@ -1,0 +1,81 @@
+{
+  "schema_version": 1,
+  "release_id": "banquet-assets-20261214-r2",
+  "roots": [
+    "assets/grippers"
+  ],
+  "exclude_names": [
+    "__pycache__",
+    "*.pyc",
+    "*.blend[0-9]*",
+    ".DS_Store"
+  ],
+  "files": [
+    {
+      "path": "assets/grippers/onrobot_rg2/v01/README.md",
+      "size": 1129,
+      "sha256": "f2564f6c57b93660b3a69367343f909c6f3450afdb7952e881ab771e9e12891f"
+    },
+    {
+      "path": "assets/grippers/onrobot_rg2/v01/asset_info.json",
+      "size": 2112,
+      "sha256": "1cc2dcf9058f74a13cbbe4ca033c1f1c595a8fd4725ef96c6f59ae7e37150d11"
+    },
+    {
+      "path": "assets/grippers/onrobot_rg2/v01/simready_usd/LICENSE.txt",
+      "size": 1519,
+      "sha256": "0b7413ea1cc62c0e65ef63213eceeb629630d53b749773e72a1cc9cefbd11b67"
+    },
+    {
+      "path": "assets/grippers/onrobot_rg2/v01/simready_usd/onrobot_rg2.usda",
+      "size": 3079,
+      "sha256": "286785a2712ebeb85191bbddbae50a605ebab9cff967258af607909d7084abc5"
+    },
+    {
+      "path": "assets/grippers/onrobot_rg2/v01/simready_usd/payloads/Physics/physics.usda",
+      "size": 35448,
+      "sha256": "bb0f68fe7cc109dccced7186df7c79ffa328adfc4388173b04f2b8a15709c5e3"
+    },
+    {
+      "path": "assets/grippers/onrobot_rg2/v01/simready_usd/payloads/Physics/physx.usda",
+      "size": 6248,
+      "sha256": "16f860a6d2124cbd8d3cb1c6c47dedddda9433ad3d150f3e9c173a57fb70b0ba"
+    },
+    {
+      "path": "assets/grippers/onrobot_rg2/v01/simready_usd/payloads/Physics/physx_parallel_grip.usda",
+      "size": 6248,
+      "sha256": "16f860a6d2124cbd8d3cb1c6c47dedddda9433ad3d150f3e9c173a57fb70b0ba"
+    },
+    {
+      "path": "assets/grippers/onrobot_rg2/v01/simready_usd/payloads/Physics/physx_parallel_grip_tip_contact.usda",
+      "size": 6248,
+      "sha256": "1455381a036c2a741dd45e22a38523803ca2bb5725756e162cfe9d898bb7a607"
+    },
+    {
+      "path": "assets/grippers/onrobot_rg2/v01/simready_usd/payloads/base.usda",
+      "size": 12447,
+      "sha256": "004df9626003605be29e4f547373590bbcbd863ca1c3acbab4bbfde57fbe3025"
+    },
+    {
+      "path": "assets/grippers/onrobot_rg2/v01/simready_usd/payloads/geometries.usd",
+      "size": 4639152,
+      "sha256": "ee26de6a1b8aa819c203d2e2ba5c55aa421af41691fcc7dda1a15a269575f2f3"
+    },
+    {
+      "path": "assets/grippers/onrobot_rg2/v01/simready_usd/payloads/instances.usda",
+      "size": 20268,
+      "sha256": "8fb6d4407d1db48eac822c4ad4805f2e0a33f571a765a5fc3d642beebeb31d44"
+    },
+    {
+      "path": "assets/grippers/onrobot_rg2/v01/simready_usd/payloads/materials.usda",
+      "size": 16531,
+      "sha256": "8cf124dc7b94fdcc4cc49b223dc84c3f955d69df9181b907e356796fc55bfdde"
+    },
+    {
+      "path": "assets/grippers/onrobot_rg2/v01/simready_usd/payloads/robot.usda",
+      "size": 5708,
+      "sha256": "158927d81f545908dfa5492479d1a03f162ec39e8b6dba94fa653aa59200ee33"
+    }
+  ],
+  "group": "grippers"
+}

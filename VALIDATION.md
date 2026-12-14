@@ -51,12 +51,13 @@ set -o pipefail
 ```bash
 python3 scripts/assets/check_assets.py
 python3 scripts/assets/release_assets.py verify \
-  --manifest config/assets/releases/banquet-assets-20261214-r1.manifest.json
+  --manifest config/assets/releases/banquet-assets-20261214-r2/booth/booth.manifest.json
 ```
 
 첫 명령은 외부 링크·필수 자산·설정에 명시된 자산 경로를 검사한다.\
-두 번째 명령은 지정한 배포 명세의 모든 파일 크기와 SHA-256을 검사한다.\
-현재 작업 파일을 수정했다면 이전 배포 `r1`과 불일치하는 것이 정상일 수 있다.\
+두 번째 명령은 booth 배포 명세의 모든 파일 크기와 SHA-256을 검사한다.\
+다른 종류도 해당 종류별 명세 경로로 같은 명령을 실행한다.\
+현재 작업 파일을 수정했다면 배포 명세와 불일치하는 것이 정상일 수 있다.\
 이 경우 이전 파일로 자동 복구하지 말고 변경 내용을 검토한 뒤 새 배포 명세를 만든다.\
 자산 검사 성공은 Blender·USD 내부의 모든 참조나 화면 결과가 올바르다는 뜻이 아니다.
 

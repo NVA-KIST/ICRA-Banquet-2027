@@ -35,13 +35,15 @@ def resolve_output(asset, config, override=None):
         output = (ROOT / config['output_dir']).resolve()
     elif asset.is_relative_to(ROOT / 'outputs'):
         output = asset.parent
-    elif asset.is_relative_to(ROOT / 'assets'):
-        output = ROOT / 'outputs' / asset.relative_to(ROOT / 'assets').parent
+    elif asset.is_relative_to((ROOT / 'assets').resolve()):
+        output = ROOT / 'outputs' / asset.relative_to((ROOT / 'assets').resolve()).parent
         if len(list(asset.parent.glob('*.blend'))) > 1:
             output /= asset.stem
         output = output.resolve()
     else:
         raise ValueError('Assets outside the project require an explicit --output path.')
+    if output.is_relative_to((ROOT / 'assets').resolve()):
+        raise ValueError('Render results must not be written into assets/.')
     if output.is_relative_to(ROOT) and not output.is_relative_to(ROOT / 'outputs'):
         raise ValueError('Project render results must be under outputs/, not assets/, data/ or docs/.')
     return output
@@ -606,6 +608,8 @@ def main(argv=None):
             parser.error('Both input movies must exist')
         if output in videos:
             parser.error('Composite output must differ from its inputs')
+        if output.is_relative_to((ROOT / 'assets').resolve()):
+            parser.error('Render results must not be written into assets/.')
         if output.is_relative_to(ROOT) and not output.is_relative_to(ROOT / 'outputs'):
             parser.error('Project render results must be under outputs/')
         executable = resolve_executable('blender',args.blender)

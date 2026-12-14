@@ -14,6 +14,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"src"))
 from runtime_paths import resolve_executable
+from assets.storage import require_asset_storage
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -44,6 +45,7 @@ def main():
         if not args.config or args.export_scenes:parser.error('--update-scope requires --asset and --config')
         extra += ['--update-scope',args.update_scope]
     try:
+        require_asset_storage(ROOT)
         executable = resolve_executable('blender',args.blender)
     except ValueError as exc:
         parser.error(str(exc))

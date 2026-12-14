@@ -1,4 +1,0 @@
-source: outputs/dalgona_markless/reconstruction/textured_mesh.obj
-plane normal (cv frame): [0.8866, 0.1664, -0.4316]
-front 4.70mm back -3.80mm thickness 8.5mm
-back colour RGB: [124, 60, 23]

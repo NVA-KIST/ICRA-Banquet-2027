@@ -9,6 +9,7 @@ import sys
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/'src'))
 from runtime_paths import resolve_executable
+from assets.storage import require_asset_storage
 p=argparse.ArgumentParser(description=__doc__,add_help=not (len(sys.argv)>1 and sys.argv[1]=='ros2'))
 p.add_argument('stage',choices=['build','stills','video','export','isaac','encode','compose','finish','joint-states','zed-capture','ros2'])
 p.add_argument('--config',default=None)
@@ -30,6 +31,8 @@ if a.stage=='ros2':
  sys.exit(ros_cli(a.isaac_python,remaining))
 default_config=({'joint-states':'config/robots/m1013_joint_states.json','zed-capture':'config/cameras/zed_rotation_capture.json'}.get(a.stage,'config/path/ros_path_station.json'))
 config=str(Path(a.config or ROOT/default_config).resolve());C=json.loads(Path(config).read_text());out=ROOT/C['output']
+if a.stage in ('build','export','isaac','finish'):
+ require_asset_storage(ROOT, out)
 if a.stage=='finish':
  import fcntl
  from datetime import datetime
