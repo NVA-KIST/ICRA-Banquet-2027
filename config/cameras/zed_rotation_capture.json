@@ -1,0 +1,20 @@
+{
+  "experiment": "experiment/path/banquet_umbrella_30degree_path_261202",
+  "output": "experiment/path/banquet_umbrella_30degree_path_261202/data/zed_rotation",
+  "duration_seconds": 120,
+  "camera_serial": 34378513,
+  "resolution": "HD2K",
+  "camera_fps": 15,
+  "publish_hz": 5,
+  "depth_mode": "NEURAL",
+  "depth_min_m": 0.3,
+  "depth_max_m": 2.0,
+  "confidence_threshold": 95,
+  "texture_confidence_threshold": 100,
+  "ros_domain_id": 0,
+  "topic_prefix": "/zed/zed_node",
+  "min_free_gb": 10,
+  "zed_python": "/home/hyeonjin/zedenv/bin/python",
+  "scope": "Physical turntable rotation; camera fixed near 30 degrees from surface normal, target range about 0.46 m; no measured turntable angle, no hand-eye calibration or verified groove-bottom depth",
+  "data": "experiment/path/banquet_umbrella_30degree_path_261202/data/zed_rotation"
+}

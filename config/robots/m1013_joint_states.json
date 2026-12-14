@@ -1,0 +1,21 @@
+{
+  "urdf": "assets/robots/doosan_m1013/m1013.white.urdf",
+  "collision_mesh_dir": "assets/robots/doosan_m1013/meshes/m1013_collision",
+  "experiment": "experiment/robot/banquet_m1013_joint_states_261203",
+  "output": "experiment/robot/banquet_m1013_joint_states_261203/output",
+  "robot_prim": "/World/M1013",
+  "topic": "/joint_states",
+  "domain_id": 0,
+  "physics_hz": 120,
+  "joint_names": ["joint_1", "joint_2", "joint_3", "joint_4", "joint_5", "joint_6"],
+  "stiffness_nm_per_rad": [6000, 6000, 4000, 800, 500, 300],
+  "damping_nm_s_per_rad": [400, 400, 200, 40, 30, 20],
+  "settle_seconds": 4,
+  "hold_seconds": 2,
+  "motion_seconds": 4,
+  "test_joint": "joint_6",
+  "test_amplitude_rad": 0.08,
+  "hold_velocity_tolerance_rad_s": 0.01,
+  "position_tolerance_rad": 0.02,
+  "scope": "Fixed-base bare M1013, PhysX gravity and position drives; simulated joint-state readback, no real robot, needle contact, payload or controller fidelity validation"
+}
