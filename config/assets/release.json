@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "release_id": "banquet-assets-20261214-r1",
+  "release_id": "banquet-assets-20261214-r2",
   "roots": [
     "assets/booth",
     "assets/tools",
@@ -9,5 +9,11 @@
     "assets/grippers",
     "assets/cameras"
   ],
-  "exclude_names": ["__pycache__", "*.pyc", "*.blend[0-9]*", ".DS_Store"]
+  "exclude_names": [
+    "__pycache__",
+    "*.pyc",
+    "*.blend[0-9]*",
+    ".DS_Store"
+  ],
+  "layout": "by_group"
 }

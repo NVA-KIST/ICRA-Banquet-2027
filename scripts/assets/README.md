@@ -282,7 +282,7 @@ python3 scripts/assets/check_assets.py
 python3 scripts/assets/check_assets.py --json
 ```
 
-`--init-local`은 다섯 외부 자산 폴더의 기존 심볼릭 링크에서 공통 저장 루트를 추론한다.\
+`--init-local`은 전체 `assets` 루트 링크 또는 종류별 기존 링크에서 공통 저장 루트를 추론한다.\
 연결이 없거나 끊어졌거나 서로 다른 루트를 사용하면 생성하지 않는다.\
 기존 개인 설정도 덮어쓰지 않는다.\
 기본 검사에서 실패하면 종료 코드는 1이며, 드라이브 마운트와 연결 또는 개인 설정을 확인한다.
@@ -293,7 +293,11 @@ python3 scripts/assets/check_assets.py --json
 
 새 참여자는 `paths.example.json`을 `paths.local.json`으로 복사하고 `roots.external_assets`를 자신의 실제 자산 루트로 변경한다.\
 개인 설정은 검사 기준이며 경로를 자동 연결하거나 기존 제작 코드의 경로를 덮어쓰지 않는다.\
-프로젝트의 `assets/tools`, `assets/dalgona`, `assets/robots`, `assets/grippers`, `assets/cameras`가 해당 루트의 동명 폴더로 연결되어 있어야 한다.\
+신규 설정은 `assets` 전체를 외부 루트에 연결하며 `booth`와 이후 추가하는 자산도 외부 디스크에 저장한다.\
+`enforce_asset_root: true`는 공통 자산 쓰기 전에 루트 링크를 확인한다.\
+`require_external_filesystem: true`는 프로젝트와 다른 파일시스템인지 확인하여 드라이브 미마운트 시 로컬 저장을 막는다.\
+이 두 값은 개인 설정에 명시하며 `--init-local`은 기존 링크만 추론하고 정책을 자동 활성화하지 않는다.\
+일부 종류만 받은 경우 해당 배포 명세로 검사하고, 전체 작업용 `check_assets.py`의 미설치 자산 보고와 구분한다.\
 이 명령은 링크 생성·복사·다운로드·파일 삭제를 수행하지 않는다.\
 기존 제작·보정·렌더 명령은 계속 프로젝트 상대 경로를 사용한다.
 

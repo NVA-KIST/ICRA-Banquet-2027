@@ -1,0 +1,236 @@
+{
+  "schema_version": 1,
+  "release_id": "banquet-assets-20261214-r2",
+  "roots": [
+    "assets/tools"
+  ],
+  "exclude_names": [
+    "__pycache__",
+    "*.pyc",
+    "*.blend[0-9]*",
+    ".DS_Store"
+  ],
+  "files": [
+    {
+      "path": "assets/tools/fixtures/three_point_fixture_v01/README.md",
+      "size": 3202,
+      "sha256": "7b0b1ad403c0def03d905cec03f092f9183cbe28db70900b64675ba5eb1932ff"
+    },
+    {
+      "path": "assets/tools/fixtures/three_point_fixture_v01/asset_info.json",
+      "size": 1787,
+      "sha256": "91f267b4befe9557df5ca4ceb7d3f2c211cc5db68fd22e5e244a06d6de6048db"
+    },
+    {
+      "path": "assets/tools/fixtures/three_point_fixture_v01/three_point_fixture.blend",
+      "size": 12449086,
+      "sha256": "3dd038925b0ea6f91c4f38ea48646fa1c85b8bcad568b5c1650f3c36de41befa"
+    },
+    {
+      "path": "assets/tools/fixtures/three_point_fixture_v01/three_point_fixture.usdc",
+      "size": 720094,
+      "sha256": "b80b607228848179cacc67d193c795beb9f0f362ef017e27b49d222e619a8613"
+    },
+    {
+      "path": "assets/tools/fixtures/three_point_fixture_v02/README.md",
+      "size": 4066,
+      "sha256": "86883a6d87875d84439633a687c9206712da0ec8d693cdaafc1cc16753c8336f"
+    },
+    {
+      "path": "assets/tools/fixtures/three_point_fixture_v02/asset_info.json",
+      "size": 1196,
+      "sha256": "e998d320f5d5c497cbfa3d881295365350995a0277c9515ca5cba0ddaa86f5fb"
+    },
+    {
+      "path": "assets/tools/fixtures/three_point_fixture_v02/three_point_fixture.blend",
+      "size": 12483834,
+      "sha256": "5e0131d79f927c968372ed8cb122ebe0e04497a0442578c31413ceaa6c1034f5"
+    },
+    {
+      "path": "assets/tools/fixtures/three_point_fixture_v02/three_point_fixture.usdc",
+      "size": 824085,
+      "sha256": "7e28993358ea28ca4b0b9b4712123c64724651e92b1cc2c2a124eb8cbb81e41a"
+    },
+    {
+      "path": "assets/tools/needle/README.md",
+      "size": 1513,
+      "sha256": "720d1104b1023d541450619d8eb9019ce17ade9da71e0d5e6e92ba794c4fa854"
+    },
+    {
+      "path": "assets/tools/needle/standalone/v01/README.md",
+      "size": 1655,
+      "sha256": "751c0ad0a45fd30377df8e53f0b6c36d66719a3be201e056f52076cf712fe956"
+    },
+    {
+      "path": "assets/tools/needle/standalone/v01/asset_info.json",
+      "size": 673,
+      "sha256": "d75f7853a85167053b8d098a88debea0dab4b06425f21739350dedaa7afeeaca"
+    },
+    {
+      "path": "assets/tools/needle/standalone/v01/needle.blend",
+      "size": 7690416,
+      "sha256": "c16c03acf4c4a1b7b776209547273d9163ffa5083fab3428003ad5dc15539dcd"
+    },
+    {
+      "path": "assets/tools/needle/standalone/v01/needle.usdc",
+      "size": 1215899,
+      "sha256": "08c2740d52ee6d8e25d64ba8b46da3130fd2eb785d699bede670e1a874d09f53"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v01/README.md",
+      "size": 5850,
+      "sha256": "a36305b427ec71817fec468e91ac76ca2b720e08dad32aad1bcbe48ac3011a74"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v01/asset_info.json",
+      "size": 1877,
+      "sha256": "be513c143b3bd17f06d1fb02d5f39744e8a8bce98d9404973fc2bf2dbb3b0ff5"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v01/needle_camera.blend",
+      "size": 277873,
+      "sha256": "713be0e5bcdc7ef64d8a3fdb21882a4b527a86e424ac1df32d18040b3e40a15d"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v01/needle_tool.blend",
+      "size": 15241852,
+      "sha256": "a03b2f0a40442f09ce63a2b042f682530e2d0c17017b16ebd5641c377c2907a5"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v01/workcell.blend",
+      "size": 15142145,
+      "sha256": "13809f5a1db1e3b2b2676769a20a61bb7a5ca2e5c9e0e7862df948e85bcf5e6f"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v02/README.md",
+      "size": 5561,
+      "sha256": "50c97556609c3b2a8f6362d11a58a6bf8b77b6c7beb3c53f7fed2ce1369aa76e"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v02/asset_info.json",
+      "size": 2011,
+      "sha256": "72ed8da1e3d814b41a8a09afddd1fa1543e248802d39800d395bea1775effd04"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v02/needle_camera.blend",
+      "size": 243234,
+      "sha256": "24d5fd4a62db8506f4ada8ada544b1f482bdb2208b983472e3c8f3352abba104"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v02/workcell.blend",
+      "size": 15178650,
+      "sha256": "cb4cdca81af759f55ac745a6d16a734aae4fe3003bae188f34c309c3e6ec4f27"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v03/README.md",
+      "size": 1613,
+      "sha256": "c6f2a80c3b95df3466acd367fce757e761076c620bca42707e549cdb14454955"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v03/asset_info.json",
+      "size": 476,
+      "sha256": "48a1da85f3c63eba90a91c1e25c445312d67eb5507dd21a25ab272dcfca40440"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v03/needle_camera.blend",
+      "size": 354225,
+      "sha256": "cf86c1ee12f94176419ec596a7120166c64d7599907821412bf000e73ea3a2df"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v03/workcell.blend",
+      "size": 15298107,
+      "sha256": "548a71f23b4f2a37c16166297cce9d0d261f44272f95621e2463c08f6543abc9"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v04/README.md",
+      "size": 3866,
+      "sha256": "5c0a442021903f3197843221115d38b4a48e47abc956cd9892e34ad647149625"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v04/asset_info.json",
+      "size": 2370,
+      "sha256": "7d523f874a60d25eec8aa5343c25706eb5ce437e612cf7581f62b3043ac48ad1"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v04/needle_camera.blend",
+      "size": 349705,
+      "sha256": "6da57b56de7e434d611b6e896ad83e52b236836f89be5b556359d6847ef20131"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v04/workcell.blend",
+      "size": 15290517,
+      "sha256": "5dac7f31b63c399b17a5ebd12decfed125fba83aad8ff0a184d83a9e438fef23"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v05/README.md",
+      "size": 3860,
+      "sha256": "d3b605ab078c3011cdd362403d7a5eab3c836872ea125005bbc712888e6f0fa0"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v05/asset_info.json",
+      "size": 2369,
+      "sha256": "79b250bb07668dbd37d49579a570d4e0cfecd9dee8eb585ae66a62c8a10a1d9d"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v05/needle_camera.blend",
+      "size": 349314,
+      "sha256": "aadc5ef1c38df3a41068c4806a2a2b06923fae4c2e55f79468f73ac89d12bc3b"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v05/workcell.blend",
+      "size": 15288635,
+      "sha256": "a3661529115ab3cdfd48931b4c7157ee3304b695a8dd5f1a722cc95be6e9c7a6"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v06/README.md",
+      "size": 6886,
+      "sha256": "059e4eab49bed964742678ebf0d6d405309a25ffd6baf890b580d6ce6a77bfa3"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v06/asset_info.json",
+      "size": 13875,
+      "sha256": "b9920474a2de22dfe9a13dc41373d10e7fcd3d29796537d9896a9abbde5e6381"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v06/needle_camera.blend",
+      "size": 6491167,
+      "sha256": "a4732d8ae2ace8ae32ee737318b1573a5d91711fdbe1984985b75b0b1244f38a"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v06/needle_camera.cameras.json",
+      "size": 1143,
+      "sha256": "00185c1dde185d55cf6ef25064bbeecf286bfc21e269af95edf2d61714969faa"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v06/needle_camera.usdc",
+      "size": 13966876,
+      "sha256": "44641b43d48c7661e1d831c06365abb7562c0c9b2edaa82b5c3341d0125a175f"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v06/textures/Image_0.002.png",
+      "size": 7378444,
+      "sha256": "5a77a76e167ad96003111ecc86d1445cb447330c51cd475bef5a26449cd721a4"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v06/textures/color_3F4C59.exr",
+      "size": 461,
+      "sha256": "d939535c5d1bdd97da45663fe8c50d12e78e54ce381e2371a572f3c9371943ff"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v06/workcell.blend",
+      "size": 21464589,
+      "sha256": "5db654f2a09631140cb8bf86d4ee7ee6af57ab90429e1287e2171e73115e28cb"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v06/workcell.cameras.json",
+      "size": 1142,
+      "sha256": "e973c7a8c1ee11c4db669289f0f81b155c5f967aac6cdc57a7ac0d0ba57f0d85"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v06/workcell.usdc",
+      "size": 23871687,
+      "sha256": "19ee543a83b4669a7c52b22816fc8747a36b49c6adedf2c45aa9028f941d4147"
+    }
+  ],
+  "group": "tools"
+}

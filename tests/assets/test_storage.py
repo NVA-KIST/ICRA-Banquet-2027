@@ -6,10 +6,12 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest import mock
+import runpy
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'src'))
-from assets.storage import StorageConfigError, check_assets, init_local, load_manifest
+from assets.storage import StorageConfigError, check_assets, init_local, load_manifest, require_asset_storage
 
 
 class StorageTests(unittest.TestCase):
@@ -33,6 +35,93 @@ class StorageTests(unittest.TestCase):
 
     def check(self):return check_assets(self.root, self.manifest, self.local)
     def statuses(self):return {row['status'] for row in self.check()['checks']}
+
+    def root_link(self):
+        for child in (self.root/'assets').iterdir():
+            child.unlink()
+        (self.root/'assets').rmdir()
+        (self.root/'assets').symlink_to(self.external, target_is_directory=True)
+        self.local['enforce_asset_root'] = True
+
+    def test_root_link_allows_new_categories_and_init(self):
+        self.root_link()
+        require_asset_storage(self.root, 'assets/new_category/model.blend', local=self.local)
+        inferred = init_local(self.root, self.manifest, self.root/'paths.json')
+        self.assertEqual(inferred['roots'], self.local['roots'])
+        self.assertTrue(self.check()['passed'])
+
+    def test_policy_rejects_local_assets_and_mismatched_root(self):
+        self.local['enforce_asset_root'] = True
+        with self.assertRaisesRegex(StorageConfigError, 'symlink'):
+            require_asset_storage(self.root, local=self.local)
+        self.root_link()
+        self.local['roots']['external_assets'] = str(self.base)
+        with self.assertRaisesRegex(StorageConfigError, 'does not match'):
+            require_asset_storage(self.root, local=self.local)
+
+    def test_offline_drive_and_same_filesystem_rejected(self):
+        self.root_link()
+        self.local['roots']['external_assets'] = str(self.base/'offline')
+        with self.assertRaisesRegex(StorageConfigError, 'unavailable'):
+            require_asset_storage(self.root, local=self.local)
+        self.local['roots']['external_assets'] = str(self.external)
+        self.local['require_external_filesystem'] = True
+        with self.assertRaisesRegex(StorageConfigError, 'different filesystem'):
+            require_asset_storage(self.root, local=self.local)
+
+    def test_mounted_filesystem_accepted(self):
+        self.root_link()
+        self.local['require_external_filesystem'] = True
+        original = Path.stat
+        def mounted(path, *args, **kwargs):
+            result = original(path, *args, **kwargs)
+            if path == self.external:
+                result = mock.Mock(wraps=result, st_mode=result.st_mode, st_dev=result.st_dev + 1)
+            return result
+        with mock.patch.object(Path, 'stat', mounted):
+            require_asset_storage(self.root, local=self.local)
+
+    def test_no_policy_and_output_only_leave_storage_unmanaged(self):
+        require_asset_storage(self.root, local=self.local)
+        require_asset_storage(self.root)
+        self.local['enforce_asset_root'] = True
+        require_asset_storage(self.root, 'outputs/demo/model.blend', local=self.local)
+        self.local['enforce_asset_root'] = 'false'
+        with self.assertRaisesRegex(StorageConfigError, 'boolean'):
+            require_asset_storage(self.root, local=self.local)
+
+    def test_unreadable_drive_is_actionable(self):
+        self.root_link()
+        original = Path.stat
+        def inaccessible(path, *args, **kwargs):
+            if path == self.external:
+                raise PermissionError('drive permission denied')
+            return original(path, *args, **kwargs)
+        with mock.patch.object(Path, 'stat', inaccessible):
+            with self.assertRaisesRegex(StorageConfigError, 'inaccessible'):
+                require_asset_storage(self.root, local=self.local)
+
+    def test_builder_stops_before_launch_when_policy_fails(self):
+        namespace = runpy.run_path(str(ROOT/'scripts/assets/build_asset.py'))
+        main = namespace['main']
+        with mock.patch.object(sys, 'argv', ['build_asset.py', '--asset', 'needle_tool_v01']), mock.patch.dict(main.__globals__, {
+            'require_asset_storage': mock.Mock(side_effect=StorageConfigError('drive offline')),
+            'resolve_executable': mock.Mock(side_effect=AssertionError('must not resolve Blender')),
+        }), mock.patch('subprocess.run') as launch:
+            with self.assertRaises(SystemExit) as stopped:
+                main()
+            self.assertEqual(stopped.exception.code, 2)
+            launch.assert_not_called()
+
+    def test_preview_outputs_follow_root_link_without_writing_assets(self):
+        self.root_link()
+        namespace = runpy.run_path(str(ROOT/'scripts/assets/render_asset_previews.py'))
+        resolve = namespace['resolve_output']
+        resolve.__globals__['ROOT'] = self.root
+        model = self.root/'assets/tools/model.blend'
+        self.assertEqual(resolve(model, {}), self.root/'outputs/tools')
+        with self.assertRaisesRegex(ValueError, 'assets'):
+            resolve(model, {}, self.external/'previews')
 
     def test_valid_and_read_only(self):
         before = {p: p.readlink() for p in (self.root/'assets').iterdir()}

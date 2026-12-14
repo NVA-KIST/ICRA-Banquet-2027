@@ -1,0 +1,196 @@
+{
+  "schema_version": 1,
+  "release_id": "banquet-assets-20261214-r2",
+  "roots": [
+    "assets/robots"
+  ],
+  "exclude_names": [
+    "__pycache__",
+    "*.pyc",
+    "*.blend[0-9]*",
+    ".DS_Store"
+  ],
+  "files": [
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/add_dalgona_tool.py",
+      "size": 6208,
+      "sha256": "2dd74cbee12c01bbd4bc09fc032c605741d22c9fb27273220276825fb35f82a4"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/build_groove_follow.py",
+      "size": 18903,
+      "sha256": "0848e92c59189b6e44cc900898678121631f003ae062836163e9ed56f8fa3b31"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/build_m1013.py",
+      "size": 7195,
+      "sha256": "ac16b1632f212ccf0b3a0cebef4b926a0371b7fc9ad07158d890326d25e80c37"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/doosan_m1013.blend",
+      "size": 2617607,
+      "sha256": "da2fc7d67e9a3dd6ba8c3f3d24d74853e01e1180c0819adf7ac1ec0aa23a3fcc"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/doosan_m1013_dalgona.blend",
+      "size": 3724992,
+      "sha256": "0c7f2efb804704c49801f12f71508e8e9a54253709d3df3ced9d401ec8d7a1f8"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/doosan_m1013_groove_follow.blend",
+      "size": 3675091,
+      "sha256": "5ac7b11e6d0cdd30270268a6fdb0aaffb83f0457f9796c29980635b9f9c2312b"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/doosan_m1013_umbrella_1.blend",
+      "size": 51908184,
+      "sha256": "1eb277cbdb314d7cc41145a0437c33ee101a60dbfb4b64dcf8a6bb89c78c055d"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/guide/blender_controls.png",
+      "size": 768504,
+      "sha256": "dc5e114e0f0a699be3b5c1d4f6993086689891aacc61da3c0071f4366b6e5bd4"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/guide/blender_joint_values.png",
+      "size": 788120,
+      "sha256": "b6741a33769726e2e6120aa26d33e03eca511ea7ce29ed577472ca9642ec42d0"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/guide/groove_reference.png",
+      "size": 369185,
+      "sha256": "c971ddcf771c9e7c961feb14c05b3fbdf25ac6562e7f624101913b5dd9856c5e"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/guide/groove_reference_dalgona6.png",
+      "size": 340920,
+      "sha256": "d0f3487c28fa413e036ef2b0d832a997505096e48740612b476492a7ddc826f5"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/rebuild_dalgona6_follow.py",
+      "size": 7776,
+      "sha256": "68241f81977405e5559523bd84432d56d894727a7c313beea63f1506e3561359"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/LICENSE",
+      "size": 1507,
+      "sha256": "f86b47192565a2d4f32c71a303d2116f309edd58f00f7b6261dbe577ccb4a33c"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/MF1013_0_0.dae",
+      "size": 1111735,
+      "sha256": "0ec4ef3fe6179d3699c042925e3a2c23cd54c686edb0b12dd12d0fd9968a31d7"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/MF1013_1_0.dae",
+      "size": 697568,
+      "sha256": "814caab06b81887c1f4391d93eacecb1a01c509e720919c82ef5038ecc51639c"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/MF1013_2_0.dae",
+      "size": 846275,
+      "sha256": "d1dcc2bd621e0806bfd2b43bbb98e5111a6a99f8e507e3b66220eb1ef3fe3953"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/MF1013_2_1.dae",
+      "size": 1797047,
+      "sha256": "4f572e5b8c77b1c1af0f2bed6514ebbb5ec63d7fbe4640193fa3a17d67890b78"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/MF1013_2_2.dae",
+      "size": 675571,
+      "sha256": "d5f4d5972f1fac5562ef81d6626b19b6fa4f054e555bbc55ef7d6fcff2e8f060"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/MF1013_3_0.dae",
+      "size": 709770,
+      "sha256": "d135b8a817b2e836d1208b481e1da30ea1d1cdaeeaf0eaaf53f0c722bb297346"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/MF1013_4_0.dae",
+      "size": 347923,
+      "sha256": "8ba255d903c2fc437d537ad6dfa55dde13728e9ff3c050846229fe4a4f3de2a7"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/MF1013_4_1.dae",
+      "size": 571978,
+      "sha256": "870d0e449b207b6e5ea2d9f70194b124234ab2e411ea88de1c5961e4f9688c91"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/MF1013_5_0.dae",
+      "size": 502336,
+      "sha256": "65641ea71b42268238aa2731bb34ff4aacae58dc65e44f0e2f0596d0d80f1db0"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/MF1013_6_0.dae",
+      "size": 202878,
+      "sha256": "9a4fdce9fac71b6247a18bc729771568e4bdc3bcf37ecea61da249960b8c6c26"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/collision_source.json",
+      "size": 3137,
+      "sha256": "d73b132c7d29b035c34cdfaf1eb7027764228f7b5190ab2bd680174eff8ce1e8"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/m1013.white.urdf",
+      "size": 8941,
+      "sha256": "acc092285b48f49493f596f3e7204be464da6930e51c6183282a877b9c24b9c0"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/meshes/m1013_collision/MF1013_0_0.dae",
+      "size": 1111717,
+      "sha256": "ee834ebdbcc702bb1b58b930f5f59bcf0f2354eecdb23f6b117deea4987ef659"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/meshes/m1013_collision/MF1013_1_0.dae",
+      "size": 697568,
+      "sha256": "a20380a5b0108bada8bc4974df514517985ffb0b3a77537638534ce0c5b7f8f2"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/meshes/m1013_collision/MF1013_2_0.dae",
+      "size": 846275,
+      "sha256": "9c6e66bcf10c46dcd58475798ed716600bcdd40b6053166000f1dfb9893987a7"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/meshes/m1013_collision/MF1013_2_1.dae",
+      "size": 1797038,
+      "sha256": "43b8d6b988483b434c4a5f7da30ab66f4371b3e8bff9f3b7e1f9f26bd84c9037"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/meshes/m1013_collision/MF1013_2_2.dae",
+      "size": 675571,
+      "sha256": "6cf0e75ac94a0403f33a4e3ba6fd8f90f01a8a20256dfea9e5b3c284b40fd7ac"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/meshes/m1013_collision/MF1013_3_0.dae",
+      "size": 709770,
+      "sha256": "f0945ebc52beea7f914f8515fa99f0de171d0039dfa60114abf19e964013779e"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/meshes/m1013_collision/MF1013_4_0.dae",
+      "size": 347923,
+      "sha256": "a7b54b3cc938754702586773e78575b7b4d22b8026e0a57280fa12295c3dc339"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/meshes/m1013_collision/MF1013_4_1.dae",
+      "size": 571977,
+      "sha256": "234a0f49195dabd4784e5519f2f0efe843070a50a3b6ea068003ecef5770676b"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/meshes/m1013_collision/MF1013_5_0.dae",
+      "size": 502336,
+      "sha256": "aba1be508647409256edaf521c477fce765796a76ddfb94a1ff395d8bfc883af"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/meshes/m1013_collision/MF1013_6_0.dae",
+      "size": 202869,
+      "sha256": "71408e47a5a1ebecc876b8bb25b584ba57008e3eae98f4a273ce43dbc9de0ee2"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/source.json",
+      "size": 737,
+      "sha256": "d234ae002ead0916c5e7422b7d2b651f27436e2c9698e67990eb8c4e4899610b"
+    }
+  ],
+  "group": "robots"
+}

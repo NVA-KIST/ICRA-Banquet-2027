@@ -1,20 +1,53 @@
 {
   "schema_version": 1,
   "external_groups": [
-    {"project_path": "assets/tools", "relative_target": "tools"},
-    {"project_path": "assets/dalgona", "relative_target": "dalgona"},
-    {"project_path": "assets/robots", "relative_target": "robots"},
-    {"project_path": "assets/grippers", "relative_target": "grippers"},
-    {"project_path": "assets/cameras", "relative_target": "cameras"}
+    {
+      "project_path": "assets/booth",
+      "relative_target": "booth"
+    },
+    {
+      "project_path": "assets/tools",
+      "relative_target": "tools"
+    },
+    {
+      "project_path": "assets/dalgona",
+      "relative_target": "dalgona"
+    },
+    {
+      "project_path": "assets/robots",
+      "relative_target": "robots"
+    },
+    {
+      "project_path": "assets/grippers",
+      "relative_target": "grippers"
+    },
+    {
+      "project_path": "assets/cameras",
+      "relative_target": "cameras"
+    }
   ],
   "required_assets": [
-    {"path": "assets/booth/banquet/v03/banquet.blend"},
-    {"path": "assets/booth/banquet/v03/banquet.usdc"},
-    {"path": "assets/booth/banquet/v03/banquet_isaac.usda"},
-    {"path": "assets/tools/needle/with_camera/v06/workcell.blend"},
-    {"path": "assets/booth/robot_station/v05/kinematics.json"},
-    {"path": "assets/booth/banquet/v03/textures/maeryeogi_front.png"},
-    {"path": "assets/booth/banquet/v03/textures/donghaengi_front.png"}
+    {
+      "path": "assets/booth/banquet/v03/banquet.blend"
+    },
+    {
+      "path": "assets/booth/banquet/v03/banquet.usdc"
+    },
+    {
+      "path": "assets/booth/banquet/v03/banquet_isaac.usda"
+    },
+    {
+      "path": "assets/tools/needle/with_camera/v06/workcell.blend"
+    },
+    {
+      "path": "assets/booth/robot_station/v05/kinematics.json"
+    },
+    {
+      "path": "assets/booth/banquet/v03/textures/maeryeogi_front.png"
+    },
+    {
+      "path": "assets/booth/banquet/v03/textures/donghaengi_front.png"
+    }
   ],
   "dependency_configs": [
     "config/booth/banquet_booth_v03.json",

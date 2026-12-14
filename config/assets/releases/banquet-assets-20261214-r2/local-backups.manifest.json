@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "purpose": "Exact supplementary snapshot of files excluded from runnable category packages",
+  "files": [
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/doosan_m1013.blend1",
+      "size": 2616550,
+      "sha256": "5711179423546d2df65d20b29e9f22714123a9474d25806768c6d76219829362"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/doosan_m1013_dalgona.blend1",
+      "size": 3725047,
+      "sha256": "48ca89b3b70176ba66c87e80422bf45e4c284901704245fb22e437e581504d32"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/doosan_m1013_groove_follow.blend1",
+      "size": 4451089,
+      "sha256": "d7241f7f72914a00f427682274a9475ef6d21411927713a0e13f7e94a213baf8"
+    },
+    {
+      "path": "assets/robots/doosan_m1013/3D_demo/__pycache__/build_groove_follow.cpython-313.pyc",
+      "size": 25029,
+      "sha256": "302c36ed3daab342b75a461ce2ec3a557c2d0d48a6cf5e815e4b0bc5199a3eff"
+    }
+  ]
+}

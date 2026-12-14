@@ -4,6 +4,7 @@ import argparse,json,os,subprocess,sys
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
 from runtime_paths import resolve_executable
+from assets.storage import require_asset_storage
 
 
 def check_renderers():
@@ -22,6 +23,7 @@ def main():
     p.add_argument('--blender')
     p.add_argument('--isaac-python')
     a=p.parse_args();config=(ROOT/a.config).resolve();C=json.loads(config.read_text())
+    require_asset_storage(ROOT, C.get('asset_dir'))
     if a.stage in ('prepare','repair-attachments','air-draw','cycle','all'):
         a.blender=resolve_executable('blender',a.blender)
     if a.stage in ('capture','preview','air-draw','cycle','all'):

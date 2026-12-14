@@ -1,0 +1,141 @@
+{
+  "schema_version": 1,
+  "release_id": "banquet-assets-20261214-r2",
+  "roots": [
+    "assets/cameras"
+  ],
+  "exclude_names": [
+    "__pycache__",
+    "*.pyc",
+    "*.blend[0-9]*",
+    ".DS_Store"
+  ],
+  "files": [
+    {
+      "path": "assets/cameras/realsense/README.md",
+      "size": 348,
+      "sha256": "003bd003b2b1dcefcb69b91eb3106b3692f372db890421cfea931083a9f55141"
+    },
+    {
+      "path": "assets/cameras/realsense/d405/README.md",
+      "size": 2875,
+      "sha256": "a71cdf3fc656b1daeba1c107991c667d92e449c0f26f10131d10554443bfc77d"
+    },
+    {
+      "path": "assets/cameras/realsense/d405/asset_info.json",
+      "size": 845,
+      "sha256": "5cb0b4e9eb791081456061b79cadeb61b9cacfbed268cdfe60764e30d9909fab"
+    },
+    {
+      "path": "assets/cameras/realsense/d405/d405.blend",
+      "size": 173588,
+      "sha256": "ca928b88fa3b193f83a7fa26d6d1793ec0e4ccf35ed00179452eb346e1002870"
+    },
+    {
+      "path": "assets/cameras/realsense/d405/source/LICENSE",
+      "size": 10758,
+      "sha256": "7092398b52290edddcb41c6e2297f4c6343eb315ea6c83edfdbeea2a73adfbdb"
+    },
+    {
+      "path": "assets/cameras/realsense/d405/source/_d405.urdf.xacro",
+      "size": 7282,
+      "sha256": "81118e87388c06e4cf1b3dc8b114096de21c1b235bd283dafad84d2bd97aebb1"
+    },
+    {
+      "path": "assets/cameras/realsense/d405/source/d405.stl",
+      "size": 194684,
+      "sha256": "a248f41149d12b28311829feecbe7a80cf1481fd05e0f5df2c4c7ecd556edd48"
+    },
+    {
+      "path": "assets/cameras/realsense/d405/source/provenance.json",
+      "size": 651,
+      "sha256": "44f8d9047969e8da3f4fbc3c3451300d78afd2cd832cc78db65e5bad4417ab31"
+    },
+    {
+      "path": "assets/cameras/realsense/d435/README.md",
+      "size": 1384,
+      "sha256": "5e93e0d67012db279dd5c7f16a615c814bcea9282db1305231fce0e0b56db736"
+    },
+    {
+      "path": "assets/cameras/realsense/d435/asset_info.json",
+      "size": 949,
+      "sha256": "a81599ce963edffa2018d590c842f19d3cfd9c11cfe55e4d4fc9e572f7e51fff"
+    },
+    {
+      "path": "assets/cameras/realsense/d435/d435.blend",
+      "size": 5891223,
+      "sha256": "85e061aa85c9c74c2e3f0ae8537453beaef4d557eee1356a6daef91abc11c086"
+    },
+    {
+      "path": "assets/cameras/realsense/d435/source/LICENSE",
+      "size": 10758,
+      "sha256": "7092398b52290edddcb41c6e2297f4c6343eb315ea6c83edfdbeea2a73adfbdb"
+    },
+    {
+      "path": "assets/cameras/realsense/d435/source/_d435.urdf.xacro",
+      "size": 7527,
+      "sha256": "ae3f57e8d38b3a6d5cc9de059e4afe545e4b895717d638b75d2ad0642cfb7f1b"
+    },
+    {
+      "path": "assets/cameras/realsense/d435/source/d435.dae",
+      "size": 15782439,
+      "sha256": "42f3b66f47a1f8f425a2e4dc07c1d9c283183167d8441f520a15623d98f9bf78"
+    },
+    {
+      "path": "assets/cameras/realsense/d435/source/provenance.json",
+      "size": 956,
+      "sha256": "f63d725edb4eb49a7ccd1703b33f8891d6528b3fd57f10d724f7b5f98dd9eaa1"
+    },
+    {
+      "path": "assets/cameras/zed/README.md",
+      "size": 327,
+      "sha256": "78500e51ce32663061afe74be6647de87f5aca7111be0fa4ed7acda021e1f5b0"
+    },
+    {
+      "path": "assets/cameras/zed/calibration/SN34378513/SN34378513.conf",
+      "size": 1576,
+      "sha256": "cfc37e5ce72e5f20afcfc3a9d5259aa9c53a24b4fa6bdcb3f00e7edde8324172"
+    },
+    {
+      "path": "assets/cameras/zed/calibration/SN39280969/SN39280969.conf",
+      "size": 1566,
+      "sha256": "b7d3c3dcbe82111112e017e637176f7f1b421ad88da646d0c6fbecfda66094cc"
+    },
+    {
+      "path": "assets/cameras/zed/zed2i/README.md",
+      "size": 1364,
+      "sha256": "1dda8ed03c0bf2e941c9d44a42c5b12f239294c4f17a40e337e66d68045dd763"
+    },
+    {
+      "path": "assets/cameras/zed/zed2i/asset_info.json",
+      "size": 995,
+      "sha256": "42466ffcf58cff0e0a91a158fbf744ede277cea5e18a6483eea9a45068277690"
+    },
+    {
+      "path": "assets/cameras/zed/zed2i/source/LICENSE",
+      "size": 13543,
+      "sha256": "a427e18c20d55e736c7889b3f5e4b3e3babb1b4e5d49ee792e8a1932b9ee31c5"
+    },
+    {
+      "path": "assets/cameras/zed/zed2i/source/provenance.json",
+      "size": 944,
+      "sha256": "e38c13eeab8b886625051245d4f430a6973cc1fb444b8a43c43ac464b7088bab"
+    },
+    {
+      "path": "assets/cameras/zed/zed2i/source/zed2i.stl",
+      "size": 718084,
+      "sha256": "18fa290f6729b8fd36d79bed4fb70cc97f84c2b4871b1b6d5d5ff4baed822da3"
+    },
+    {
+      "path": "assets/cameras/zed/zed2i/source/zed_macro.urdf.xacro",
+      "size": 15144,
+      "sha256": "9f9eb8a9df16af7ae222bcbd36923ed9e5b5acd7b5b407fd4eca443f917fb941"
+    },
+    {
+      "path": "assets/cameras/zed/zed2i/zed2i.blend",
+      "size": 385150,
+      "sha256": "1fbb9871d5e4b807b383c6e470569d3ac72f2b8c9cd6ba5f092ba75fa91992e1"
+    }
+  ],
+  "group": "cameras"
+}

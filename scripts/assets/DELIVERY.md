@@ -2,148 +2,157 @@
 
 ## 배포 위치와 구성
 
-자산은 [프로젝트-ICRA Demo의 배포 폴더](https://drive.google.com/drive/folders/1crliTmphpqia1yQKnjB6hBLpHpmNeXM8)에서 받는다.\
-버전은 `banquet-assets-20261214-r1`이다.\
-Google Drive 브라우저에서 파일을 다운로드하면 되며 Ubuntu 동기화 앱은 필요하지 않다.\
-이 폴더는 팀이 지정한 공유 폴더이며 Google 조직형 Shared Drive와는 구분한다.
+자산 배포 버전은 `banquet-assets-20261214-r2`다.\
+[팀 배포 폴더](https://drive.google.com/drive/folders/1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow)에서 필요한 종류만 받는다.\
+Google Drive 브라우저 다운로드를 사용하며 Ubuntu 동기화 앱은 필요하지 않다.\
+기존 `r1` 배포는 보존한다.
 
-코드는 Git으로 전달하고 모델·텍스처·재질·폰트·보정 파일·출처는 자산 묶음으로 전달한다.\
-배포에는 `assets/booth`, `assets/tools`, `assets/dalgona`, `assets/robots`, `assets/grippers`, `assets/cameras`가 포함된다.\
-렌더 결과인 `outputs/`, 발표자료, 개인 경로 설정, SDK 설치본은 포함하지 않는다.\
-`.blendN` 백업과 Python 캐시도 제외한다.\
-이미지 확장자만 보고 파일을 제외하지 않으므로 모델 의존 텍스처와 출처 자료는 유지한다.
+| 종류 | 포함 내용 | 선택 기준 |
+| --- | --- | --- |
+| booth | 부스·작업대·채점대·통합 모델·의존 텍스처 | 완성된 부스 최소 데모 |
+| tools | 바늘·손목 카메라 결합 툴·고정대 | 툴 수정·부스 재제작 |
+| dalgona | 정상·파손 달고나 모델 | 달고나 자산 작업 |
+| robots | 로봇 모델·참고 자료 | 로봇 자산 작업 |
+| grippers | RG2 등 그리퍼 모델·출처 | 엔드이펙터 작업 |
+| cameras | 카메라 모델·출처 | 카메라 자산 작업 |
 
-[배포 기록](../../config/assets/releases/banquet-assets-20261214-r1.json)에 다운로드 위치와 압축 파일 해시를 기록한다.\
-[파일 명세](../../config/assets/releases/banquet-assets-20261214-r1.manifest.json)에는 모든 파일의 프로젝트 상대 경로·바이트 크기·SHA-256을 기록한다.\
-같은 배포 버전의 파일을 덮어쓰지 않고 변경 시 `r2`처럼 새 배포 번호를 사용한다.\
-booth의 `v03`은 모델 버전이며 배포 전체의 `r1`과 다른 번호다.
+각 종류는 독립된 압축 파일과 파일별 SHA-256 명세를 가진다.\
+`booth`·`tools`·`dalgona`는 업로드 도구 제한 때문에 해당 종류 안에서만 96 MiB 단위로 분할했다.\
+예를 들어 `booth`만 사용할 때는 다른 종류의 파일을 받을 필요가 없다.\
+통합 모델 열기와 모델 재제작은 다르며 재제작에는 설정에서 참조하는 입력 종류도 필요하다.
+
+렌더 결과인 `outputs/`, 발표자료, 개인 설정, SDK 설치본은 자산 배포에 포함하지 않는다.\
+모델·필수 텍스처·재질·폰트·보정값·출처는 함께 전달한다.\
+자동 백업과 Python 캐시는 정규 실행 묶음에서 제외한다.\
+현재 폴더 전체를 보존하는 `local-backups.tar.gz`에는 제외된 4개 파일을 별도로 보관하며 최소 데모에 필요하지 않다.\
+`LOCAL-BACKUPS.sha256`으로 이 보관 묶음을 검사할 수 있다.\
+Git에는 자산 대신 종류별 명세와 다운로드 기록만 보관한다.\
+배포 번호를 바꾸지 않고 같은 파일을 덮어쓰지 않는다.
 
 ## 다운로드와 확인
 
-배포 폴더의 분할 파일·`SHA256SUMS`·`PARTS.sha256`·`release-manifest.json`을 같은 다운로드 폴더에 저장한다.\
-분할 파일은 이름순으로 합치며 일부만 받아서는 압축을 풀 수 없다.\
-다음 명령은 다운로드 폴더에서 실행한다.
+선택한 종류 폴더의 모든 파일을 D 등 대용량 디스크의 다운로드 폴더에 저장한다.\
+아래는 `booth` 예시이며 종류 이름을 바꾸면 같은 절차를 사용할 수 있다.
 
 ```bash
+# 다운로드한 booth 폴더에서 실행
 sha256sum -c PARTS.sha256
-cat banquet-assets-20261214-r1.tar.gz.part-* > banquet-assets-20261214-r1.tar.gz
+cat banquet-assets-20261214-r2-booth.tar.gz.part-* > banquet-assets-20261214-r2-booth.tar.gz
 sha256sum -c SHA256SUMS
 ```
 
-모든 항목이 `OK`여야 다음 단계로 진행한다.\
-자신의 대용량 디스크에 새 폴더를 정하고 압축을 푼다.\
-아래 경로는 예시이며 개인 PC의 실제 경로로 바꾼다.
+분할하지 않은 `cameras`·`robots`·`grippers`는 합치지 않고 `sha256sum -c SHA256SUMS`만 실행한다.\
+모든 항목이 `OK`여야 진행한다.\
+대용량 디스크의 비어 있는 배포 폴더에 압축을 푼다.\
+아래 경로는 개인 PC의 실제 경로로 바꾼다.
 
 ```bash
-export ASSET_RELEASE_ROOT="/your/large-disk/banquet-assets-20261214-r1"
-mkdir "$ASSET_RELEASE_ROOT"
-tar -xzf banquet-assets-20261214-r1.tar.gz -C "$ASSET_RELEASE_ROOT"
+export ASSET_RELEASE_ROOT="/your/large-disk/banquet-assets-20261214-r2"
+mkdir -p "$ASSET_RELEASE_ROOT"
+tar --keep-old-files -xzf banquet-assets-20261214-r2-booth.tar.gz -C "$ASSET_RELEASE_ROOT"
 ```
 
-이후 프로젝트 루트로 이동하여 파일 단위로 검사한다.
+다른 종류도 같은 배포 폴더에 풀 수 있다.\
+각 압축은 `assets/<종류>`와 종류별 고유 명세 경로만 포함한다.\
+이미 같은 종류를 수정 중이라면 덮어쓰지 말고 별도의 배포 폴더를 사용한다.
+
+프로젝트 루트에서 선택한 종류만 파일 단위로 검사한다.
 
 ```bash
 python3 scripts/assets/release_assets.py verify \
   --root "$ASSET_RELEASE_ROOT" \
-  --manifest config/assets/releases/banquet-assets-20261214-r1.manifest.json
+  --manifest config/assets/releases/banquet-assets-20261214-r2/booth/booth.manifest.json
 ```
 
 `passed: true`를 확인한다.\
-다운로드한 명세와 Git의 명세를 대조하려면 다음 명령도 실행한다.
-
-```bash
-cmp "$ASSET_RELEASE_ROOT/release-manifest.json" \
-  config/assets/releases/banquet-assets-20261214-r1.manifest.json
-```
+다른 종류는 명세 경로의 두 `booth`를 해당 종류로 바꾼다.\
+`check_assets.py`는 전체 개발 구성을 검사하므로 일부 종류만 받은 PC에서는 미설치 자산을 보고할 수 있다.
 
 ## 새 참여자의 자산 배치
 
-이 단계는 아직 자산을 연결하지 않은 새 체크아웃에서만 실행한다.\
-현재 작업 중인 PC처럼 `paths.local.json`이나 자산 심볼릭 링크가 있으면 실행하지 않는다.\
-기존 Git 자산 디렉터리는 `outputs/setup/assets-from-git`에 보존한다.\
-booth는 프로젝트 안에 복사하고 나머지 다섯 그룹은 외부 디스크에 연결한다.
+현재 작업 PC는 이 설치 단계를 반복하지 않는다.\
+새 체크아웃은 `assets` 전체를 대용량 디스크의 `assets`에 연결한다.\
+새 종류를 추가해도 같은 디스크에 생성되며 프로젝트에 모델 복사본을 만들지 않는다.\
+기존 체크아웃의 파일은 `outputs/setup/assets-from-git`에 보존한다.\
+이미 개인 설정이나 링크가 있으면 아래 명령은 중단한다.
 
 ```bash
 python3 - <<'PY'
 import json
 import os
 from pathlib import Path
-import shutil
 
 root = Path.cwd()
-release = Path(os.environ['ASSET_RELEASE_ROOT']).resolve()
+release = Path(os.environ['ASSET_RELEASE_ROOT']).resolve(strict=True)
+external = release / 'assets'
+assets = root / 'assets'
 local = root / 'config/assets/paths.local.json'
 backup = root / 'outputs/setup/assets-from-git'
-assets = root / 'assets'
 if local.exists() or backup.exists() or assets.is_symlink():
     raise SystemExit('Existing setup found; leave it unchanged.')
+if not external.is_dir() or external.stat().st_dev == root.stat().st_dev:
+    raise SystemExit('Mount a separate asset disk before installation.')
 if assets.exists() and any(p.is_symlink() for p in assets.iterdir()):
     raise SystemExit('Existing asset links found; leave them unchanged.')
-import sys
-sys.path.insert(0, str(root / 'src'))
-from assets.releases import read_json, verify
-manifest = read_json(root / 'config/assets/releases/banquet-assets-20261214-r1.manifest.json')
-if not verify(release, manifest)['passed']:
-    raise SystemExit('Asset verification failed; nothing installed.')
-groups = json.loads((root / 'config/assets/storage.json').read_text())['external_groups']
 backup.parent.mkdir(parents=True, exist_ok=True)
 if assets.exists():
     assets.rename(backup)
-assets.mkdir()
-shutil.copytree(release / 'assets/booth', assets / 'booth')
-for group in groups:
-    (root / group['project_path']).symlink_to(release / 'assets' / group['relative_target'], target_is_directory=True)
-local.write_text(json.dumps({'schema_version': 1, 'roots': {'external_assets': str(release / 'assets')}}, indent=2) + '\n')
-print('Assets installed; original Git files retained in outputs/setup/assets-from-git.')
+assets.symlink_to(external, target_is_directory=True)
+local.parent.mkdir(parents=True, exist_ok=True)
+local.write_text(json.dumps({
+    'schema_version': 1,
+    'roots': {'external_assets': str(external)},
+    'enforce_asset_root': True,
+    'require_external_filesystem': True,
+}, indent=2) + '\n')
+print('External assets connected; original checkout files preserved.')
 PY
-python3 scripts/assets/check_assets.py
 ```
 
-`check_assets.py`의 `PASS`를 확인한다.\
-기존 작업 PC는 위 설치 과정 대신 아래 읽기 전용 검사만 실행한다.\
-새 배포와 현재 작업 파일이 다르면 해시 불일치를 보고하며 파일을 자동 교체하지 않는다.
-
-```bash
-python3 scripts/assets/release_assets.py verify \
-  --manifest config/assets/releases/banquet-assets-20261214-r1.manifest.json
-```
+공통 제작·자산 쓰기 명령은 루트 링크와 외부 파일시스템을 확인한다.\
+드라이브가 없거나 연결이 바뀌면 로컬 경로에 대신 저장하지 않고 중단한다.\
+Blender GUI에서 직접 저장할 때도 프로젝트의 `assets/...` 경로를 사용한다.\
+GUI의 임의 Save As 경로까지 강제하는 OS 수준 제한은 아니다.\
+렌더 이미지·동영상·실행 기록은 `outputs/`에 저장한다.
 
 ## 최소 데모
 
-[루트 README](../../README.md)의 Python 환경과 개인 실행 파일 경로 설정을 먼저 완료한다.\
-Blender 또는 Isaac Sim을 한 번에 하나만 실행한다.\
-기존 GUI·백그라운드 렌더를 종료한 다음 다른 프로그램을 시작한다.
-
-원본을 보존하기 위해 부스 한 벌을 `outputs/demo/banquet-v03/scene`에 복사한다.\
-기존 데모 폴더가 있으면 덮어쓰지 않고 중단한다.\
-데모 복사본에는 약 300 MB의 추가 공간이 필요하다.
+`booth` 묶음과 [루트 README](../../README.md)의 Python·개인 실행 파일 설정을 준비한다.\
+원본 보존을 위해 부스 복사본도 외부 디스크의 `demo/banquet-v03`에 만든다.\
+렌더와 실행 기록만 프로젝트 `outputs/demo/banquet-v03`에 기록한다.\
+기존 데모가 있으면 덮어쓰지 않고 중단한다.
 
 ```bash
 .venv/bin/python - <<'PY'
 import json
-from pathlib import Path
 import shutil
+from pathlib import Path
 
 root = Path.cwd()
-demo = root / 'outputs/demo/banquet-v03'
-if demo.exists():
+external = (root / 'assets').resolve(strict=True)
+scene = external.parent / 'demo/banquet-v03/scene'
+output = root / 'outputs/demo/banquet-v03'
+if scene.exists() or output.exists():
     raise SystemExit('Demo already exists; reuse it or choose a new destination.')
-shutil.copytree(root / 'assets/booth/banquet/v03', demo / 'scene')
+shutil.copytree(root / 'assets/booth/banquet/v03', scene)
+output.mkdir(parents=True)
 config = json.loads((root / 'config/booth/banquet_booth_v03.json').read_text())
-config['usd_dir'] = str((demo / 'scene').relative_to(root))
-config['output_dir'] = str((demo / 'run').relative_to(root))
-(demo / 'config.json').write_text(json.dumps(config, ensure_ascii=False, indent=2) + '\n')
+config['usd_dir'] = str(scene)
+config['output_dir'] = str(output / 'run')
+(output / 'config.json').write_text(json.dumps(config, ensure_ascii=False, indent=2) + '\n')
+print(scene)
 PY
 ```
 
-Blender에서는 다음 명령으로 복사본을 열고 타임라인을 재생한다.
+Blender에서 복사본을 열고 타임라인을 재생한다.
 
 ```bash
 BLENDER_BIN="$(PYTHONPATH=src .venv/bin/python -c 'from runtime_paths import resolve_executable; print(resolve_executable("blender"))')"
-"$BLENDER_BIN" outputs/demo/banquet-v03/scene/banquet.blend
+DEMO_SCENE="$(.venv/bin/python -c 'import json; print(json.load(open("outputs/demo/banquet-v03/config.json"))["usd_dir"])')"
+"$BLENDER_BIN" "$DEMO_SCENE/banquet.blend"
 ```
 
-Blender를 종료한 다음 Isaac Sim에서 같은 부스를 연다.
+Blender GUI와 백그라운드 렌더가 모두 종료된 뒤 Isaac Sim을 실행한다.
 
 ```bash
 ISAAC_PYTHON="$(PYTHONPATH=src .venv/bin/python -c 'from runtime_paths import resolve_executable; print(resolve_executable("isaac_python"))')"
@@ -151,34 +160,25 @@ ISAAC_PYTHON="$(PYTHONPATH=src .venv/bin/python -c 'from runtime_paths import re
   --config outputs/demo/banquet-v03/config.json --keep-open
 ```
 
-예상 결과는 우산·별·원 작업대의 로봇 세 대와 체험 테이블·채점대가 있는 부스다.\
-타임라인에서 로봇의 기록된 경로 동작을 재생한다.\
-이 데모는 저장된 운동학 애니메이션이며 실제 버튼 입력·힘 제어·달고나 절삭을 구현한 데모가 아니다.\
-Isaac 스크립트가 저장하는 USD 조명·카메라 설정과 실행 기록은 데모 복사본 아래에만 기록된다.\
-렌더를 추가할 때 빈 배경은 `#B9BBBD`를 사용하며 모델 재질은 유지한다.
-
-로컬 모델 설명에는 Isaac Sim `6.2.0-rc.14`의 기존 검증 기록이 있다.\
-다른 SDK 버전과 GPU에서는 다시 확인해야 한다.\
-SDK 설치와 GPU 실행은 호스트의 `uv sync`만으로 재현되지 않는다.
+예상 장면은 로봇 세 대·우산·별·원 작업대·참가자 테이블·채점대다.\
+저장된 운동학 애니메이션을 재생하며 실제 힘 제어·절삭 데모는 아니다.\
+USD 조명·카메라 갱신은 외부 디스크의 데모 복사본에 적용된다.\
+빈 렌더 배경은 `#B9BBBD`를 사용하고 모델 재질은 유지한다.\
+Blender와 Isaac은 동시에 실행하지 않는다.\
+기존 모델에는 Isaac Sim `6.2.0-rc.14` 검증 기록이 있으나 다른 SDK·GPU는 별도 확인이 필요하다.
 
 ## 새 배포 만들기
 
-현재 모델 작업을 마친 뒤 `config/assets/release.json`의 배포 번호를 갱신한다.\
-공통 생성 명령은 원본을 읽고 새 출력 폴더에만 기록한다.
+작업을 마친 뒤 `config/assets/release.json`의 배포 번호를 갱신한다.\
+다음은 아직 없는 다음 버전 `r3`를 만드는 예시다.
 
 ```bash
 python3 scripts/assets/release_assets.py create \
-  --output outputs/distribution/banquet-assets-20261214-r2
+  --output outputs/distribution/banquet-assets-20261214-r3
 ```
 
-설정의 `release_id`도 출력 폴더와 같은 `r2`여야 한다.\
-이미 존재하는 출력 폴더는 덮어쓰지 않는다.\
-업로드 도구의 파일 크기 제한이 있으면 생성 폴더에서 다음과 같이 분할한다.
-
-```bash
-split -b 96M -d -a 3 banquet-assets-20261214-r2.tar.gz banquet-assets-20261214-r2.tar.gz.part-
-sha256sum banquet-assets-20261214-r2.tar.gz.part-* > PARTS.sha256
-```
-
-새 명세를 검토하고 새 배포 폴더에 파일을 업로드한 후 다운로드 링크와 해시 기록을 함께 갱신한다.\
-외부 모델·폰트·로고의 출처와 라이선스 파일은 자산과 함께 유지한다.
+설정의 `release_id`도 출력 폴더와 맞춘다.\
+`--group booth --group tools`처럼 필요한 종류만 지정할 수도 있다.\
+기존 출력은 덮어쓰지 않으며 모델 원본을 변경하지 않는다.\
+카탈로그·종류별 명세·SHA-256을 함께 배포하고 공유 드라이브의 파일 해시를 확인한다.\
+이전 배포는 보존한다.

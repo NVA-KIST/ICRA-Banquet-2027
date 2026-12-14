@@ -41,6 +41,8 @@ def validate_config(config):
         path = asset_path(root + '/placeholder')
         if len(path.parts) != 3:
             raise ValueError('Each root must be assets/group')
+    if config.get('layout', 'aggregate') not in ('aggregate', 'by_group'):
+        raise ValueError('layout must be aggregate or by_group')
     patterns = config.get('exclude_names', [])
     if not isinstance(patterns, list) or any(not isinstance(p, str) or '/' in p for p in patterns):
         raise ValueError('exclude_names must contain filename patterns')
@@ -98,13 +100,13 @@ class HashReader:
         return block
 
 
-def create(root, config, output):
+def _create_single(root, config, output, group=None):
     root, output = Path(root).absolute(), Path(output).absolute()
     files = inventory(root, config)
     if output.exists() or output.is_symlink():
         raise ValueError(f'Refusing to overwrite release directory: {output}')
-    for group in config['roots']:
-        if output.resolve().is_relative_to((root / group).resolve()):
+    for asset_root in config['roots']:
+        if output.resolve().is_relative_to((root / asset_root).resolve()):
             raise ValueError('Release output must be outside source asset directories')
     snapshots = {}
     entries = []
@@ -117,11 +119,16 @@ def create(root, config, output):
         entries.append({'path': relative, 'size': before[0], 'sha256': digest})
     manifest = {'schema_version': 1, 'release_id': config['release_id'], 'roots': config['roots'],
                 'exclude_names': config.get('exclude_names', []), 'files': entries}
+    if group is not None:
+        manifest['group'] = group
+    manifest_name = f'{group}.manifest.json' if group is not None else 'release-manifest.json'
+    member_name = f'.asset-release-manifests/{config["release_id"]}/{group}.json' if group is not None else manifest_name
+    archive_name = config['release_id'] + (f'-{group}' if group is not None else '') + '.tar.gz'
     data = (json.dumps(manifest, ensure_ascii=False, indent=2) + '\n').encode()
     output.parent.mkdir(parents=True, exist_ok=True)
     staging = Path(tempfile.mkdtemp(prefix='.asset-release-', dir=output.parent))
     try:
-        archive = staging / (config['release_id'] + '.tar.gz')
+        archive = staging / archive_name
         with archive.open('wb') as raw, gzip.GzipFile(filename='', mode='wb', fileobj=raw, mtime=0, compresslevel=1) as compressed:
             with tarfile.open(fileobj=compressed, mode='w|', format=tarfile.PAX_FORMAT) as bundle:
                 for entry in entries:
@@ -135,13 +142,13 @@ def create(root, config, output):
                         bundle.addfile(info, reader)
                     if reader.digest.hexdigest() != entry['sha256'] or signature(path) != snapshots[entry['path']]:
                         raise ValueError(f'Source changed during packing: {entry["path"]}')
-                info = tarfile.TarInfo('release-manifest.json')
+                info = tarfile.TarInfo(member_name)
                 info.size, info.mode = len(data), 0o644
                 bundle.addfile(info, io.BytesIO(data))
         if list(inventory(root, config)) != list(files) or any(signature(path) != snapshots[name] for name, path in files.items()):
             raise ValueError('Source inventory changed during packing')
-        (staging / 'release-manifest.json').write_bytes(data)
-        sums = ''.join(f'{file_hash(staging / name)}  {name}\n' for name in [archive.name, 'release-manifest.json'])
+        (staging / manifest_name).write_bytes(data)
+        sums = ''.join(f'{file_hash(staging / name)}  {name}\n' for name in [archive.name, manifest_name])
         (staging / 'SHA256SUMS').write_text(sums, encoding='utf-8')
         if output.exists() or output.is_symlink():
             raise ValueError(f'Refusing to overwrite release directory: {output}')
@@ -151,7 +158,63 @@ def create(root, config, output):
             shutil.rmtree(staging)
     return {'release_id': config['release_id'], 'file_count': len(entries),
             'uncompressed_bytes': sum(e['size'] for e in entries), 'directory': str(output),
-            'archive': str(output / archive.name)}
+            'archive': str(output / archive.name), 'manifest': str(output / manifest_name)}
+
+
+def create(root, config, output, groups=None):
+    validate_config(config)
+    if config.get('layout', 'aggregate') == 'aggregate':
+        if groups is not None:
+            raise ValueError('Group selection requires layout by_group')
+        return _create_single(root, config, output)
+
+    available = {PurePosixPath(path).name: path for path in config['roots']}
+    selected = list(available) if groups is None else groups
+    if not isinstance(selected, list) or not selected or any(not isinstance(g, str) for g in selected):
+        raise ValueError('Select at least one group')
+    if len(set(selected)) != len(selected):
+        raise ValueError('Duplicate group selection')
+    unknown = set(selected) - available.keys()
+    if unknown:
+        raise ValueError('Unknown asset group: ' + ', '.join(sorted(unknown)))
+    selected = sorted(selected)
+    root, output = Path(root).absolute(), Path(output).absolute()
+    selected_config = dict(config, roots=[available[g] for g in selected])
+    files = inventory(root, selected_config)
+    if output.exists() or output.is_symlink():
+        raise ValueError(f'Refusing to overwrite release directory: {output}')
+    if any(output.resolve().is_relative_to((root / path).resolve()) for path in config['roots']):
+        raise ValueError('Release output must be outside source asset directories')
+    snapshots = {name: signature(path) for name, path in files.items()}
+    output.parent.mkdir(parents=True, exist_ok=True)
+    staging = Path(tempfile.mkdtemp(prefix='.asset-release-', dir=output.parent))
+    catalog = {'schema_version': 1, 'release_id': config['release_id'], 'layout': 'by_group', 'groups': []}
+    try:
+        for group in selected:
+            result = _create_single(root, dict(config, roots=[available[group]]), staging / group, group)
+            archive = Path(result['archive'])
+            manifest = Path(result['manifest'])
+            catalog['groups'].append({
+                'group': group, 'asset_root': available[group],
+                'file_count': result['file_count'], 'uncompressed_bytes': result['uncompressed_bytes'],
+                'archive': {'path': archive.relative_to(staging).as_posix(),
+                            'size': archive.stat().st_size, 'sha256': file_hash(archive)},
+                'manifest': {'path': manifest.relative_to(staging).as_posix(),
+                             'sha256': file_hash(manifest)},
+            })
+        if list(inventory(root, selected_config)) != list(files) or any(signature(path) != snapshots[name] for name, path in files.items()):
+            raise ValueError('Source inventory changed during packing')
+        (staging / 'catalog.json').write_text(json.dumps(catalog, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        if output.exists() or output.is_symlink():
+            raise ValueError(f'Refusing to overwrite release directory: {output}')
+        staging.rename(output)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging)
+    return {'release_id': config['release_id'], 'layout': 'by_group',
+            'file_count': sum(g['file_count'] for g in catalog['groups']),
+            'uncompressed_bytes': sum(g['uncompressed_bytes'] for g in catalog['groups']),
+            'directory': str(output), 'catalog': str(output / 'catalog.json'), 'groups': catalog['groups']}
 
 
 def verify(root, manifest):

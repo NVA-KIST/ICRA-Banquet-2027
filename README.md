@@ -1,7 +1,7 @@
 # icra-2027-banquet
 
 
-## 처음 실행 순서
+## Getting Started
 
 1. 아래 Python 환경을 준비
 2. [자산 다운로드·해시 검사·외부 디스크 배치](scripts/assets/DELIVERY.md#다운로드와-확인)를 진행
@@ -10,13 +10,17 @@
 5. [검증 절차](VALIDATION.md)에 따라 공통 CPU 검사와 필요한 자산·GPU 검사를 실행
 
 
-자산 배포 버전은 `banquet-assets-20261214-r1`\
-코드는 Git으로 받고 대용량 자산은 (https://drive.google.com/drive/folders/1crliTmphpqia1yQKnjB6hBLpHpmNeXM8)에서 별도로 다운\
-Ubuntu Google Drive 동기화 앱 없이 브라우저 다운로드로 준비 가능 \
+자산 배포 버전은 `banquet-assets-20261214-r2`\
+코드는 Git으로 받고 대용량 자산은 [팀 배포 폴더](https://drive.google.com/drive/folders/1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow)에서 별도로 다운\
+Ubuntu Google Drive 동기화 앱 없이 브라우저 다운로드로 준비 가능\
+종류별 `booth`, `tools`, `dalgona`, `robots`, `grippers`, `cameras` 중 필요한 것만 다운로드\
+완성 부스 최소 데모는 `booth` 묶음을 사용\
+자산 재제작에는 설정에서 참조하는 입력 종류도 필요\
+기존 작업 PC의 D 드라이브 연결과 개인 설정은 재설치하지 않음
 
 
 
-## Python 환경 준비
+## Python Setup
 
 새 참여자는 코드를 복제\
 대용량 Git LFS 파일은 별도 자산 배포로 받으므로 자동 다운로드를 생략\
@@ -38,7 +42,7 @@ uv sync --locked
 공통 Python 의존성은 `pyproject.toml`에 선언하고 정확한 버전은 `uv.lock`으로 고정\
 미디어 갱신에 필요한 `lxml`도 이 환경에 설치
 
-## 개인 실행 파일 경로
+## Local Runtime Paths
 
 `config/runtime/paths.example.json`을 `config/runtime/paths.local.json`으로 복사\
 Blender, Isaac Sim Python, ZED Python을 실제 설치 경로로 설정\
@@ -50,9 +54,13 @@ Blender, Isaac Sim Python, ZED Python을 실제 설치 경로로 설정\
 
 자세한 사용 방법은 [자산 작업 안내](scripts/assets/README.md)와 [보정 실행 안내](src/calibration/README.md)를 참고
 
-## 자산 연결 확인
+## Asset Storage
 
-대용량 자산은 외부 드라이브에 두고 프로젝트의 기존 `assets/...` 연결을 사용\
+모든 자산은 외부 드라이브에 두고 프로젝트의 `assets` 전체를 심볼릭 링크로 연결\
+새 자산도 같은 외부 루트에 생성\
+`enforce_asset_root`와 `require_external_filesystem`을 켜면 공통 자산 쓰기 명령은 드라이브 미연결·잘못된 링크를 감지해 중단\
+모델과 개인 디스크 링크는 Git에서 제외\
+렌더 이미지·영상·실행 기록은 `outputs/`에 저장\
 자산 위치 설정과 프로그램 실행 파일 설정은 별도로 관리
 
 ```bash
@@ -62,7 +70,7 @@ python3 scripts/assets/check_assets.py
 다른 PC에서는 [개인 자산 경로 설정 안내](scripts/assets/README.md#개인-자산-저장-경로와-읽기-전용-검사)에 따라 자산을 준비\
 검사 명령은 자산을 이동하거나 링크를 변경하지 않음
 
-## 실행 환경 구분
+## Runtime Environments
 
 - 호스트 `.venv`: 이미지 처리, 경로 계산, 검사, GIF와 PPT 갱신
 - Blender Python: `bpy`, `bmesh`, `mathutils`를 사용하는 모델 제작과 내보내기
@@ -74,7 +82,7 @@ Blender에서 USD를 내보내는 작업은 해당 Blender Python에서 `pxr`도
 SDK 패키지를 호스트 가상환경에 임의로 섞지 않음\
 
 
-## 검증 절차
+## Validation
 
 공통 CPU 검사를 한 번에 실행
 
@@ -87,10 +95,10 @@ SDK 패키지를 호스트 가상환경에 임의로 섞지 않음\
 건너뜀은 검증 완료가 아니며 실제 자산·GPU 검사는 [검증 절차](VALIDATION.md)를 따름\
 기존 개별 `unittest discover` 명령도 계속 사용 가능
 
-[CI 설정](.github/workflows/tests.yml)은 관련 코드와 함께 GitHub에 반영한 뒤 push·PR에서 같은 명령을 실행\
-현재 로컬 작업만으로 GitHub 자동 검사나 브랜치 보호가 활성화되지는 않음
+[CI 설정](.github/workflows/tests.yml)은 push·PR에서 같은 명령을 실행\
+GPU·실물 장치 검증은 별도로 수행
 
 
-## 협업 규칙 초안
+## Collaboration Guidelines
 
 [협업 규칙](CONTRIBUTING.md)

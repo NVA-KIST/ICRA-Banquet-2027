@@ -40,3 +40,6 @@ __pycache__/
 
 # Per-user executable locations
 /config/runtime/paths.local.json
+
+# Assets are distributed via team Drive; keep the local external-disk link untracked
+/assets
