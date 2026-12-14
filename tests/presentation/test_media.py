@@ -64,6 +64,16 @@ class GifBatchTests(unittest.TestCase):
             self.assertEqual(before,self.snapshot(root))
             self.assertFalse(list(root.glob('.gif-sync-*')))
 
+    def test_missing_explicit_replacement_preserves_all_files(self):
+        with tempfile.TemporaryDirectory() as td:
+            root=Path(td);config=self.fixture(root)
+            (root/'source1.mp4').unlink()
+            before=self.snapshot(root)
+            with self.assertRaisesRegex(FileNotFoundError, 'Explicit replacement'):
+                sync_gifs(root,config)
+            self.assertEqual(before,self.snapshot(root))
+            self.assertFalse(list(root.glob('.gif-sync-*')))
+
     def test_first_conversion_failure_preserves_all_files(self):self.check_failure(0)
     def test_later_conversion_failure_preserves_earlier_media(self):self.check_failure(1)
 

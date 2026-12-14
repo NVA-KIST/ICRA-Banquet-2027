@@ -1,0 +1,4 @@
+{
+  "blender_profile": "config/verification/banquet_blender.json",
+  "isaac_config": "config/booth/banquet_booth_v03.json"
+}

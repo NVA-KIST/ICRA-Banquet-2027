@@ -1,0 +1,48 @@
+{
+  "asset": "assets/booth/banquet/v03/banquet.blend",
+  "scene": "Banquet_Booth",
+  "samples": 4,
+  "device": "GPU",
+  "background_rgb": [
+    185,
+    187,
+    189
+  ],
+  "resolution": [
+    640,
+    400
+  ],
+  "output_dir": "outputs/verification/branch_audit/blender",
+  "captures": [
+    {
+      "name": "start",
+      "camera": "Booth_Front",
+      "frame": 1
+    },
+    {
+      "name": "middle",
+      "camera": "Booth_Front",
+      "frame": 342
+    },
+    {
+      "name": "end",
+      "camera": "Booth_Front",
+      "frame": 855
+    },
+    {
+      "name": "r01",
+      "camera": "R01_Work_Close",
+      "frame": 342
+    },
+    {
+      "name": "r02",
+      "camera": "R02_Work_Close",
+      "frame": 342
+    },
+    {
+      "name": "r03",
+      "camera": "R03_Work_Close",
+      "frame": 342
+    }
+  ]
+}

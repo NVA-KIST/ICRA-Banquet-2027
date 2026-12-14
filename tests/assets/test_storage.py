@@ -90,6 +90,16 @@ class StorageTests(unittest.TestCase):
         with self.assertRaisesRegex(StorageConfigError, 'boolean'):
             require_asset_storage(self.root, local=self.local)
 
+    def test_nested_asset_link_cannot_escape_external_root(self):
+        self.root_link()
+        local_models=self.base/'local-models';local_models.mkdir()
+        (self.external/'escaped').symlink_to(local_models, target_is_directory=True)
+        for destination in (None, 'assets/escaped/new.blend'):
+            with self.subTest(destination=destination):
+                with self.assertRaisesRegex(StorageConfigError, 'escapes'):
+                    require_asset_storage(self.root, destination, local=self.local)
+        self.assertFalse((local_models/'new.blend').exists())
+
     def test_unreadable_drive_is_actionable(self):
         self.root_link()
         original = Path.stat

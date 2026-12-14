@@ -96,7 +96,16 @@ SDK 패키지를 호스트 가상환경에 임의로 섞지 않음
 기존 개별 `unittest discover` 명령도 계속 사용 가능
 
 [CI 설정](.github/workflows/tests.yml)은 push·PR에서 같은 명령을 실행\
-GPU·실물 장치 검증은 별도로 수행
+GPU가 있는 PC에서는 같은 명령에 `--gpu`를 추가해 CPU → 자산 검사 → Blender → Isaac을 순서대로 실행
+
+```bash
+.venv/bin/python scripts/run_tests.py --gpu
+```
+
+GPU 프로그램이 이미 실행 중이거나 SDK·자산이 없으면 실패로 보고하며 CPU로 대체하지 않음\
+모델 사본은 자산 디스크에 임시 생성하고 자동 정리하며 원본은 유지\
+화면·로그·결과는 `outputs/verification/gpu-*/summary.json`과 같은 폴더에 보존\
+GitHub CI는 기본 CPU 명령을 유지하며 실물 장치 검증은 별도로 수행
 
 
 ## Collaboration Guidelines

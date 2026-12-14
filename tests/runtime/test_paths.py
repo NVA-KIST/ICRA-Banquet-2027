@@ -115,4 +115,26 @@ class RuntimePathsTests(unittest.TestCase):
             self.assertEqual(exit.exception.code,0)
 
 
+
+class DisplayPathTests(unittest.TestCase):
+    def test_external_and_project_report_paths(self):
+        from runtime_paths import display_path
+        root=Path('/project directory')
+        self.assertEqual(display_path(root/'outputs/frame.jpg',root),'outputs/frame.jpg')
+        self.assertEqual(display_path(Path('/external disk/demo/scene.usda'),root),'/external disk/demo/scene.usda')
+
+
+class IsaacFailureTests(unittest.TestCase):
+    def test_uncaught_error_closes_isaac_with_failure_exit_code(self):
+        import ast
+        from unittest import mock
+        source=(ROOT/'scripts/open_banquet_isaac.py').read_text()
+        function=next(node for node in ast.parse(source).body if isinstance(node, ast.FunctionDef) and node.name=='fail_stage')
+        app=mock.Mock()
+        namespace={'app':app}
+        exec(compile(ast.Module(body=[function],type_ignores=[]), '<failure handler>', 'exec'), namespace)
+        with mock.patch('traceback.print_exception'):
+            namespace['fail_stage'](ValueError, ValueError('capture failed'), None)
+        app.close.assert_called_once_with(exit_code=1)
+
 if __name__=='__main__':unittest.main()

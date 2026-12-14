@@ -1,6 +1,7 @@
 """Read-only checks for project asset paths and per-user external storage."""
 import hashlib
 import json
+import os
 from pathlib import Path
 
 
@@ -47,6 +48,14 @@ def require_asset_storage(root, destination=None, *, local=None):
             raise StorageConfigError(f'{external}: external assets unavailable; mount the drive before writing')
         if assets.resolve(strict=True) != external.resolve(strict=True):
             raise StorageConfigError(f'{assets}: symlink target does not match roots.external_assets')
+        external_root = external.resolve(strict=True)
+        if destination is not None and not path.resolve().is_relative_to(external_root):
+            raise StorageConfigError(f'{path}: asset destination escapes the external asset root')
+        for directory, folders, files in os.walk(external_root, followlinks=False):
+            for name in folders + files:
+                child = Path(directory)/name
+                if child.is_symlink() and not child.resolve().is_relative_to(external_root):
+                    raise StorageConfigError(f'{child}: asset link escapes the external asset root')
         if local.get('require_external_filesystem', False) and external.stat().st_dev == root.stat().st_dev:
             raise StorageConfigError(f'{external}: expected a different filesystem; mount the external drive before writing')
     except OSError as exc:
