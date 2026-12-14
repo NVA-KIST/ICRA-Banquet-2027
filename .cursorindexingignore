@@ -1,0 +1,13 @@
+**/.venv*/
+**/venv/
+**/__pycache__/
+**/.cache/
+**/.chart-data-*/
+**/node_modules/
+**/output/*/predictions
+**/output/*/cache
+**/output/presentation_*/
+**/*.mp4
+**/*.gif
+**/*.blend
+**/*.usdc

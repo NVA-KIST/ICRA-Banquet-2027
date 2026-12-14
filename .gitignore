@@ -10,11 +10,25 @@
 
 # Local Python environments and caches
 .venv/
+.venv_*/
+.venv-*/
 venv/
 __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+.cache/
+.chart-data-*/
+~$*.pptx
+
+# External experiment outputs (directory symlinks)
+/experiment/path/banquet_umbrella_groove_recapture_261211/output/08_각도별_동일홈_깊이비교/cache
+/experiment/path/banquet_umbrella_groove_recapture_261211/output/09_FoundationStereo_동일홈_비교/predictions
+/experiment/path/banquet_umbrella_30degree_path_261202/output/01_ROS_Depth_홈깊이_회전반복성/cache
+/experiment/path/*/output/presentation_build
+/experiment/path/*/output/presentation_chart_style
+/experiment/path/*/output/presentation_results
+/experiment/path/*/output/presentation_update
 
 # Local credentials
 .env
