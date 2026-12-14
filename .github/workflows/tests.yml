@@ -26,6 +26,12 @@ jobs:
           version: "0.13.8"
           python-version: "3.12"
           enable-cache: true
+      - name: Reject tracked experiment files
+        run: |
+          if git ls-files -- experiment/ | grep -q .; then
+            echo "experiment/ must remain local and must not be committed."
+            exit 1
+          fi
       - name: Install locked dependencies
         run: uv sync --locked
       - name: Run CPU regression suites

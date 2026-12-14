@@ -2,7 +2,7 @@
 """Repeatable calibration stages; implementation lives in src/calibration."""
 import argparse,json,os,subprocess,sys
 from pathlib import Path
-ROOT=Path(__file__).resolve().parents[1];sys.path.insert(0,str(ROOT/'src'))
+ROOT=Path(__file__).resolve().parents[2];sys.path.insert(0,str(ROOT/'src'))
 from runtime_paths import resolve_executable
 from assets.storage import require_asset_storage
 

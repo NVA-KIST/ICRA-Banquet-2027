@@ -5,7 +5,7 @@ Steps: mesh (Docker) -> packed .blend (host Blender) -> previews in outputs/ via
 Photos are always converted to PNG first (HEIC/JPEG -> <folder>/front.png, back.png; needs pillow-heif).
 Code lives in src/dalgona_pipeline/. Does not infer thickness or groove depth.
 
-  ~/zedenv/bin/python scripts/build_dalgona.py --config config/dalgona/intact/umbrella/dalgona_umbrella_1_photos.yaml
+  ~/zedenv/bin/python scripts/assets/build_dalgona.py --config config/dalgona/intact/umbrella/dalgona_umbrella_1_photos.yaml
 """
 import argparse
 import os
@@ -14,7 +14,7 @@ import subprocess
 import sys
 import yaml
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / 'src'))
 from runtime_paths import resolve_executable
 from dalgona_pipeline.convert import convert_to_png  # noqa: E402
 
@@ -34,7 +34,7 @@ def main():
         return
     if not args.config:
         ap.error('--config or --trajectory-config is required')
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     config = Path(args.config).resolve()
     cfg = yaml.safe_load(config.read_text())
     if (config.parent / cfg.get('project_root', '..')).resolve() != root:

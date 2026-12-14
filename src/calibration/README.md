@@ -12,16 +12,16 @@ Isaac Sim RGB에서 네 개의 ArUco 마커를 검출해 작업 평면과 카메
 
 ```bash
 # 최초 생성부터 촬영·보정·검증·공중 그리기까지
-.venv/bin/python scripts/run_calibration.py all
+.venv/bin/python scripts/calibration/run_calibration.py all
 
 # 기존 v05 모델로 반복 실험
-.venv/bin/python scripts/run_calibration.py cycle
+.venv/bin/python scripts/calibration/run_calibration.py cycle
 
 # 단계별 실행
-.venv/bin/python scripts/run_calibration.py capture
-.venv/bin/python scripts/run_calibration.py calibrate
-.venv/bin/python scripts/run_calibration.py verify
-.venv/bin/python scripts/run_calibration.py air-draw
+.venv/bin/python scripts/calibration/run_calibration.py capture
+.venv/bin/python scripts/calibration/run_calibration.py calibrate
+.venv/bin/python scripts/calibration/run_calibration.py verify
+.venv/bin/python scripts/calibration/run_calibration.py air-draw
 
 # 실제 Isaac 캡처를 사용하는 회귀 검사
 .venv/bin/python -m unittest discover -s tests/calibration -v
@@ -33,7 +33,7 @@ Isaac Sim RGB에서 네 개의 ArUco 마커를 검출해 작업 평면과 카메
 
 ## 코드 배치
 
-- `scripts/run_calibration.py`: 사용자 실행 진입점과 렌더 프로세스 검사.
+- `scripts/calibration/run_calibration.py`: 사용자 실행 진입점과 렌더 프로세스 검사.
 - `config/calibration/robot_station_v05.json`: 장면 경로·마커 위치·카메라·활동 경로·오차 기준.
 - `station_blender.py`: v03 파생 장면 생성과 R01 관절 경로 적용.
 - `isaac_station.py`: 실제 RTX RGB 촬영·카메라 이동 시험·USD 동작 렌더링.
@@ -128,7 +128,7 @@ SO101의 로봇별 좌표 오프셋을 M1013에 복사하지 않는다.\
 전체 부스 원본은 유지하고 촬영용 사본에서 v05 주차 자세와 보정 마커를 사용한다.
 
 ```bash
-.venv/bin/python scripts/run_calibration.py paths \
+.venv/bin/python scripts/calibration/run_calibration.py paths \
   --config config/calibration/booth_paths_v03.json
 ```
 
@@ -145,7 +145,7 @@ SO101의 로봇별 좌표 오프셋을 M1013에 복사하지 않는다.\
 접근·공중 경로·후퇴·복귀를 구성하고 기존 v03 파일의 로봇 동작만 갱신한다.
 
 ```bash
-.venv/bin/python scripts/run_calibration.py booth-motion \
+.venv/bin/python scripts/calibration/run_calibration.py booth-motion \
   --config config/calibration/booth_paths_v03.json
 ```
 

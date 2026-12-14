@@ -29,10 +29,10 @@ class TestCommandTests(unittest.TestCase):
             cwd=self.temp.name, capture_output=True, text=True,
         )
 
-    def test_discovers_both_roots_without_packages_or_module_collisions(self):
+    def test_discovers_groups_without_packages_or_module_collisions(self):
         test = 'import unittest\nclass Example(unittest.TestCase):\n    def test_ok(self): pass\n'
         self.fixture('tests/nested/test_same.py', test)
-        self.fixture('scripts/tests/test_same.py', test)
+        self.fixture('tests/another/test_same.py', test)
         result = self.run_command()
         self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
         self.assertIn('Suites: 2, failed: 0', result.stdout)

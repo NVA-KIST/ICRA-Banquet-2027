@@ -7,7 +7,7 @@
 
 - `scripts/run_tests.py --gpu`: CPU → 자산 검사 → Blender → Isaac 순차 실행.
 - `src/verification.py`: 실행별 증거 폴더, 단계 실패 전파, 원본을 보존하는 임시 모델 사본과 정리.
-- `scripts/open_banquet_isaac.py`: 외부 디스크 경로 기록 오류와 검증 실패 시 종료 코드 0 문제 수정.
+- `scripts/simulation/open_banquet_isaac.py`: 외부 디스크 경로 기록 오류와 검증 실패 시 종료 코드 0 문제 수정.
 - `scripts/assets/render_asset_previews.py`: GPU 명시 시 CPU 대체 방지와 중복 초기화 제거.
 - `src/assets/storage.py`: 내부 심볼릭 링크를 통한 외부 자산 루트 이탈 차단.
 - `src/presentation/media.py`: 명시한 교체 영상이 없을 때 이전 영상으로 대체하지 않고 실패 처리.

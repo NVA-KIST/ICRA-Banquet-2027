@@ -218,7 +218,7 @@ def run(config,phase='all',blender=None):
  from runtime_paths import resolve_executable
  blender=resolve_executable('blender',blender)
  plan(c)
- sys.path.insert(0,str(ROOT/'scripts'));from run_calibration import check_renderers
+ sys.path.insert(0,str(ROOT/'scripts/calibration'));from run_calibration import check_renderers
  check_renderers();subprocess.run([blender,'-b','--factory-startup','--threads','4','--python-exit-code','1','--python',__file__,'--','--config',str(config),'--phase','apply'],check=True)
  summary=read(ROOT/c['output_dir']/'motion_plan.json');p=ROOT/c['motion']['booth_config'];b=read(p);b['frames']=summary['frames'];b['fps']=summary['fps'];b['scoring_cases'][-1]['last_frame']=summary['frames'];b['video']={'camera':'Booth_Front','resolution':[1600,1000],'filename':'three_paths.mp4','subframes':2,'stride':4};b['assumptions']=f"Image-derived three-robot air paths, {c['hover_m']*1000:g} mm above nominal candy plane; v06 nominal TCP; authored FK/IK animation, no physical servo/contact/force control. Monitor images are captured stills, not live feeds.";write(p,b)
  print('MOTION_READY',summary['frames'],flush=True)

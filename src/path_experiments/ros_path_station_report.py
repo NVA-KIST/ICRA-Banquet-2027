@@ -117,7 +117,7 @@ if report['pending']:
         lines.append(f'- `{item["engine"]}/{item["view"]}`{detail}')
 else:lines.append('없음')
 lines += ['', '## 재실행', '', '프로젝트 루트 기준 명령', '', '```bash',
-          '~/zedenv/bin/python scripts/run_ros_path_station.py finish --headless',
+          '~/zedenv/bin/python scripts/simulation/run_ros_path_station.py finish --headless',
           '~/zedenv/bin/python src/path_experiments/ros_path_station_report.py', '```', '',
           '- finish: Blender·Isaac Sim 순차 실행, 존재하는 중간 프레임 재사용',
           '- 최종 MP4 검증 후 사용자 요청으로 기존 중간 PNG 프레임 삭제 완료',

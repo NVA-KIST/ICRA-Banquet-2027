@@ -43,3 +43,6 @@ __pycache__/
 
 # Assets are distributed via team Drive; keep the local external-disk link untracked
 /assets
+
+# Local experiments must not be versioned
+/experiment/
