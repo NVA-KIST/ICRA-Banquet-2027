@@ -1,8 +1,0 @@
-# Legacy pip-only path experiment dependencies; prefer uv sync at project root.
-# Reproducible project environment: ../../pyproject.toml and ../../uv.lock.
-numpy
-opencv-python
-Pillow
-rosbags
-matplotlib
-imageio-ffmpeg
