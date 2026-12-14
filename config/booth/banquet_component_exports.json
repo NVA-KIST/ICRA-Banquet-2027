@@ -1,0 +1,322 @@
+{
+  "source": "assets/booth/banquet/v03/banquet.blend",
+  "update_existing": false,
+  "validation_report": "outputs/booth/components/v01/export_validation.json",
+  "defaults": {
+    "scenes": [
+      "Banquet_Booth"
+    ],
+    "active_scene": "Banquet_Booth",
+    "frame": 84,
+    "export_usd": true,
+    "view_direction": [
+      0.2,
+      -2,
+      0.6
+    ]
+  },
+  "exports": [
+    {
+      "output": "assets/booth/components/rear_monitor/v01/success.blend",
+      "root_name": "SuccessAsset",
+      "include_objects": [
+        "R01_Monitor_*",
+        "R01_Screen_Divider",
+        "R01_Work_Image",
+        "R01_Emoji_*",
+        "R01_Status",
+        "R01_Snapshot_*"
+      ],
+      "description": "SUCCESS 표시용 후면 모니터; 왼쪽 30% 상태·오른쪽 70% v04 카메라 정지 이미지",
+      "render_output_dir": "outputs/booth/components/rear_monitor/v01",
+      "pivot_object": "R01_Monitor_Body",
+      "strip_prefix": "R01_"
+    },
+    {
+      "output": "assets/booth/components/rear_monitor/v01/estop.blend",
+      "root_name": "EstopAsset",
+      "include_objects": [
+        "R02_Monitor_*",
+        "R02_Screen_Divider",
+        "R02_Work_Image",
+        "R02_Emoji_*",
+        "R02_Status",
+        "R02_Snapshot_*"
+      ],
+      "description": "ESTOP 표시용 후면 모니터; 왼쪽 30% 상태·오른쪽 70% v04 카메라 정지 이미지",
+      "render_output_dir": "outputs/booth/components/rear_monitor/v01",
+      "pivot_object": "R02_Monitor_Body",
+      "strip_prefix": "R02_"
+    },
+    {
+      "output": "assets/booth/components/rear_monitor/v01/fail.blend",
+      "root_name": "FailAsset",
+      "include_objects": [
+        "R03_Monitor_*",
+        "R03_Screen_Divider",
+        "R03_Work_Image",
+        "R03_Emoji_*",
+        "R03_Status",
+        "R03_Snapshot_*"
+      ],
+      "description": "FAIL 표시용 후면 모니터; 왼쪽 30% 상태·오른쪽 70% v04 카메라 정지 이미지",
+      "render_output_dir": "outputs/booth/components/rear_monitor/v01",
+      "pivot_object": "R03_Monitor_Body",
+      "strip_prefix": "R03_"
+    },
+    {
+      "output": "assets/booth/components/branding/v01/doosan.blend",
+      "root_name": "DoosanAsset",
+      "include_objects": [
+        "DOOSAN_Official_White",
+        "ROBOTICS_Blue"
+      ],
+      "description": "흰색 DOOSAN 로고와 KIST와 동일한 파란색 ROBOTICS 글자",
+      "render_output_dir": "outputs/booth/components/branding/v01"
+    },
+    {
+      "output": "assets/booth/components/branding/v01/kist.blend",
+      "root_name": "KistAsset",
+      "include_objects": [
+        "KIST_Official_Seal_Blue"
+      ],
+      "description": "제공된 KIST 원형 엠블럼을 적용한 파란색 LED 그래픽",
+      "render_output_dir": "outputs/booth/components/branding/v01"
+    },
+    {
+      "output": "assets/booth/components/branding/v01/seoul_maeryeogi.blend",
+      "root_name": "SeoulMaeryeogiAsset",
+      "include_objects": [
+        "Maeryeogi"
+      ],
+      "description": "서울시 공식 정면 원본을 적용한 투명 캐릭터 그래픽",
+      "render_output_dir": "outputs/booth/components/branding/v01",
+      "cutout_objects": [
+        "Maeryeogi"
+      ],
+      "view_direction": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "output": "assets/booth/components/branding/v01/seoul_donghaengi.blend",
+      "root_name": "SeoulDonghaengiAsset",
+      "include_objects": [
+        "Donghaengi"
+      ],
+      "description": "서울시 공식 정면 원본을 적용한 투명 캐릭터 그래픽",
+      "render_output_dir": "outputs/booth/components/branding/v01",
+      "cutout_objects": [
+        "Donghaengi"
+      ],
+      "view_direction": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "output": "assets/booth/components/branding/v01/daldona_sign.blend",
+      "root_name": "DaldonaSignAsset",
+      "include_objects": [
+        "Title_*",
+        "DALDONA_GAME",
+        "DOOSAN_Official_White",
+        "ROBOTICS_Blue",
+        "Collaboration_X",
+        "KIST_Official_Seal_Blue"
+      ],
+      "description": "진한 핑크 60%·검정 40% DALDONA GAME 간판과 두산×KIST 로고",
+      "render_output_dir": "outputs/booth/components/branding/v01",
+      "pivot_object": "Title_Sign_Housing",
+      "view_direction": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "output": "assets/booth/components/branding/v01/euljiro_sign.blend",
+      "root_name": "EuljiroSignAsset",
+      "include_objects": [
+        "Left_Brand_Pillar",
+        "Brand_Frame",
+        "EULJIRO"
+      ],
+      "description": "검정 본체·분홍 테두리·흰색 글자의 세로 EULJI-RO 간판",
+      "render_output_dir": "outputs/booth/components/branding/v01",
+      "pivot_object": "Left_Brand_Pillar"
+    },
+    {
+      "output": "assets/booth/components/neon/v01/umbrella.blend",
+      "root_name": "UmbrellaAsset",
+      "include_objects": [
+        "Umbrella_Neon*"
+      ],
+      "description": "우산 네온사인",
+      "render_output_dir": "outputs/booth/components/neon/v01",
+      "view_direction": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "output": "assets/booth/components/neon/v01/star.blend",
+      "root_name": "StarAsset",
+      "include_objects": [
+        "Star_Neon"
+      ],
+      "description": "별 네온사인",
+      "render_output_dir": "outputs/booth/components/neon/v01",
+      "view_direction": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "output": "assets/booth/components/neon/v01/triangle.blend",
+      "root_name": "TriangleAsset",
+      "include_objects": [
+        "Triangle_Neon"
+      ],
+      "description": "세모 네온사인",
+      "render_output_dir": "outputs/booth/components/neon/v01",
+      "view_direction": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "output": "assets/booth/components/neon/v01/circle.blend",
+      "root_name": "CircleAsset",
+      "include_objects": [
+        "Circle_Neon"
+      ],
+      "description": "원 네온사인",
+      "render_output_dir": "outputs/booth/components/neon/v01",
+      "view_direction": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "output": "assets/booth/components/neon/v01/square.blend",
+      "root_name": "SquareAsset",
+      "include_objects": [
+        "Square_Neon"
+      ],
+      "description": "네모 네온사인",
+      "render_output_dir": "outputs/booth/components/neon/v01",
+      "view_direction": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "output": "assets/booth/components/neon/v01/warning.blend",
+      "root_name": "WarningAsset",
+      "include_objects": [
+        "Amber_Triangle_Exclamation",
+        "Amber_Exclamation_Dot"
+      ],
+      "description": "노란색 역삼각형 느낌표 네온사인",
+      "render_output_dir": "outputs/booth/components/neon/v01",
+      "view_direction": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "output": "assets/booth/components/neon/v01/power.blend",
+      "root_name": "PowerAsset",
+      "include_objects": [
+        "Power_30deg_*"
+      ],
+      "description": "오른쪽으로 30도 기울인 청록색 전원 표시 네온사인",
+      "render_output_dir": "outputs/booth/components/neon/v01",
+      "view_direction": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "output": "assets/booth/components/neon/v01/heart.blend",
+      "root_name": "HeartAsset",
+      "include_objects": [
+        "Pink_Heart"
+      ],
+      "description": "분홍색 하트 네온사인",
+      "render_output_dir": "outputs/booth/components/neon/v01",
+      "view_direction": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "output": "assets/booth/components/neon/v01/exit.blend",
+      "root_name": "ExitAsset",
+      "include_objects": [
+        "Exit_Frame",
+        "Exit_Arrow"
+      ],
+      "description": "분홍색 테두리와 흰색 화살표 네온사인",
+      "render_output_dir": "outputs/booth/components/neon/v01",
+      "view_direction": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "output": "assets/booth/components/neon/v01/pink_bar.blend",
+      "root_name": "PinkBarAsset",
+      "include_objects": [
+        "Header_Pink_Line"
+      ],
+      "description": "분홍색 직선 LED 바; 원본 길이 9.4 m 네온사인",
+      "render_output_dir": "outputs/booth/components/neon/v01",
+      "view_direction": [
+        0,
+        -2,
+        0
+      ]
+    },
+    {
+      "output": "assets/booth/components/plastic_stool/v01/stool.blend",
+      "root_name": "StoolAsset",
+      "include_objects": [
+        "Stool_0_*"
+      ],
+      "description": "무늬 없는 회색 플라스틱 사각 스툴 1개; 좌면 높이 45 cm",
+      "render_output_dir": "outputs/booth/components/plastic_stool/v01",
+      "pivot_mode": "base_center",
+      "strip_prefix": "Stool_0_"
+    },
+    {
+      "output": "assets/booth/components/dalgona_emblem/v01/emblem.blend",
+      "root_name": "EmblemAsset",
+      "include_objects": [
+        "Wall_Dalgona_Emblem",
+        "Emblem_*"
+      ],
+      "description": "돌출된 프랙탈 달고나·분홍 원형 LED 판·청록색 개방 아치 조립체",
+      "render_output_dir": "outputs/booth/components/dalgona_emblem/v01",
+      "pivot_object": "Wall_Dalgona_Emblem",
+      "view_direction": [
+        0.4,
+        -2,
+        0.25
+      ]
+    }
+  ]
+}

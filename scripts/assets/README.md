@@ -197,3 +197,75 @@ video_resolution은 원래 종횡비를 유지하는 동영상 출력 크기를 
 ```bash
 python3 scripts/assets/render_asset_previews.py --asset assets/booth/robot_station/v02/station.blend --scene ZED_Left_View --camera ZED_Left --frame 84 --crop .40 .30 .72 .70 --output outputs/booth/robot_station/v02/zed_work_detail.jpg
 ```
+
+## 기울인 D405와 꺾인 브래킷
+
+바늘 끝을 향해 기울인 D405를 툴 앞면 또는 뒷면에 꺾인 브래킷으로 체결.\
+구현은 src/assets/build_needle_angled_camera.py 하나이며 장착 면·거리·각도·사이클은 버전별 설정 파일에서 관리.\
+v03 장면에서 시작해 브래킷·카메라 자세·로봇 사이클을 다시 만들고 가림·간섭을 검사.
+
+```bash
+python3 scripts/assets/build_asset.py --asset needle_angled_camera --config config/tools/needle/needle_camera_v04.json
+python3 scripts/assets/build_asset.py --asset needle_angled_camera --config config/tools/needle/needle_camera_v05.json
+python3 scripts/assets/build_asset.py --asset needle_angled_camera --config config/tools/needle/needle_camera_v06.json
+python3 scripts/assets/render_asset_previews.py --asset assets/tools/needle/with_camera/v04/workcell.blend --stereo D405_Left D405_Right
+python3 scripts/assets/render_asset_previews.py --asset assets/tools/needle/with_camera/v04/workcell.blend --camera D405_Left --frame 84 --output outputs/tools/needle/with_camera/v04/work_left.jpg
+```
+
+v06은 src/assets/needle_gripper_stack.py에서 공식 RG2 관절 형상을 가져와 F/T·홀더 후보를 구성.\
+설정의 `tool_stack: ft_rg2_needle`과 `gripper_asset`으로 선택하며 v04/v05의 기존 빌드 경로는 유지.\
+TCP·임시 payload·카메라와 닫힌 그리퍼의 간섭 검사를 추가하고 편집 모델과 USD를 함께 저장.
+
+실행 중 프로세스 확인은 ROS 2 CLI 데몬(ros2cli.daemon)을 제외.\
+이 데몬은 Isaac Sim의 Python으로 실행되지만 GPU를 사용하지 않음.
+
+## 부스 부품 라이브러리 추출
+
+`include_objects`로 객체 이름이나 와일드카드 패턴을 지정하여 전체 장면에서 필요한 부품만 추출.\
+각 패턴은 실제 객체와 일치해야 하며 선택 밖 부모·제약이 있는 객체는 오류로 처리.\
+`pivot_object`는 본체 중심을 원점으로, `pivot_mode: base_center`는 바닥 중심을 원점으로 사용.\
+지정하지 않으면 형상 범위 중심을 원점으로 사용.\
+`root_name`의 최상위 Empty와 컬렉션을 만들고 선택 프레임의 정적 자산으로 저장.\
+`export_usd: true`이면 같은 이름의 USD와 출처·원점·치수 메타데이터도 생성.\
+서울 캐릭터 등 투명 도안은 `cutout_objects`로 지정하여 USD의 컷아웃 투명도를 보존.\
+기본적으로 기존 파일은 덮어쓰지 않으며 갱신에는 프로필의 `update_existing: true`를 명시.
+
+```bash
+python3 scripts/assets/build_asset.py --export-scenes config/booth/banquet_component_exports.json --blender /snap/blender/current/blender
+```
+
+부품 목록과 사용법은 `assets/booth/components/README.md` 참조.\
+전체 부스 원본은 수정하지 않으며 Blender에는 실제 사용하는 이미지·폰트만 포함.\
+USD에는 같은 버전 폴더의 텍스처를 상대 경로로 연결.
+
+## 여러 자산 순차 미리보기
+
+`--batch-config`는 `assets` 배열에 지정한 자산들을 순서대로 렌더링.\
+각 항목의 `asset`·`output_dir`·`output_names`로 입력과 결과를 지정.\
+`preview_angles`는 단일 미리보기의 방위각·고도각이며 기본값은 `[35, 40]`.\
+`preview_resolution`은 단일 미리보기 해상도이며 기본값은 `[1200, 1000]`.\
+부품 상태별 JPG는 각 버전 출력 폴더에 저장.
+
+```bash
+python3 scripts/assets/render_asset_previews.py --batch-config config/rendering/booth_components_v01.json --single --blender /snap/blender/current/blender
+```
+
+기존 부스의 툴만 교체할 때는 부스 설정의 `update_scope: robot_hardware`와 `update_existing: true`를 사용.\
+현재 `banquet.blend`의 장식을 유지하고 설정의 `needle_workcell`에서 툴·로봇 자세를 가져와 세 작업대에 배치.\
+기존 모니터 텍스처와 같은 경로의 Blender·USD·미리보기를 갱신하고 비하드웨어 객체의 형상·로컬 변환 보존을 검사.
+
+## 기존 모니터 표정 수정
+
+`monitor_expressions` 범위는 설정의 `expression_targets`에 지정한 기존 Blender·USD 파일에서 표정만 갱신.\
+눈높이·대칭·눈물 형태는 `design.monitors.expression_style`로 관리하며 다른 객체의 형상과 배치를 보존.
+
+```bash
+.venv/bin/python scripts/assets/build_asset.py --asset banquet_booth \
+  --config config/booth/banquet_booth_v03.json \
+  --update-scope monitor_expressions --blender /snap/blender/current/blender
+
+.venv/bin/python scripts/run_calibration.py preview
+```
+
+`preview`는 전체 장면과 E-STOP·FAIL 확대 이미지만 갱신.\
+캘리브레이션 입력 영상·보정값·검증 기록은 변경하지 않음.
