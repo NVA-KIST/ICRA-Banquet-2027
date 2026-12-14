@@ -19,8 +19,28 @@ from build_d405 import mat, collect, box, cyl, camera, save
 ROOT = Path(__file__).resolve().parents[2]
 parser = argparse.ArgumentParser()
 parser.add_argument('--config', default=str(ROOT / 'config/booth/banquet_booth.json'))
+parser.add_argument('--update-scope', choices=['monitor_expressions', 'monitor_working', 'buttons'])
 args = parser.parse_args(sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else [])
 C = json.loads(Path(args.config).read_text())
+if args.update_scope=='monitor_working':
+    from monitor_expressions import update_working_state
+    update_working_state(C,ROOT)
+    sys.exit(0)
+if args.update_scope=='buttons':
+    from banquet_buttons import update_assets
+    update_assets(C,ROOT)
+    sys.exit(0)
+if args.update_scope=='monitor_expressions':
+    from monitor_expressions import update_assets
+    update_assets(C,ROOT)
+    sys.exit(0)
+if C.get('design_variant'):
+    from banquet_design import build_design
+    build_design(C, ROOT, Path(args.config))
+    if C.get('design', {}).get('monitors', {}).get('working_expression'):
+        from monitor_expressions import update_working_state
+        update_working_state(C,ROOT)
+    sys.exit(0)
 OUT = ROOT / C['asset_dir']
 RESULT = ROOT / C['output_dir']
 USD = ROOT / C['usd_dir']

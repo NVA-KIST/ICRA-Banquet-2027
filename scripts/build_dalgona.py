@@ -10,12 +10,12 @@ Code lives in src/dalgona_pipeline/. Does not infer thickness or groove depth.
 import argparse
 import os
 from pathlib import Path
-import shutil
 import subprocess
 import sys
 import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'src'))
+from runtime_paths import resolve_executable
 from dalgona_pipeline.convert import convert_to_png  # noqa: E402
 
 
@@ -26,6 +26,7 @@ def main():
     ap.add_argument('--image', default='3d-object-reconstruction:hyeonjin')
     ap.add_argument('--export-only', action='store_true')
     ap.add_argument('--no-blender', action='store_true')
+    ap.add_argument('--blender')
     args = ap.parse_args()
     if args.trajectory_config:
         from dalgona_pipeline.photos import extract_trajectory
@@ -59,9 +60,7 @@ def main():
     else:
         run_python('-c', 'from dalgona_pipeline.run import main; main()', '--config', config_rel)
     if not args.no_blender:
-        blender = shutil.which('blender')
-        if not blender:
-            raise RuntimeError('Mesh generated, but Blender executable is missing')
+        blender = resolve_executable('blender',args.blender)
         with (output / 'blender_export.log').open('w') as log:
             subprocess.run([blender, '-b', '-t', '2', '--python-exit-code', '1',
                             '--python', str(root / 'src/dalgona_pipeline/blender_export.py'),
@@ -70,7 +69,7 @@ def main():
                            stdout=log, stderr=subprocess.STDOUT, check=True)
         # Render results stay in outputs/; asset promotion must not copy previews.
         subprocess.run([sys.executable, str(root / 'scripts/assets/render_asset_previews.py'),
-                        '--asset', str(output_rel / 'model.blend')], cwd=root, check=True)
+                        '--asset', str(output_rel / 'model.blend'), '--blender', blender], cwd=root, check=True)
     print(f'Output: {output_rel}')
 
 

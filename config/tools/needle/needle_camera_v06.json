@@ -1,0 +1,126 @@
+{
+  "version": "v06",
+  "description": "Provisional flange / F-T / official RG2 / captive needle; front bent D405 bracket based on v04",
+  "source_tool": "assets/tools/needle/with_camera/v04/needle_camera.blend",
+  "source_workcell": "assets/tools/needle/with_camera/v04/workcell.blend",
+  "asset_dir": "assets/tools/needle/with_camera/v06",
+  "output_dir": "outputs/tools/needle/with_camera/v06",
+  "validation_file": "outputs/validation/needle_camera_v06.json",
+  "mount_side": "front",
+  "side_sign": -1,
+  "tool_face_y_m": -0.029,
+  "optical_offset_from_needle_axis_m": 0.1,
+  "optical_tilt_from_tool_axis_deg": 60.0,
+  "aim_point_tool_m": [
+    0,
+    0,
+    -0.35
+  ],
+  "arm_z_m": -0.16,
+  "arm_thickness_m": 0.005,
+  "bracket_width_m": 0.028,
+  "plate_thickness_m": 0.004,
+  "plate_start_below_holes_m": 0.014,
+  "foot_m": [
+    0.04,
+    0.004,
+    0.01
+  ],
+  "tool_bolt_x_m": 0.012,
+  "camera_screw": "M3 x 8 with 1 mm washer",
+  "camera_screw_length_m": 0.008,
+  "washer_thickness_m": 0.001,
+  "maximum_thread_engagement_m": 0.004,
+  "clearance_hole_radius_m": 0.0017,
+  "optical_z_from_front_m": 0.0038,
+  "body_depth_m": 0.023,
+  "baseline_m": 0.018,
+  "inspection_tip_clearance_m": 0.035,
+  "work_tip_clearance_m": 0.003,
+  "min_inspection_visibility": 0.99,
+  "min_environment_clearance_m": 0.005,
+  "fps": 24,
+  "waypoints": [
+    [
+      1,
+      "inspect"
+    ],
+    [
+      24,
+      "inspect"
+    ],
+    [
+      60,
+      "work"
+    ],
+    [
+      108,
+      "work"
+    ],
+    [
+      144,
+      "inspect"
+    ],
+    [
+      192,
+      "inspect"
+    ]
+  ],
+  "phases": [
+    [
+      1,
+      "INSPECT / LEFT + RIGHT"
+    ],
+    [
+      24,
+      "APPROACH"
+    ],
+    [
+      60,
+      "WORK POSE / PATH PENDING"
+    ],
+    [
+      108,
+      "RETRACT"
+    ],
+    [
+      144,
+      "RE-INSPECT / LEFT + RIGHT"
+    ],
+    [
+      192,
+      "END"
+    ]
+  ],
+  "source_version": "v04",
+  "source_tool_scene": "Needle_V04_Assembly",
+  "source_workcell_scene": "Needle_V04_Workcell",
+  "tool_stack": "ft_rg2_needle",
+  "gripper_asset": "assets/grippers/onrobot_rg2/v01/simready_usd/onrobot_rg2.usda",
+  "grip_holder_width_m": 0.012,
+  "rg2_mount_z_m": -0.052582845,
+  "export_usd": true,
+  "review_target_m": [
+    0,
+    -0.035,
+    -0.18
+  ],
+  "review_camera_positions": {
+    "Mount_Side_View": [
+      0.46,
+      -0.68,
+      0.1
+    ],
+    "Mount_Rear_View": [
+      0.52,
+      0.12,
+      -0.17
+    ],
+    "Mount_Front_View": [
+      0.0,
+      -0.78,
+      -0.15
+    ]
+  },
+  "camera_mass_assumed_kg": 0.08
+}

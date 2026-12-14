@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "executables": {
+    "blender": "blender",
+    "isaac_python": "~/isaacsim/python.sh",
+    "zed_python": "~/zedenv/bin/python"
+  }
+}

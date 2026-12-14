@@ -4,7 +4,9 @@ version = "0.1.0"
 description = "ICRA 2027 Banquet asset and measured-path tools"
 requires-python = ">=3.12,<3.13"
 dependencies = [
+    "argcomplete>=3.8.0",
     "imageio-ffmpeg",
+    "lxml",
     "matplotlib",
     "numpy",
     "opencv-python",
