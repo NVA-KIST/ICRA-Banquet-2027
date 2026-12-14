@@ -130,6 +130,10 @@ def _sync_gifs(root, config, staging):
                             'video_part': video_part, 'gif_part': 'ppt/media/'+Path(video_part).stem+'.gif'})
     if not records:
         records = json.loads(manifest.read_text())['pictures']
+    for replacement in config['replacements'].values():
+        source = root/replacement
+        if not source.is_file():
+            raise FileNotFoundError(f'Explicit replacement file is missing: {source}')
     # Preserve MP4 masters outside the PPT; do not retain duplicate video objects.
     converted = {}
     pending = []

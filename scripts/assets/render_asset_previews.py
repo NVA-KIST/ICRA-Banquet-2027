@@ -442,11 +442,11 @@ def render_captures(job):
     scene.render.engine = 'CYCLES'
     scene.cycles.samples = profile.get('samples', 32)
     scene.cycles.use_denoising = True
+    gpu = False
     try:
         prefs = bpy.context.preferences.addons['cycles'].preferences
         prefs.compute_device_type = 'OPTIX'
         prefs.get_devices()
-        gpu = False
         for device in prefs.devices:
             device.use = device.type == 'OPTIX'
             gpu |= device.use
@@ -454,8 +454,11 @@ def render_captures(job):
             scene.cycles.device = 'GPU'
     except (TypeError, RuntimeError):
         pass
+    if profile.get('device') == 'GPU' and not gpu:
+        raise RuntimeError('GPU capture requested but no OptiX device is available')
     if profile.get('device') == 'CPU':
         scene.cycles.device = 'CPU'
+    print('CAPTURE_DEVICE', scene.cycles.device, flush=True)
     if profile.get('light_energy_scale') is not None:
         for obj in scene.objects:
             if obj.type == 'LIGHT':

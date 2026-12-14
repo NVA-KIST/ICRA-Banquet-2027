@@ -16,6 +16,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src'))
 from assets.storage import require_asset_storage
+from runtime_paths import display_path
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--config', type=Path, default=ROOT / 'config/booth/banquet_booth.json')
 parser.add_argument('--headless', action='store_true')
@@ -51,6 +52,13 @@ from isaacsim import SimulationApp
 app = SimulationApp({'headless': args.headless, 'width': capture_resolution[0], 'height': capture_resolution[1],
                      'window_width': 1600, 'window_height': 1000,
                      'renderer': 'RayTracedLighting', 'anti_aliasing': 3, 'limit_cpu_threads': 8})
+def fail_stage(kind, error, trace):
+    import traceback
+    traceback.print_exception(kind, error, trace)
+    app.close(exit_code=1)
+
+sys.excepthook = fail_stage
+
 import carb
 import omni.usd
 import omni.timeline
@@ -200,7 +208,7 @@ timeline.set_current_time(1 / C['fps'])
 timeline.set_looping(True)
 animated = [str(p.GetPath()) for p in stage.Traverse()
             if any(a.GetNumTimeSamples() > 1 for a in p.GetAttributes())]
-report = {'stage': str(stage_file.relative_to(ROOT)), 'source': str(source.relative_to(ROOT)),
+report = {'stage': display_path(stage_file, ROOT), 'source': display_path(source, ROOT),
           'isaac_version': (Path(os.environ['ISAAC_PATH']) / 'VERSION').read_text().strip(),
           'meters_per_unit': UsdGeom.GetStageMetersPerUnit(stage), 'up_axis': UsdGeom.GetStageUpAxis(stage),
           'prims': sum(1 for _ in stage.Traverse()), 'camera_paths': [str(p.GetPath()) for p in cameras],
@@ -291,6 +299,8 @@ if args.capture or args.video:
         pixels = read_pixels()
         assert pixels.ndim == 3 and pixels.shape[0] > 0, (name, pixels.shape)
         mean = float(pixels[:, :, :3].mean())
+        if not 15 < mean < 230:
+            Image.fromarray(pixels).save(output / (name + '_failed.png'))
         assert 15 < mean < 230, (name, mean)
         image_format = IC.get('capture_format', 'png')
         if image_format not in {'jpg', 'png'}:
@@ -298,7 +308,7 @@ if args.capture or args.video:
         destination = output / (name + '.' + image_format)
         Image.fromarray(pixels).save(destination)
         report['captures'].append({'name': name, 'camera': cam, 'frame': frame, 'rgb_mean': mean,
-                                   'file': str(destination.relative_to(ROOT))})
+                                   'file': display_path(destination, ROOT)})
         print('ISAAC_CAPTURE_SAVED', name, mean, flush=True)
     if args.video:
         report['videos'] = []
@@ -384,7 +394,7 @@ if args.capture or args.video:
                     offset_camera.RemoveProperty('xformOpOrder')
                 if temporary_camera:
                     stage.RemovePrim(temporary_camera)
-            report['video'] = {'file': str(destination.relative_to(ROOT)), 'frames': len(frame_ids), 'first_frame': first_frame, 'last_frame': last_frame,
+            report['video'] = {'file': display_path(destination, ROOT), 'frames': len(frame_ids), 'first_frame': first_frame, 'last_frame': last_frame,
                                'freeze_frame': video.get('freeze_frame'),
                                'fps': C['fps']/stride, 'resolution': [width, height], 'camera': cam,
                                'source_camera': source_cam,

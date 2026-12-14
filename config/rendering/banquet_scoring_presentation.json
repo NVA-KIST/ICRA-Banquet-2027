@@ -1,0 +1,58 @@
+{
+  "asset": "assets/booth/scoring_zone/v02/scoring_zone.blend",
+  "scene": "Scoring_Zone",
+  "output_dir": "outputs/presentation/banquet_review/scoring",
+  "device": "CPU",
+  "samples": 12,
+  "background_rgb": [
+    185,
+    187,
+    189
+  ],
+  "resolution": [
+    720,
+    720
+  ],
+  "captures": [
+    {
+      "name": "hardware",
+      "camera": "Scoring_Hardware",
+      "frame": 1
+    },
+    {
+      "name": "evaluation",
+      "camera": "Evaluation_Camera",
+      "frame": 1
+    },
+    {
+      "name": "front",
+      "camera": "Scoring_Front",
+      "frame": 1
+    },
+    {
+      "name": "detail",
+      "camera": "Scoring_Detail",
+      "frame": 1
+    }
+  ],
+  "videos": [
+    {
+      "name": "structure",
+      "camera": "Scoring_Detail",
+      "first_frame": 1,
+      "last_frame": 30,
+      "fps": 10,
+      "resolution": [
+        480,
+        480
+      ],
+      "orbit_degrees": 20,
+      "orbit_target": [
+        0,
+        0,
+        1.05
+      ]
+    }
+  ],
+  "light_energy_scale": 0.15
+}

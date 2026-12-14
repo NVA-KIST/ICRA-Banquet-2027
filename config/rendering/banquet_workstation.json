@@ -1,0 +1,53 @@
+{
+  "assets": [
+    {
+      "preview_engine": "CYCLES",
+      "preview_device": "CPU",
+      "preview_samples": 24,
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ],
+      "asset": "assets/booth/banquet/v03/banquet.blend",
+      "include_prefixes": [
+        "R01_Cabinet",
+        "R01_Button",
+        "R01_Vertical_Button",
+        "R01_V02",
+        "R01_Dalgona"
+      ],
+      "preview_angles": [
+        0,
+        12
+      ],
+      "preview_resolution": [
+        1200,
+        1000
+      ],
+      "output_dir": "outputs/presentation/banquet_review/workstation/table"
+    },
+    {
+      "preview_engine": "CYCLES",
+      "preview_device": "CPU",
+      "preview_samples": 24,
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ],
+      "asset": "assets/tools/fixtures/three_point_fixture_v02/three_point_fixture.blend",
+      "scene": "Fixture_V02_Single_Handle",
+      "closed": 1,
+      "preview_angles": [
+        35,
+        40
+      ],
+      "preview_resolution": [
+        1200,
+        1000
+      ],
+      "output_dir": "outputs/presentation/banquet_review/workstation/fixture"
+    }
+  ]
+}

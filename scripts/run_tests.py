@@ -1,4 +1,5 @@
-"""Run CPU regression tests without starting Blender, Isaac Sim, or devices."""
+"""Run CPU checks; opt into sequential Blender and Isaac checks with --gpu."""
+import argparse
 from pathlib import Path
 import subprocess
 import sys
@@ -53,5 +54,18 @@ def run(root=ROOT):
     return 1 if failures else 0
 
 
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--gpu', action='store_true', help='Run Blender then Isaac after CPU checks pass')
+    parser.add_argument('--gpu-config', type=Path, default=ROOT / 'config/verification/gpu.json')
+    args = parser.parse_args(argv)
+    code = run()
+    if code or not args.gpu:
+        return code
+    sys.path.insert(0, str(ROOT / 'src'))
+    from verification import run_gpu
+    return run_gpu(ROOT, args.gpu_config)
+
+
 if __name__ == '__main__':
-    raise SystemExit(run())
+    raise SystemExit(main())

@@ -36,3 +36,10 @@ def resolve_executable(name, override=None, *, root=ROOT, environ=None):
         raise ValueError(f'{name} executable not found or not executable: {selected}. '
                          f'Set --{name.replace("_", "-")}, {ENVIRONMENT[name]}, or {config_path}')
     return str(Path(executable).absolute())
+
+
+def display_path(path, root=ROOT):
+    """Keep project-relative report paths and allow external demo directories."""
+    path = Path(path).absolute()
+    root = Path(root).absolute()
+    return str(path.relative_to(root)) if path.is_relative_to(root) else str(path)

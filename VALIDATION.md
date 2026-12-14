@@ -81,8 +81,35 @@ python3 scripts/assets/release_assets.py verify \
 
 ## Blender와 Isaac 확인
 
+GPU가 있는 PC에서 CPU와 GPU 검사를 한 번에 실행한다.
+
+```bash
+.venv/bin/python scripts/run_tests.py --gpu
+```
+
+CPU 실패 시 GPU를 시작하지 않는다.\
+CPU 통과 후 자산 검사·Blender OptiX·Isaac RTX를 순차 실행한다.\
+한 단계가 실패하면 다음 단계는 시작하지 않으며 종료 코드 1을 반환한다.\
+각 단계의 제한 시간은 10분이며 시간 초과 시 이번 명령이 만든 프로세스 그룹만 종료한다.\
+기존 Blender·Isaac GUI가 실행 중이면 먼저 직접 종료한 뒤 다시 실행한다.
+
+프로필은 `config/verification/gpu.json`이 Blender 캡처 설정과 Isaac 부스 설정을 연결한다.\
+다른 설정은 `--gpu-config FILE`로 지정한다.\
+모델 사본은 assets가 위치한 디스크의 임시 폴더에 만들고 종료 시 제거한다.\
+실행마다 새 `outputs/verification/gpu-*` 폴더를 만들어 이전 성공 파일을 재사용하지 않는다.\
+각 폴더의 `summary.json`에는 PASS·FAIL, 실행 명령과 단계 결과가 저장된다.\
+단계 목록에 없는 프로그램은 실행하지 않은 것이다.\
+JPG·개별 프로그램 로그·사용한 설정은 사본 정리 후에도 남는다.
+
+자동 검사는 종료 코드·GPU 사용·누락 참조·애니메이션·캡처 개수·이미지 디코딩을 검사한다.\
+간헐적인 조명 문제나 모델 외관은 저장된 이미지를 직접 확인해야 한다.\
+통과는 전체 영상·실물 동작 검증을 의미하지 않는다.
+
+수동 확인은 다음 절차를 따른다.
+
 [최소 데모 안내](scripts/assets/DELIVERY.md#최소-데모)에 따라 원본을 복사한다.\
-기존 자산 원본을 직접 저장하거나 덮어쓰지 않고 `outputs/demo/banquet-v03/scene`에서 확인한다.
+기존 자산 원본을 직접 저장하거나 덮어쓰지 않고 외부 자산 디스크의 `demo/banquet-v03/scene`에서 확인한다.\
+렌더 이미지와 실행 기록만 프로젝트의 `outputs/demo/banquet-v03`에 저장한다.
 
 1. Blender에서 복사본을 열고 누락된 이미지·폰트·연결 모델이 없는지 확인한다.
 2. 시작·중간·마지막 프레임과 변경된 구간에서 세 작업대의 바늘·경로·모니터 표정·툴 부착을 확인한다.
@@ -120,3 +147,10 @@ PR이나 실행 기록에는 다음 항목을 남긴다.
 
 로그·렌더·동영상은 `outputs/`의 관련 작업 폴더에 한 벌만 저장한다.\
 모델 의존 텍스처를 검증용 미리보기로 오인해 삭제하지 않는다.
+
+## 프로젝트 검증 스킬
+
+[verify-banquet](.cursor/skills/verify-banquet/SKILL.md)는 CPU·자산·보정·미디어·GPU 기능 지도를 제공한다.\
+Blender GPU 캡처는 `config/verification/banquet_blender.json`을 사용하며 CPU 검사의 일부가 아니다.\
+Isaac은 외부 디스크의 검증 사본에서 실행하고 종료 코드뿐 아니라 검증 JSON과 화면 증거를 확인한다.\
+GPU 없는 GitHub CI에서는 이 절차를 실행하지 않는다.

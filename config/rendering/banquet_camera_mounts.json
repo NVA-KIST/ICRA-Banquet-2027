@@ -1,0 +1,74 @@
+{
+  "assets": [
+    {
+      "asset": "assets/booth/banquet/v03/banquet.blend",
+      "scene": "Banquet_Booth",
+      "closed": 500,
+      "preview_engine": "CYCLES",
+      "preview_device": "CPU",
+      "preview_samples": 32,
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ],
+      "preview_resolution": [
+        1200,
+        750
+      ],
+      "include_prefixes": [
+        "R01_ZED",
+        "R01_Cabinet_top",
+        "R01_V02",
+        "R01_Dalgona",
+        "R01_Button",
+        "R01_Vertical_Button"
+      ],
+      "preview_angles": [
+        -35,
+        25
+      ],
+      "output_dir": "outputs/presentation/banquet_review/cameras/zed_mount"
+    },
+    {
+      "asset": "assets/booth/banquet/v03/banquet.blend",
+      "scene": "Banquet_Booth",
+      "closed": 500,
+      "preview_engine": "CYCLES",
+      "preview_device": "CPU",
+      "preview_samples": 32,
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ],
+      "preview_resolution": [
+        1200,
+        750
+      ],
+      "include_prefixes": [
+        "R01_D405",
+        "R01_NCELL_Flange",
+        "R01_NCELL_FT",
+        "R01_NCELL_RG2",
+        "R01_NCELL_Needle",
+        "R01_NCELL_Holder",
+        "R01_NCELL_Replaceable",
+        "R01_NCELL_Camera",
+        "R01_NCELL_Angled",
+        "R01_NCELL_Horizontal",
+        "R01_NCELL_Bend",
+        "R01_NCELL_Tool",
+        "R01_MF1013_6",
+        "R01_V02",
+        "R01_Dalgona",
+        "R01_Cabinet_top"
+      ],
+      "preview_angles": [
+        50,
+        18
+      ],
+      "output_dir": "outputs/presentation/banquet_review/cameras/d405_mount"
+    }
+  ]
+}
