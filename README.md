@@ -1,7 +1,7 @@
 # icra-2027-banquet
 
 
-## 처음 실행하는 순서
+## 처음 실행 순서
 
 1. 아래 Python 환경을 준비
 2. [자산 다운로드·해시 검사·외부 디스크 배치](scripts/assets/DELIVERY.md#다운로드와-확인)를 진행
@@ -66,34 +66,33 @@ python3 scripts/assets/check_assets.py
 
 ## 실행 환경 구분
 
-- 호스트 `.venv`: 이미지 처리, 경로 계산, 검사, GIF와 PPT 갱신.
-- Blender Python: `bpy`, `bmesh`, `mathutils`를 사용하는 모델 제작과 내보내기.
-- Isaac Sim Python: `isaacsim`, `omni`, `carb`를 사용하는 시뮬레이터 실행.
-- ZED와 ROS 환경: ZED SDK의 `pyzed`, ROS의 `rclpy`와 메시지 패키지를 사용하는 장치 촬영.
+- 호스트 `.venv`: 이미지 처리, 경로 계산, 검사, GIF와 PPT 갱신
+- Blender Python: `bpy`, `bmesh`, `mathutils`를 사용하는 모델 제작과 내보내기
+- Isaac Sim Python: `isaacsim`, `omni`, `carb`를 사용하는 시뮬레이터 실행
+- ZED와 ROS 환경: ZED SDK의 `pyzed`, ROS의 `rclpy`와 메시지 패키지를 사용하는 장치 촬영
 
-Blender·Isaac Sim·ZED SDK·ROS는 `uv sync`로 설치되지 않는다.\
-Blender에서 USD를 내보내는 작업은 해당 Blender Python에서 `pxr`도 사용할 수 있어야 한다.\
-SDK 패키지를 호스트 가상환경에 임의로 섞지 않는다.\
-이번 환경 정리는 기존 Blender·Isaac Sim·ZED 설치 내부를 변경하지 않는다.
+Blender·Isaac Sim·ZED SDK·ROS는 `uv sync`로 설치되지 않음\
+Blender에서 USD를 내보내는 작업은 해당 Blender Python에서 `pxr`도 사용할 수 있어야 함\
+SDK 패키지를 호스트 가상환경에 임의로 섞지 않음\
+
 
 ## 검증 절차
 
-공통 CPU 검사를 한 번에 실행한다.
+공통 CPU 검사를 한 번에 실행
 
 ```bash
 .venv/bin/python scripts/run_tests.py
 ```
 
-이 명령은 Blender·Isaac Sim이나 실물 장치를 실행하지 않는다.\
-실제 촬영 자료를 사용하는 보정 검사는 자료가 없으면 건너뜀으로 표시된다.\
-건너뜀은 검증 완료가 아니며 실제 자산·GPU 검사는 [검증 절차](VALIDATION.md)를 따른다.\
+이 명령은 Blender·Isaac Sim이나 실물 장치를 실행하지 않음\
+실제 촬영 자료를 사용하는 보정 검사는 자료가 없으면 건너뜀으로 표시됨\
+건너뜀은 검증 완료가 아니며 실제 자산·GPU 검사는 [검증 절차](VALIDATION.md)를 따름\
 기존 개별 `unittest discover` 명령도 계속 사용할 수 있다.
 
 [CI 설정](.github/workflows/tests.yml)은 관련 코드와 함께 GitHub에 반영한 뒤 push·PR에서 같은 명령을 실행한다.\
 현재 로컬 작업만으로 GitHub 자동 검사나 브랜치 보호가 활성화되지는 않는다.
 
+
 ## 협업 규칙 초안
 
-[협업 규칙](CONTRIBUTING.md)에 코드 리뷰·담당 역할·결과물 채택·자산 배포 절차를 제안했다.\
-담당자·필수 승인 인원·공유 권한은 팀에서 확정한다.\
-초안 작성으로 실제 권한이나 담당자를 변경하지 않는다.
+[협업 규칙](CONTRIBUTING.md)
