@@ -1,0 +1,56 @@
+{
+  "assets": [
+    {
+      "preview_engine": "CYCLES",
+      "preview_device": "CPU",
+      "preview_samples": 24,
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ],
+      "preview_front_axis": "-Z",
+      "preview_up_axis": "+Y",
+      "preview_angles": [
+        35,
+        25
+      ],
+      "preview_resolution": [
+        960,
+        600
+      ],
+      "asset": "assets/cameras/zed/zed2i/zed2i.blend",
+      "output_dir": "outputs/presentation/banquet_review/cameras/zed2i",
+      "output_names": {
+        "perspective": "perspective",
+        "diag": "diag"
+      }
+    },
+    {
+      "preview_engine": "CYCLES",
+      "preview_device": "CPU",
+      "preview_samples": 24,
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ],
+      "preview_front_axis": "-Z",
+      "preview_up_axis": "+Y",
+      "preview_angles": [
+        35,
+        25
+      ],
+      "preview_resolution": [
+        960,
+        600
+      ],
+      "asset": "assets/cameras/realsense/d405/d405.blend",
+      "output_dir": "outputs/presentation/banquet_review/cameras/d405",
+      "output_names": {
+        "perspective": "perspective",
+        "diag": "diag"
+      }
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "assets": [
+    {
+      "asset": "assets/dalgona/intact/bone_1/model.blend",
+      "output_dir": "outputs/presentation/banquet_review/dalgona/bone",
+      "preview_angles": [
+        35,
+        40
+      ],
+      "preview_resolution": [
+        600,
+        600
+      ],
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ]
+    },
+    {
+      "asset": "assets/dalgona/intact/circle_1/model.blend",
+      "output_dir": "outputs/presentation/banquet_review/dalgona/circle",
+      "preview_angles": [
+        35,
+        40
+      ],
+      "preview_resolution": [
+        600,
+        600
+      ],
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ]
+    },
+    {
+      "asset": "assets/dalgona/intact/dog_1/model.blend",
+      "output_dir": "outputs/presentation/banquet_review/dalgona/dog",
+      "preview_angles": [
+        35,
+        40
+      ],
+      "preview_resolution": [
+        600,
+        600
+      ],
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ]
+    },
+    {
+      "asset": "assets/dalgona/intact/heart_1/model.blend",
+      "output_dir": "outputs/presentation/banquet_review/dalgona/heart",
+      "preview_angles": [
+        35,
+        40
+      ],
+      "preview_resolution": [
+        600,
+        600
+      ],
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ]
+    },
+    {
+      "asset": "assets/dalgona/intact/rabbit_1/model.blend",
+      "output_dir": "outputs/presentation/banquet_review/dalgona/rabbit",
+      "preview_angles": [
+        35,
+        40
+      ],
+      "preview_resolution": [
+        600,
+        600
+      ],
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ]
+    },
+    {
+      "asset": "assets/dalgona/intact/square_1/model.blend",
+      "output_dir": "outputs/presentation/banquet_review/dalgona/square",
+      "preview_angles": [
+        35,
+        40
+      ],
+      "preview_resolution": [
+        600,
+        600
+      ],
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ]
+    },
+    {
+      "asset": "assets/dalgona/intact/star_1/model.blend",
+      "output_dir": "outputs/presentation/banquet_review/dalgona/star",
+      "preview_angles": [
+        35,
+        40
+      ],
+      "preview_resolution": [
+        600,
+        600
+      ],
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ]
+    },
+    {
+      "asset": "assets/dalgona/intact/triangle_1/model.blend",
+      "output_dir": "outputs/presentation/banquet_review/dalgona/triangle",
+      "preview_angles": [
+        35,
+        40
+      ],
+      "preview_resolution": [
+        600,
+        600
+      ],
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ]
+    },
+    {
+      "asset": "assets/dalgona/intact/umbrella_1/model.blend",
+      "output_dir": "outputs/presentation/banquet_review/dalgona/umbrella",
+      "preview_angles": [
+        35,
+        40
+      ],
+      "preview_resolution": [
+        600,
+        600
+      ],
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ]
+    },
+    {
+      "asset": "assets/dalgona/broken/triangle_0/model.blend",
+      "output_dir": "outputs/presentation/banquet_review/dalgona/broken",
+      "preview_angles": [
+        35,
+        40
+      ],
+      "preview_resolution": [
+        1200,
+        1000
+      ],
+      "preview_background_rgb": [
+        185,
+        187,
+        189
+      ]
+    }
+  ]
+}
