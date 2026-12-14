@@ -1,0 +1,64 @@
+{
+  "R01_ZED_Left": {
+    "resolution": [
+      2560,
+      1440
+    ],
+    "K": [
+      [
+        1234.7826385498047,
+        0,
+        1280.0
+      ],
+      [
+        0,
+        1234.7826862335205,
+        720.0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "distortion": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "status": "Isaac/Blender pinhole model intrinsics; replace with device calibration on hardware"
+  },
+  "R01_D405_Left": {
+    "resolution": [
+      2560,
+      1440
+    ],
+    "K": [
+      [
+        1421.5841674804688,
+        0,
+        1280.0
+      ],
+      [
+        0,
+        1421.5841674804688,
+        720.0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "distortion": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "status": "Isaac/Blender pinhole model intrinsics; replace with device calibration on hardware"
+  }
+}

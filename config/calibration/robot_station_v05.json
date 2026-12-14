@@ -1,0 +1,130 @@
+{
+  "version": "v05",
+  "source_booth": "assets/booth/banquet/v03/banquet.blend",
+  "source_tool": "assets/tools/needle/with_camera/v06/workcell.blend",
+  "source_tool_scene": "Needle_V06_Workcell",
+  "asset_dir": "assets/booth/robot_station/v05",
+  "output_dir": "outputs/booth/robot_station/v05",
+  "station": "R01",
+  "source_frame": 84,
+  "remove_prefixes": [
+    "Participant_",
+    "Table_",
+    "Stool_",
+    "Score_",
+    "Scoring_",
+    "To_Scoring"
+  ],
+  "remove_collections": [
+    "V03_FURNITURE"
+  ],
+  "robot_world_translation_m": [
+    -3.9,
+    0.0,
+    0.46
+  ],
+  "global_camera": "R01_ZED_Left",
+  "wrist_camera": "R01_D405_Left",
+  "resolution": [
+    2560,
+    1440
+  ],
+  "dictionary": "DICT_4X4_50",
+  "marker_size_m": 0.03,
+  "marker_centers_board_m": {
+    "0": [
+      -0.103,
+      -0.093
+    ],
+    "1": [
+      -0.103,
+      0.093
+    ],
+    "2": [
+      0.103,
+      0.093
+    ],
+    "3": [
+      0.103,
+      -0.093
+    ]
+  },
+  "board_surface_offset_m": 0.0004,
+  "verification_marker_size_m": 0.018,
+  "verification_height_m": 0.024,
+  "verification_centers_board_m": {
+    "20": [
+      0,
+      0
+    ],
+    "21": [
+      -0.025,
+      -0.025
+    ],
+    "22": [
+      -0.025,
+      0.025
+    ],
+    "23": [
+      0.025,
+      0.025
+    ],
+    "24": [
+      0.025,
+      -0.025
+    ]
+  },
+  "park_tcp_board_m": [
+    -0.12,
+    -0.08,
+    0.12
+  ],
+  "hover_above_verification_m": 0.02,
+  "triangle_board_xy_m": [
+    [
+      -0.025,
+      -0.02
+    ],
+    [
+      0.025,
+      -0.02
+    ],
+    [
+      0.0,
+      0.025
+    ],
+    [
+      -0.025,
+      -0.02
+    ]
+  ],
+  "fps": 24,
+  "cartesian_speed_m_s": 0.015,
+  "max_joint_step_rad": 0.035,
+  "quality": {
+    "required_marker_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "min_marker_edge_px": 12,
+    "max_reprojection_px": 1.5,
+    "verification_rmse_m": 0.001,
+    "verification_max_m": 0.002,
+    "max_calibration_age_s": 300,
+    "max_view_drift_px": 2.0
+  },
+  "scope": "Isaac Sim image-based calibration and FK/IK kinematic validation. Known base-to-board registration and camera intrinsics are setup inputs. Wrist extrinsic and TCP start from nominal v06 geometry. No real robot, contact force or Gemini API call.",
+  "verification_plate_size_m": 0.074,
+  "global_camera_raise_m": 0.18,
+  "approach_height_board_m": 0.08,
+  "camera_shift_test": {
+    "translation_camera_m": [
+      0.005,
+      0,
+      0
+    ],
+    "rotation_deg": 3.0
+  }
+}
