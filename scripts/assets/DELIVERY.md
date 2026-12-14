@@ -4,8 +4,7 @@
 
 자산 배포 버전은 `banquet-assets-20261214-r2`다.\
 [팀 배포 폴더](https://drive.google.com/drive/folders/1WLBk-sNTbL7vqr6G_fYynZ1LRv8MS5ow)에서 필요한 종류만 받는다.\
-Google Drive 브라우저 다운로드를 사용하며 Ubuntu 동기화 앱은 필요하지 않다.\
-기존 `r1` 배포는 보존한다.
+Google Drive 브라우저 다운로드를 사용하며 Ubuntu 동기화 앱은 필요하지 않다.
 
 | 종류 | 포함 내용 | 선택 기준 |
 | --- | --- | --- |
@@ -181,4 +180,4 @@ python3 scripts/assets/release_assets.py create \
 `--group booth --group tools`처럼 필요한 종류만 지정할 수도 있다.\
 기존 출력은 덮어쓰지 않으며 모델 원본을 변경하지 않는다.\
 카탈로그·종류별 명세·SHA-256을 함께 배포하고 공유 드라이브의 파일 해시를 확인한다.\
-이전 배포는 보존한다.
+배포 제공 상태가 바뀌면 다운로드 안내와 배포 기록도 함께 갱신한다.

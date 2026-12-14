@@ -448,7 +448,7 @@
       "id": "1CNhu5cGscw-9jD1Veq38hTeHUkCUmvap",
       "title": "START_HERE.md",
       "mime_type": "text/markdown",
-      "size": "1176",
+      "size": "1135",
       "url": "https://docs.google.com/document/d/1CNhu5cGscw-9jD1Veq38hTeHUkCUmvap/edit?usp=drivesdk&ouid=112055735656523336187&rtpof=true&sd=true",
       "file_or_folder": "file",
       "created_time": null,
@@ -462,7 +462,7 @@
       "shared": null,
       "permissions": null,
       "source_visibility_status": "access_not_verified",
-      "sha256_checksum": "e91d02100808bc956f4ade0757c1e15896536cc99005fe4b0d4ecb809c3ea63a"
+      "sha256_checksum": "6293306bb38aefb918815a7f0afc32904fc35e88d35c998b6825b2773dd3807a"
     },
     {
       "name": "README.md",
@@ -490,7 +490,7 @@
       "id": "17QoGOrbNqagnAyvLt6NoTJFVc8LNnlWi",
       "title": "DELIVERY.md",
       "mime_type": "text/markdown",
-      "size": "8887",
+      "size": "8914",
       "url": "https://docs.google.com/document/d/17QoGOrbNqagnAyvLt6NoTJFVc8LNnlWi/edit?usp=drivesdk&ouid=112055735656523336187&rtpof=true&sd=true",
       "file_or_folder": "file",
       "created_time": null,
@@ -504,7 +504,7 @@
       "shared": null,
       "permissions": null,
       "source_visibility_status": "access_not_verified",
-      "sha256_checksum": "b085c21bf07660329e06405937b719fd5a60932a33046f27aa2142082731e508"
+      "sha256_checksum": "bf93ba9d2ddd6adaeae8bd5fef8260db56afd3eaaf837cdd73214f3fe252d2f4"
     },
     {
       "name": "catalog.json",
