@@ -264,7 +264,7 @@ python3 scripts/assets/render_asset_previews.py --batch-config config/rendering/
   --config config/booth/banquet_booth_v03.json \
   --update-scope monitor_expressions
 
-.venv/bin/python scripts/run_calibration.py preview
+.venv/bin/python scripts/calibration/run_calibration.py preview
 ```
 
 `preview`는 전체 장면과 E-STOP·FAIL 확대 이미지만 갱신.\
@@ -325,10 +325,10 @@ Blender·Isaac Sim·ZED Python 경로는 `config/runtime/paths.local.json`의 `e
 ```bash
 python3 scripts/assets/build_asset.py --asset banquet_booth \
   --config config/booth/banquet_booth_v03.json --blender /your/blender
-python3 scripts/run_calibration.py paths \
+python3 scripts/calibration/run_calibration.py paths \
   --config config/calibration/booth_paths_v03.json \
   --blender /your/blender --isaac-python /your/isaacsim/python.sh
-python3 scripts/run_ros_path_station.py zed-capture --zed-python /your/zedenv/bin/python
+python3 scripts/simulation/run_ros_path_station.py zed-capture --zed-python /your/zedenv/bin/python
 ```
 
 공통 자산 생성·미리보기·달고나 생성·보정·ROS 작업 명령이 같은 실행 경로 해석기를 사용한다.\

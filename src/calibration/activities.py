@@ -51,7 +51,7 @@ def air_draw(C,root,config_path,args):
         'source_calibration_sha256':cal['source_image_sha256'],'path_source':'independent marker image estimates, registered board axes and configured offsets',
         'hover_above_verification_plane_m':C['hover_above_verification_m'],'execution':'FK/IK kinematic robot, no force/contact dynamics',
         'hand_eye_status':'nominal v06 transform','tcp_status':'nominal v06 geometry; actual regrip calibration is separate'})
-    sys.path.insert(0,str(root/'scripts'))
+    sys.path.insert(0,str(root/'scripts/calibration'))
     from run_calibration import check_renderers
     check_renderers()
     subprocess.run([args.blender,'-b','--factory-startup','--threads','4','--python-exit-code','1','--python',str(root/'src/calibration/station_blender.py'),'--','--config',str(config_path),'--trajectory'],cwd=root,check=True)

@@ -10,7 +10,7 @@
 ```bash
 uv sync
 uv run python experiment/path/run.py --help
-uv run python -m unittest discover -s scripts/tests -p 'test_*.py'
+uv run python -m unittest discover -s tests/dalgona -p 'test_*.py'
 ```
 
 잠금 파일 변경 없는 환경 설치: `uv sync --locked`\
@@ -34,7 +34,7 @@ ROS 2·ZED SDK·Docker 및 모델 제작용 Docker 이미지는 해당 기능 �
 - outputs: 확정된 3D 물체 및 장면에 대한 이미지 및 .blend 파일 -- front, diag view
 - presentation: lab meeting & doosan meeting을 위한 발표용 ppt 파일 -- 작업을 하면서 계속 업데이트
 - reference: robot, path 추출 등 다양하게 활용할 만한 git, paper, project file 등 아카이브 
-- scripts: 반복 실행 및 재현을 위한 실행 파일 -- 자산 생성, 렌더링, 경로 추출, 자동 검증 | 검증 코드는 scripts/tests/
+- scripts: 반복 실행 및 재현을 위한 실행 파일 -- 자산 생성, 렌더링, 경로 추출, 자동 검증 | 검증 코드는 tests/
 - src: scripts에서 사용하는 기능 구현 코드 -- 모델 생성, 경로 처리, 채점 등
 
 #### 규칙
@@ -93,7 +93,7 @@ ROS 2·ZED SDK·Docker 및 모델 제작용 Docker 이미지는 해당 기능 �
 9. scripts
    - 반복 실행과 재현을 위한 공통 실행 진입점 관리
    - 기존 스크립트 확장 우선, 일회성·버전별 실행 파일의 불필요한 추가 금지
-   - 자동 검증 코드는 scripts/tests/에 배치
+   - 자동 검증 코드는 tests/에 배치
    - Blender·Isaac Sim의 동시 GPU 사용 금지 — GUI 미리보기 포함
    - 이전 프로그램과 관련 백그라운드 프로세스의 완전 종료 확인 후 순차 실행
 10. src

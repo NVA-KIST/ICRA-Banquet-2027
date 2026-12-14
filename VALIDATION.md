@@ -21,7 +21,7 @@ CPU 검사 통과만으로 렌더 결과나 실제 로봇 동작을 검증했다
 .venv/bin/python scripts/run_tests.py
 ```
 
-명령은 `tests/`와 `scripts/tests/` 아래의 `test_*.py`를 폴더별 별도 Python 프로세스에서 실행한다.\
+명령은 `tests/` 아래의 `test_*.py`를 폴더별 별도 Python 프로세스에서 실행한다.\
 하위 폴더의 테스트를 중복 실행하지 않는다.\
 경로 설정, 자산 검사·배포, GIF 변환, 달고나 형상, 테스트 실행기를 검사한다.\
 촬영 자료 기반 보정 검사도 발견하지만 자료가 없으면 `skipped`로 표시한다.\

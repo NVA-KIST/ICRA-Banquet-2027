@@ -1,6 +1,6 @@
 """Build a physical URDF articulation and verify ROS 2 joint-state readback.
 
-Entry point: scripts/run_ros_path_station.py joint-states / ros2.
+Entry point: scripts/simulation/run_ros_path_station.py joint-states / ros2.
 Isaac Sim 6.2 API; bundled ROS CLI runs without starting a second simulator.
 """
 import argparse

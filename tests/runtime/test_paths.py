@@ -11,7 +11,7 @@ from unittest.mock import patch
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/'src'))
-sys.path.insert(0,str(ROOT/'scripts'))
+sys.path.insert(0,str(ROOT/'scripts/calibration'))
 from runtime_paths import resolve_executable
 
 
@@ -58,7 +58,7 @@ class RuntimePathsTests(unittest.TestCase):
             resolve_executable('blender',root=self.root,environ=self.env)
 
     def test_calibration_cli_forwards_both_options(self):
-        entry=runpy.run_path(str(ROOT/'scripts/run_calibration.py'))
+        entry=runpy.run_path(str(ROOT/'scripts/calibration/run_calibration.py'))
         config=self.root/'config.json';config.write_text('{}')
         with patch.object(sys,'argv',['run_calibration.py','paths','--config',str(config),'--blender','custom-blender','--isaac-python','custom-isaac']),patch('calibration.booth_paths.run') as run:
             entry['main']()
@@ -71,7 +71,7 @@ class RuntimePathsTests(unittest.TestCase):
         from calibration import booth_paths
         blender=self.exe('blender');isaac=self.exe('isaac')
         config=self.root/'config.json';config.write_text(json.dumps({'output_dir':str(self.root/'output')}))
-        sys.path.insert(0,str(ROOT/'scripts'))
+        sys.path.insert(0,str(ROOT/'scripts/calibration'))
         with patch('calibration.markers.artwork'),patch.object(booth_paths,'extract'),patch('run_calibration.check_renderers'),patch.object(booth_paths.subprocess,'run') as run:
             booth_paths.run(config,'all',blender,isaac)
             self.assertEqual([c.args[0][0] for c in run.call_args_list],[blender,isaac])
@@ -87,7 +87,7 @@ class RuntimePathsTests(unittest.TestCase):
 
     def test_dalgona_export_and_preview_share_blender_override(self):
         import yaml
-        entry=runpy.run_path(str(ROOT/'scripts/build_dalgona.py'))
+        entry=runpy.run_path(str(ROOT/'scripts/assets/build_dalgona.py'))
         blender=self.exe('selected-blender')
         with tempfile.TemporaryDirectory(prefix='.runtime-test-',dir=ROOT) as td:
             folder=Path(td);relative=str(folder.relative_to(ROOT))
@@ -102,14 +102,14 @@ class RuntimePathsTests(unittest.TestCase):
                 self.assertEqual(preview[preview.index('--blender')+1],blender)
 
     def test_cpu_only_stage_does_not_require_render_programs(self):
-        entry=runpy.run_path(str(ROOT/'scripts/run_calibration.py'))
+        entry=runpy.run_path(str(ROOT/'scripts/calibration/run_calibration.py'))
         config=self.root/'cpu.json';config.write_text('{}')
         with patch.object(sys,'argv',['run_calibration.py','calibrate','--config',str(config),'--blender','/missing/blender','--isaac-python','/missing/isaac']),patch('calibration.pipeline.run') as run,patch.dict(entry['main'].__globals__,{'resolve_executable':lambda *a,**k: self.fail('must stay lazy')}):
             entry['main']()
             self.assertEqual(run.call_args.args[0],'calibrate')
 
     def test_help_does_not_resolve_executables(self):
-        entry=runpy.run_path(str(ROOT/'scripts/run_calibration.py'))
+        entry=runpy.run_path(str(ROOT/'scripts/calibration/run_calibration.py'))
         with patch.object(sys,'argv',['run_calibration.py','--help']),patch.dict(entry['main'].__globals__,{'resolve_executable':lambda *a,**k: self.fail('must stay lazy')}),contextlib.redirect_stdout(io.StringIO()):
             with self.assertRaises(SystemExit) as exit:entry['main']()
             self.assertEqual(exit.exception.code,0)
@@ -128,7 +128,7 @@ class IsaacFailureTests(unittest.TestCase):
     def test_uncaught_error_closes_isaac_with_failure_exit_code(self):
         import ast
         from unittest import mock
-        source=(ROOT/'scripts/open_banquet_isaac.py').read_text()
+        source=(ROOT/'scripts/simulation/open_banquet_isaac.py').read_text()
         function=next(node for node in ast.parse(source).body if isinstance(node, ast.FunctionDef) and node.name=='fail_stage')
         app=mock.Mock()
         namespace={'app':app}

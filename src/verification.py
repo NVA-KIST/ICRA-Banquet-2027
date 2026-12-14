@@ -85,7 +85,7 @@ def run_gpu(root, config):
             ('assets', [sys.executable, str(root / 'scripts/assets/check_assets.py'), '--json']),
             ('blender', [sys.executable, str(root / 'scripts/assets/render_asset_previews.py'),
                          '--blender', blender, '--captures', str(profile_file)]),
-            ('isaac', [isaac, '--no-ros-env', str(root / 'scripts/open_banquet_isaac.py'),
+            ('isaac', [isaac, '--no-ros-env', str(root / 'scripts/simulation/open_banquet_isaac.py'),
                        '--config', str(isaac_config), '--headless', '--capture']),
         ]
         for name, command in commands:

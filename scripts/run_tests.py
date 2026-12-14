@@ -5,7 +5,7 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parents[1]
-TEST_ROOTS = ('tests', 'scripts/tests')
+TEST_ROOTS = ('tests',)
 SUITE_RUNNER = """
 from pathlib import Path
 import sys
@@ -35,7 +35,7 @@ def run(root=ROOT):
         if path.is_file()
     })
     if not directories:
-        print('No test files found in tests/ or scripts/tests/.', file=sys.stderr)
+        print('No test files found in tests/.', file=sys.stderr)
         return 1
 
     failures = []

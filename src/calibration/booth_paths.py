@@ -109,7 +109,7 @@ def run(config,phase,blender=None,isaac_python=None):
   blender=resolve_executable('blender',blender);isaac_python=resolve_executable('isaac_python',isaac_python)
   from calibration.markers import artwork
   artwork(c,out/'textures')
-  sys.path.insert(0,str(ROOT/'scripts'));from run_calibration import check_renderers
+  sys.path.insert(0,str(ROOT/'scripts/calibration'));from run_calibration import check_renderers
   check_renderers();subprocess.run([blender,'-b','--factory-startup','--threads','4','--python-exit-code','1','--python',__file__,'--','--config',str(config),'--phase','prepare'],check=True)
   check_renderers();subprocess.run([isaac_python,'--no-ros-env',__file__,'--config',str(config),'--phase','capture'],check=True,start_new_session=True);extract(c)
 if __name__=='__main__':

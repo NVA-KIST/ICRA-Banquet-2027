@@ -155,7 +155,7 @@ Blender GUI와 백그라운드 렌더가 모두 종료된 뒤 Isaac Sim을 실�
 
 ```bash
 ISAAC_PYTHON="$(PYTHONPATH=src .venv/bin/python -c 'from runtime_paths import resolve_executable; print(resolve_executable("isaac_python"))')"
-"$ISAAC_PYTHON" --no-ros-env scripts/open_banquet_isaac.py \
+"$ISAAC_PYTHON" --no-ros-env scripts/simulation/open_banquet_isaac.py \
   --config outputs/demo/banquet-v03/config.json --keep-open
 ```
 

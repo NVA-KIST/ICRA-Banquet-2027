@@ -13,7 +13,7 @@ from pathlib import Path
 import time
 import sys
 
-ROOT = Path(__file__).resolve().parents[1]
+ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT/'src'))
 from assets.storage import require_asset_storage
 from runtime_paths import display_path
