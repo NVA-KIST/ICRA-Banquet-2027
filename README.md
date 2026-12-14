@@ -46,7 +46,7 @@ uv sync --locked
 
 `config/runtime/paths.example.json`을 `config/runtime/paths.local.json`으로 복사\
 Blender, Isaac Sim Python, ZED Python을 실제 설치 경로로 설정\
-개인 설정은 Git에서 제외\
+개인 설정은 Git에서 제외
 
 명령행 옵션이 환경변수보다 우선하며, 환경변수가 개인 설정보다 우선\
 개인 설정이 없으면 PATH와 사용자 홈의 기본 설치 위치를 탐색\
@@ -79,7 +79,7 @@ python3 scripts/assets/check_assets.py
 
 Blender·Isaac Sim·ZED SDK·ROS는 `uv sync`로 설치되지 않음\
 Blender에서 USD를 내보내는 작업은 해당 Blender Python에서 `pxr`도 사용할 수 있어야 함\
-SDK 패키지를 호스트 가상환경에 임의로 섞지 않음\
+SDK 패키지를 호스트 가상환경에 임의로 섞지 않음
 
 
 ## Validation
