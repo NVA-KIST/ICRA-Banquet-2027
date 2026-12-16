@@ -1,7 +1,5 @@
-# icra-2027-banquet
+# icra-banquet-2027
 
-
-[협업](.github/CONTRIBUTING.md) · [검증 절차](docs/VALIDATION.md) · [2026-12-14 검증 기록](docs/VERIFICATION_REPORT.md)
 
 ## Demo Overview
 
