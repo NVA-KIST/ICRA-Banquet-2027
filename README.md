@@ -1,4 +1,4 @@
-# icra-banquet-2027
+# ICRA-Banquet-2027
 
 
 ## Demo Overview
@@ -52,8 +52,8 @@ Ubuntu Google Drive 동기화 앱 없이 브라우저 다운로드로 준비 가
 이미 작업 중인 저장소에서는 복제 단계를 건너뜀
 
 ```bash
-GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/NVA-KIST/icra-2027-banquet.git
-cd icra-2027-banquet
+GIT_LFS_SKIP_SMUDGE=1 git clone https://github.com/NVA-KIST/ICRA-Banquet-2027.git
+cd ICRA-Banquet-2027
 ```
 
 Python 3.12와 uv를 준비한 뒤 프로젝트 루트에서 실행

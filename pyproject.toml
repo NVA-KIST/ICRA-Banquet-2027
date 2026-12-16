@@ -1,5 +1,5 @@
 [project]
-name = "icra-2027-banquet"
+name = "ICRA-Banquet-2027"
 version = "0.1.0"
 description = "ICRA 2027 Banquet asset and measured-path tools"
 requires-python = ">=3.12,<3.13"

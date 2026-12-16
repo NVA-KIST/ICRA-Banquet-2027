@@ -3,7 +3,7 @@
 반복 렌더링은 render_asset_previews.py 하나로 처리.\
 입력 형식은 .blend이며 다른 형식은 먼저 Blender 자산으로 준비.\
 Blender·호스트 Python Pillow 필요.\
-실행 위치는 icra-2027-banquet 프로젝트 루트.
+실행 위치는 ICRA-Banquet-2027 프로젝트 루트.
 
 ```bash
 python3 scripts/assets/render_asset_previews.py --asset assets/tools/fixtures/three_point_fixture_v02/three_point_fixture.blend

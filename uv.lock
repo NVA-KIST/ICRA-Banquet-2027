@@ -113,7 +113,7 @@ wheels = [
 ]
 
 [[package]]
-name = "icra-2027-banquet"
+name = "icra-banquet-2027"
 version = "0.1.0"
 source = { virtual = "." }
 dependencies = [

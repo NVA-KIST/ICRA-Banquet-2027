@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "roots": {
-    "external_assets": "/absolute/path/to/icra-2027-banquet/assets"
+    "external_assets": "/absolute/path/to/ICRA-Banquet-2027/assets"
   },
   "enforce_asset_root": true,
   "require_external_filesystem": true
