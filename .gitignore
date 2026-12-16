@@ -1,5 +1,8 @@
 # Documents
-/docs
+/docs/*
+!/docs/AGENTS.md
+!/docs/VALIDATION.md
+!/docs/VERIFICATION_REPORT.md
 
 # File
 *.blend

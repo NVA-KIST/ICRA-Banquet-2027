@@ -15,7 +15,7 @@ CPU 검사 통과만으로 렌더 결과나 실제 로봇 동작을 검증했다
 
 ## 공통 CPU 회귀 검사
 
-[README](README.md)의 Python 환경을 준비한 다음 프로젝트 루트에서 실행한다.
+[README](../README.md)의 Python 환경을 준비한 다음 프로젝트 루트에서 실행한다.
 
 ```bash
 .venv/bin/python scripts/run_tests.py
@@ -31,6 +31,17 @@ Blender·Isaac Sim·실제 카메라·실물 로봇은 실행하지 않는다.
 테스트 파일이 없거나 검사 묶음에서 테스트 케이스가 하나도 발견되지 않으면 실패한다.\
 의도적으로 건너뛴 검사는 통과한 검사 수에 포함하지 않는다.\
 기존 개별 `python -m unittest discover` 명령도 사용할 수 있다.
+
+### macOS 임시 경로
+
+macOS의 `/var`와 `/private/var` 표기 차이로 동일한 임시 경로의 비교가 실패할 때만 아래 명령 사용\
+이번 실행에만 실제 임시 디렉터리 경로를 전달하며 테스트 조건과 시스템 설정은 그대로 유지
+
+```bash
+TMPDIR="$(cd "${TMPDIR:-/tmp}" && pwd -P)" .venv/bin/python scripts/run_tests.py
+```
+
+### 로그 저장
 
 로그를 남길 때는 Bash에서 다음 명령을 실행한다.
 
@@ -75,7 +86,7 @@ python3 scripts/assets/release_assets.py verify \
 카메라나 장면을 바꾼 작업은 변경된 조건의 자료로 다시 검사한다.\
 기존 자료로 통과한 결과를 새 카메라 조건의 검증으로 사용하지 않는다.
 
-새 촬영이 필요하면 [보정 실행 안내](src/calibration/README.md)를 따른다.\
+새 촬영이 필요하면 [보정 실행 안내](../src/calibration/README.md)를 따른다.\
 촬영은 GPU·SDK가 필요한 별도 작업이며 공통 CPU 검사나 CI에서 자동 실행하지 않는다.\
 기존 제작·촬영 명령은 자산이나 결과를 갱신할 수 있으므로 검토용 복사본과 출력 경로를 지정한다.
 
@@ -107,7 +118,7 @@ JPG·개별 프로그램 로그·사용한 설정은 사본 정리 후에도 남
 
 수동 확인은 다음 절차를 따른다.
 
-[최소 데모 안내](scripts/assets/DELIVERY.md#최소-데모)에 따라 원본을 복사한다.\
+[최소 데모 안내](../scripts/assets/DELIVERY.md#최소-데모)에 따라 원본을 복사한다.\
 기존 자산 원본을 직접 저장하거나 덮어쓰지 않고 외부 자산 디스크의 `demo/banquet-v03/scene`에서 확인한다.\
 렌더 이미지와 실행 기록만 프로젝트의 `outputs/demo/banquet-v03`에 저장한다.
 
@@ -125,7 +136,7 @@ JPG·개별 프로그램 로그·사용한 설정은 사본 정리 후에도 남
 
 ## GitHub 자동 검사
 
-[CI 설정](.github/workflows/tests.yml)은 push·pull request·수동 실행에서 공통 CPU 명령을 실행한다.\
+[CI 설정](../.github/workflows/tests.yml)은 push·pull request·수동 실행에서 공통 CPU 명령을 실행한다.\
 Ubuntu 24.04와 Python 3.12를 사용하고 `uv sync --locked`로 의존성을 설치한다.\
 개인 경로 설정, D드라이브, Git LFS 대용량 모델, GPU SDK는 요구하지 않는다.\
 실제 촬영 자료가 없는 CI에서 보정 검사가 건너뛰어지는 것은 로그에 남는다.
@@ -150,7 +161,7 @@ PR이나 실행 기록에는 다음 항목을 남긴다.
 
 ## 프로젝트 검증 스킬
 
-[verify-banquet](.cursor/skills/verify-banquet/SKILL.md)는 CPU·자산·보정·미디어·GPU 기능 지도를 제공한다.\
+[verify-banquet](../.cursor/skills/verify-banquet/SKILL.md)는 CPU·자산·보정·미디어·GPU 기능 지도를 제공한다.\
 Blender GPU 캡처는 `config/verification/banquet_blender.json`을 사용하며 CPU 검사의 일부가 아니다.\
 Isaac은 외부 디스크의 검증 사본에서 실행하고 종료 코드뿐 아니라 검증 JSON과 화면 증거를 확인한다.\
 GPU 없는 GitHub CI에서는 이 절차를 실행하지 않는다.

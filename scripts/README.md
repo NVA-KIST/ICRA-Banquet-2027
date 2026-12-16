@@ -32,4 +32,4 @@
 
 전체 검사 명령은 최상위에 유지한다.\
 테스트는 `tests/`로 통합했고 달고나 형상 검사는 `tests/dalgona/`에 있다.\
-GPU 실행 조건과 증거 저장은 [검증 절차](../VALIDATION.md)를 따른다.
+GPU 실행 조건과 증거 저장은 [검증 절차](../docs/VALIDATION.md)를 따른다.
