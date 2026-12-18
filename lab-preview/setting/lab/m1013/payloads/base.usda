@@ -1,0 +1,370 @@
+#usda 1.0
+(
+    customLayerData = {
+        string creator = "URDF USD Converter v0.3.2"
+    }
+    defaultPrim = "m1013"
+    doc = """Generated from Composed Stage of root layer /home/hyeonjin/문서/icra-2027-banquet/experiment/robot/banquet_m1013_joint_states_261203/output/261203_173448_894938/robot/m1013/.asset-transformer-1k2nzsn5/payloads/base.usd
+"""
+    endTimeCode = 1000000
+    kilogramsPerUnit = 1
+    metersPerUnit = 1
+    startTimeCode = 0
+    subLayers = [
+        @./robot.usda@
+    ]
+    upAxis = "Z"
+)
+
+def Xform "m1013" (
+    prepend apiSchemas = ["GeomModelAPI"]
+    assetInfo = {
+        string name = "m1013"
+    }
+    kind = "component"
+)
+{
+    float3[] extentsHint = [(-0.12324272, -0.34904742, 0), (0.09119089, 0.32240942, 1.4525105), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (3.4028235e38, 3.4028235e38, 3.4028235e38), (-3.4028235e38, -3.4028235e38, -3.4028235e38), (-0.12324272, -0.34904742, 0), (0.09119089, 0.32240942, 1.4525105)]
+
+    def Scope "Materials"
+    {
+    }
+
+    def Scope "Geometry"
+    {
+        def Xform "base_link"
+        {
+            def Xform "visual_MF1013_0_0" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/visual_MF1013_0_0>
+            )
+            {
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-0.006855820771, -0.1085318029, 0.0199584309)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+
+            def Xform "link_1"
+            {
+                quatf xformOp:orient = (1, 0, 0, 0)
+                float3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (0, 0, 0.1525)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                def Xform "visual_MF1013_1_0" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/visual_MF1013_1_0>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0.00002183785, 0.01256030984, 0.04235861078)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+
+                def Xform "link_2"
+                {
+                    quatf xformOp:orient = (-0.49989817, 0.50010186, 0.49999997, 0.49999997)
+                    float3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0, 0.0345, 0)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                    def Xform "visual_MF1013_2_0" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/visual_MF1013_2_0>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0.03009716049, 0.004354562145, 0.1992941946)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "visual_MF1013_2_1"
+                    {
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "tn__DoosanMark_mA" (
+                            displayName = "Doosan Mark"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/tn__DoosanMark_mA>
+                            uiHints = {
+                                string displayName = "Doosan Mark"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0, 0.7071067691, 0, 0.7071067691)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0.4097259939, -0.0007618768141, 0.2103800029)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "tn__MF101321_k88" (
+                            displayName = "MF1013 2 1"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/tn__MF101321_k88>
+                            uiHints = {
+                                string displayName = "MF1013 2 1"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0, 0.7071068287, 0, 0.7071067095)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0.3220109046, -0.000002666592991, 0.1639993936)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+
+                    def Xform "visual_MF1013_2_2" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/visual_MF1013_2_2>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0.5927789211, 0.000663173385, 0.1900155991)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "link_3"
+                    {
+                        quatf xformOp:orient = (0.70703477, 0, 0, 0.7071788)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0.62, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "visual_MF1013_3_0" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/visual_MF1013_3_0>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0.00008232091204, 0.02772491984, 0.006714065094)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "link_4"
+                        {
+                            quatf xformOp:orient = (0.70703477, 0.7071788, 0, 0)
+                            float3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0, -0.559, 0)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                            def Xform "visual_MF1013_4_0" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/visual_MF1013_4_0>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (5.099289879e-8, 0.08496162295, -0.2176657021)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "visual_MF1013_4_1" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/visual_MF1013_4_1>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (-0.00001665628042, 0.175533399, -0.008503811434)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "link_5"
+                            {
+                                quatf xformOp:orient = (-0.70703477, 0.7071788, 0, 0)
+                                float3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (0, 0, 0)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                def Xform "visual_MF1013_5_0" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/visual_MF1013_5_0>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (-0.0005806697882, 0.02438624948, 0.009291392751)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+
+                                def Xform "link_6"
+                                {
+                                    quatf xformOp:orient = (0.70703477, 0.7071788, 0, 0)
+                                    float3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (0, -0.121, 0)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                                    def Xform "visual_MF1013_6_0" (
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/visual_MF1013_6_0>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (-0.0007121191011, -0.00136342796, -0.02618505992)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+
+                                    def Xform "collision_MF1013_6_0" (
+                                        instanceable = true
+                                        prepend references = @./instances.usda@</Instances/visual_MF1013_6_0_1>
+                                    )
+                                    {
+                                        quatd xformOp:orient = (1, 0, 0, 0)
+                                        double3 xformOp:scale = (1, 1, 1)
+                                        double3 xformOp:translate = (-0.0007121191011, -0.00136342796, -0.02618505992)
+                                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                    }
+                                }
+
+                                def Xform "collision_MF1013_5_0" (
+                                    instanceable = true
+                                    prepend references = @./instances.usda@</Instances/visual_MF1013_5_0_1>
+                                )
+                                {
+                                    quatd xformOp:orient = (1, 0, 0, 0)
+                                    double3 xformOp:scale = (1, 1, 1)
+                                    double3 xformOp:translate = (-0.0005806697882, 0.02438624948, 0.009291392751)
+                                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                                }
+                            }
+
+                            def Xform "collision_MF1013_4_0" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/visual_MF1013_4_0_1>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (5.099289879e-8, 0.08496162295, -0.2176657021)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+
+                            def Xform "collision_MF1013_4_1" (
+                                instanceable = true
+                                prepend references = @./instances.usda@</Instances/visual_MF1013_4_1_1>
+                            )
+                            {
+                                quatd xformOp:orient = (1, 0, 0, 0)
+                                double3 xformOp:scale = (1, 1, 1)
+                                double3 xformOp:translate = (-0.00001665628042, 0.175533399, -0.008503811434)
+                                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                            }
+                        }
+
+                        def Xform "collision_MF1013_3_0" (
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/visual_MF1013_3_0_1>
+                        )
+                        {
+                            quatd xformOp:orient = (1, 0, 0, 0)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0.00008232091204, 0.02772491984, 0.006714065094)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+
+                    def Xform "collision_MF1013_2_0" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/visual_MF1013_2_0_1>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0.03009716049, 0.004354562145, 0.1992941946)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+
+                    def Xform "collision_MF1013_2_1"
+                    {
+                        uniform token purpose = "guide"
+                        quatf xformOp:orient = (1, 0, 0, 0)
+                        float3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0, 0, 0)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+
+                        def Xform "tn__DoosanMark_mA" (
+                            displayName = "Doosan Mark"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/tn__DoosanMark_mA_1>
+                            uiHints = {
+                                string displayName = "Doosan Mark"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0, 0.7071067691, 0, 0.7071067691)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0.4097259939, -0.0007618768141, 0.2103800029)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+
+                        def Xform "tn__MF101321_k88" (
+                            displayName = "MF1013 2 1"
+                            instanceable = true
+                            prepend references = @./instances.usda@</Instances/tn__MF101321_k88_1>
+                            uiHints = {
+                                string displayName = "MF1013 2 1"
+                            }
+                        )
+                        {
+                            quatd xformOp:orient = (0, 0.7071068287, 0, 0.7071067095)
+                            double3 xformOp:scale = (1, 1, 1)
+                            double3 xformOp:translate = (0.3220109046, -0.000002666592991, 0.1639993936)
+                            uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                        }
+                    }
+
+                    def Xform "collision_MF1013_2_2" (
+                        instanceable = true
+                        prepend references = @./instances.usda@</Instances/visual_MF1013_2_2_1>
+                    )
+                    {
+                        quatd xformOp:orient = (1, 0, 0, 0)
+                        double3 xformOp:scale = (1, 1, 1)
+                        double3 xformOp:translate = (0.5927789211, 0.000663173385, 0.1900155991)
+                        uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                    }
+                }
+
+                def Xform "collision_MF1013_1_0" (
+                    instanceable = true
+                    prepend references = @./instances.usda@</Instances/visual_MF1013_1_0_1>
+                )
+                {
+                    quatd xformOp:orient = (1, 0, 0, 0)
+                    double3 xformOp:scale = (1, 1, 1)
+                    double3 xformOp:translate = (0.00002183785, 0.01256030984, 0.04235861078)
+                    uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+                }
+            }
+
+            def Xform "collision_MF1013_0_0" (
+                instanceable = true
+                prepend references = @./instances.usda@</Instances/visual_MF1013_0_0_1>
+            )
+            {
+                quatd xformOp:orient = (1, 0, 0, 0)
+                double3 xformOp:scale = (1, 1, 1)
+                double3 xformOp:translate = (-0.006855820771, -0.1085318029, 0.0199584309)
+                uniform token[] xformOpOrder = ["xformOp:translate", "xformOp:orient", "xformOp:scale"]
+            }
+        }
+    }
+
+    def Scope "Physics"
+    {
+    }
+
+    def Scope "VisualMaterials"
+    {
+    }
+}
+

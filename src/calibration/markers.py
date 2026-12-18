@@ -20,13 +20,14 @@ def artwork(config, directory):
 def detect(image, name):
     if image is None or image.ndim not in (2,3):raise ValueError('Missing camera image')
     gray=cv2.cvtColor(image,cv2.COLOR_BGR2GRAY) if image.ndim==3 else image
-    params=cv2.aruco.DetectorParameters();params.cornerRefinementMethod=cv2.aruco.CORNER_REFINE_APRILTAG
-    detector=cv2.aruco.ArucoDetector(dictionary(name),params)
+    marker_dictionary = dictionary(name)
+    params = cv2.aruco.DetectorParameters()
     result={}
     # AprilTag quad fitting is accurate for oblique borders, but can miss a small
     # valid quad; supplement missing IDs with the adaptive-threshold detector.
     for method in (cv2.aruco.CORNER_REFINE_APRILTAG,cv2.aruco.CORNER_REFINE_SUBPIX):
-        params.cornerRefinementMethod=method;detector=cv2.aruco.ArucoDetector(dictionary(name),params)
+        params.cornerRefinementMethod = method
+        detector = cv2.aruco.ArucoDetector(marker_dictionary, params)
         corners,ids,_=detector.detectMarkers(gray)
         if ids is None:continue
         if len(set(ids.flatten()))!=len(ids):raise ValueError('Duplicate marker IDs in camera view')

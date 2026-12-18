@@ -1,0 +1,1 @@
+<library path="m1_panel"><class name="M1/Waypoint Studio" type="m1::Studio" base_class_type="rviz_common::Panel"><description>M1 capture and waypoint inspection</description></class></library>
